@@ -100,29 +100,6 @@ The source package lives *inside* the deployable folder (`release/crc_modules/`)
 
 ***
 
-## Development
-
-Full spec, component inventory, API contracts, and contribution rules: [`CLAUDE.md`](CLAUDE.md).
-Per-phase implementation plans: [`implementation-plans/`](implementation-plans/).
-
-```powershell
-# install dev deps
-pip install -r requirements.txt
-
-# run tests (DB mocked; no live database needed)
-conda run -n carcara python -m pytest tests/ -q
-
-# build .ghuser files and deploy to local UserObjects
-conda run -n carcara python tools/build_userobjects.py
-powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
-```
-
-> On Windows PowerShell, prefix Python commands with `conda run -n carcara` — the bare `python` may resolve to the Windows Store stub unless the environment is activated.
-
-`.ghuser` files are binary `GH_Archive` artifacts produced by the componentizer (`vendor/componentizer/`); never hand-edit them. Restart Grasshopper after deploying.
-
-***
-
 ## Requirements
 
 | | |
