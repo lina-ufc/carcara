@@ -94,6 +94,7 @@ carcara/                              ← Repository root
 │   ├── decode_ghuser.py            ← Canonical legacy .ghuser decoder (stdlib only)
 │   ├── build_userobjects.py        ← Build script: bundles → release/userobjects/*.ghuser
 │   ├── make_release.py             ← Build + stamp version.txt (run before a release)
+│   ├── export_component_docs.py    ← Export all bundles → docs/components.json (docs-site data)
 │   └── deploy.py                   ← Dev: mirror release/ → UserObjects/carcara/ (Win + mac)
 │
 ├── docs/superpowers/               ← specs/ and plans/ (plan sets; done/2026-rebuild = the original 00–12 rebuild plans)
@@ -524,6 +525,8 @@ whole folder.
 conda run -n carcara python tools/make_release.py    # build + stamp version.txt
 conda run -n carcara python tools/deploy.py          # mirror release/ → UserObjects/carcara (Win + mac)
 ```
+
+`tools/export_component_docs.py` exports every bundle's metadata (names, params, EN/PT descriptions, icon, core modules) to `docs/components.json`, the docs-site data. Re-run it after any `metadata.json` change; `test_components_json_in_sync` enforces it (`--check` compares without writing).
 
 DB components need `psycopg2` (and geometry components `shapely`) available to Rhino's Python; their `code.py` carries a `# r: psycopg2-binary` / `# r: shapely` directive so Rhino installs it on first run.
 
