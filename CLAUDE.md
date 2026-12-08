@@ -1,10 +1,12 @@
 # Carcara Plugin — Development Specification
 
-> **Session defaults for this repo: caveman `ultra` + ponytail `ultra`.** Set in
-> `.claude/settings.json` (`CAVEMAN_DEFAULT_MODE`, `PONYTAIL_DEFAULT_MODE`). Terse chat (no
-> filler, fragments ok; normal prose in docs, specs, commits, code comments, security warnings);
-> laziest working solution, shortest diff, YAGNI. Restate both in every subagent prompt —
-> subagents do not inherit them.
+## Working rules
+
+- **Chat:** English, caveman `ultra` + ponytail `ultra` (env in `.claude/settings.json`; the SessionStart hook restates it). Normal prose in docs, specs, commits, code comments and security warnings. Subagents do not inherit either mode: restate both in every dispatch prompt.
+- **Delegation:** delegate when work needs more than three files or you do not know which files to open; always pass `model` (haiku mechanical, sonnet default, opus only after a cheaper tier failed, fable only with the owner's OK that turn); never delegate final verification, irreversible operations or the judgement asked of you. Details: [`docs/guidelines/delegation.md`](docs/guidelines/delegation.md).
+- **Heavy vs simple:** heavy (4+ files, new subsystem, ambiguous, multi-session) goes brainstorming → spec → plan → execution; simple is just done.
+- **Plans and specs:** `docs/superpowers/specs/` and `docs/superpowers/plans/` (finished sets in `plans/done/`). Workflow: [`docs/guidelines/plan-workflow.md`](docs/guidelines/plan-workflow.md); progress format: [`docs/guidelines/plan-progress-format.md`](docs/guidelines/plan-progress-format.md).
+- **Sibling repo:** the CIM site, CIM notes and the site's plan set live in [`../lina-cim`](../lina-cim); the exercises and the course-DB tooling stay here.
 
 ## Overview
 
@@ -94,7 +96,8 @@ carcara/                              ← Repository root
 │   ├── make_release.py             ← Build + stamp version.txt (run before a release)
 │   └── deploy.py                   ← Dev: mirror release/ → UserObjects/carcara/ (Win + mac)
 │
-├── implementation-plans/           ← Phase-by-phase rebuild plans (00–12) + _archive/
+├── docs/superpowers/               ← specs/ and plans/ (plan sets; done/2026-rebuild = the original 00–12 rebuild plans)
+├── docs/guidelines/                ← Plan workflow, progress format, delegation
 │
 ├── tests/                          ← pytest (imports crc_modules.*); never touches the rhino submodule
 │   ├── test_connection.py

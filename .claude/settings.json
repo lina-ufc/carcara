@@ -2,5 +2,18 @@
   "env": {
     "CAVEMAN_DEFAULT_MODE": "ultra",
     "PONYTAIL_DEFAULT_MODE": "ultra"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf 'PROJECT OVERRIDE: caveman level = ultra (not full). ponytail level = ultra. Answer in English, caveman ultra, concise; one short line when a long step starts, no recap after. Delegate when work needs opening more than 3 files, or you do not know which files to open; ALWAYS pass model on the dispatch or it silently runs on the session model. Bulk work goes to the cheapest tier that can do it: haiku mechanical, sonnet default. Escalate to opus only after a cheaper tier failed, justified in one line. Never dispatch fable on your own initiative: when opus has also failed, stop and offer it, and spawn it only if the owner agrees that turn. Never delegate final verification, irreversible ops, or the judgement asked of you. Heavy task (4+ files / new subsystem / ambiguous / multi-session) => brainstorming -> spec -> writing-plans -> executing-plans. Simple task => just do it. Site + CIM notes: ../lina-cim; exercises stay here. Full contract: CLAUDE.md.\\n'"
+          }
+        ]
+      }
+    ]
   }
 }
