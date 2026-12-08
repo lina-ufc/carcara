@@ -1,0 +1,11 @@
+# Same bytes on Windows and macOS checkouts: text normalized to LF in the repo.
+* text=auto eol=lf
+
+# Binary artifacts — never touch line endings or diff as text.
+*.ghuser binary
+*.gh binary
+*.ghx binary
+*.png binary
+*.jpg binary
+*.dll binary
+*.zip binary

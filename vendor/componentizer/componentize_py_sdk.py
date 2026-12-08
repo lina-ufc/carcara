@@ -180,8 +180,8 @@ def create_python_sdk_ghuser(source: str, target: str,
     """
     import System
     import System.IO
-    import System.Drawing
     from GH_IO.Serialization import GH_LooseChunk
+    from icon_patch import ICON_ITEM, bitmap_icon_blob
 
     icon_path = os.path.join(source, "icon.png")
     code_path = os.path.join(source, "code.py")
@@ -231,8 +231,7 @@ def create_python_sdk_ghuser(source: str, target: str,
     inner = GH_LooseChunk("UserObject")
     inner.SetString("Description", description)
     inner.SetBoolean("GraftStandardOutputLines", True)
-    bitmap_icon = System.Drawing.Bitmap.FromStream(System.IO.MemoryStream(icon_bytes))
-    inner.SetDrawingBitmap("IconOverride", bitmap_icon)
+    inner.SetByteArray(ICON_ITEM, icon_bytes)  # Carcara: re-typed to bitmap below (no System.Drawing)
     inner.SetGuid("InstanceGuid", instance_guid)
     inner.SetBoolean("MarshGuids", ghpython_data.get("marshalGuids", False))
     inner.SetBoolean("MarshInputs", False)
@@ -314,6 +313,6 @@ def create_python_sdk_ghuser(source: str, target: str,
     root.SetString("SubCategory", subcategory)
     root.SetGuid("InstanceGuid", instance_guid)
     root.SetByteArray("Icon", icon_bytes)
-    root.SetByteArray("Object", inner.Serialize_Binary())
+    root.SetByteArray("Object", bitmap_icon_blob(inner.Serialize_Binary()))
 
     System.IO.File.WriteAllBytes(target, root.Serialize_Binary())

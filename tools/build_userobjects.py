@@ -19,7 +19,63 @@ RHINO_SEARCH_PATHS = [
     r"C:\Program Files\Rhino 8\Plug-ins\Grasshopper",
     r"C:\Program Files\Rhino 8 WIP\Plug-ins\Grasshopper",
     os.path.expandvars(r"%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\Grasshopper"),
+    # macOS: the runtime GH_IO (not Resources/ref/net48, a reference-only assembly).
+    "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/"
+    "Resources/ManagedPlugIns/GrasshopperPlugin.rhp",
 ]
+
+# macOS only: GH_IO.dll (a net48 image) references Eto, System.Windows.Forms and
+# System.Drawing. Under .NET (coreclr) its types fail to load unless Rhino's own
+# copies of those assemblies are loaded first. Paths relative to RhCore Resources/.
+MAC_GHIO_DEPS = [
+    "System.Drawing.Common.dll",
+    "Eto.dll",
+    "System.Windows.Forms.Primitives.dll",
+    "System.Windows.Forms.dll",
+]
+MAC_DOTNET_ROOTS = ["/opt/homebrew/opt/dotnet/libexec", "/usr/local/share/dotnet",
+                    "/usr/local/opt/dotnet/libexec"]
+
+
+def load_clr_runtime():
+    """Select the pythonnet runtime before the first `import clr`.
+
+    Windows: default .NET Framework (netfx) — unchanged legacy behaviour.
+    macOS/Linux: pythonnet would default to mono; use .NET (coreclr) instead.
+    Needs a .NET runtime (`brew install dotnet`); DOTNET_ROOT overrides the search.
+    """
+    if sys.platform == "win32":
+        return
+    from pythonnet import load
+
+    root = os.environ.get("DOTNET_ROOT") or next(
+        (r for r in MAC_DOTNET_ROOTS if os.path.isdir(r)), None)
+    if not root:
+        print("ERROR: no .NET runtime found. Install it with `brew install dotnet`,")
+        print("  or set DOTNET_ROOT to the folder holding the `shared/` runtimes.")
+        sys.exit(1)
+    try:
+        load("coreclr", dotnet_root=root)
+    except Exception as exc:
+        print(f"ERROR: cannot start .NET (coreclr) from {root}: {exc}")
+        sys.exit(1)
+
+
+def add_ghio_reference(ghio_path):
+    import clr
+
+    if sys.platform != "win32":
+        # Rhino's Resources/ folder: .../RhCore.framework/Versions/A/Resources
+        resources = os.path.dirname(os.path.dirname(os.path.dirname(ghio_path)))
+        for dep in MAC_GHIO_DEPS:
+            dep_path = os.path.join(resources, dep)
+            if os.path.isfile(dep_path):
+                clr.AddReference(dep_path)
+            else:
+                print(f"WARNING: {dep} not found next to Rhino ({dep_path}); GH_IO may fail to load")
+        clr.AddReference(ghio_path)
+    else:
+        clr.AddReference(os.path.splitext(ghio_path)[0])
 
 
 def find_ghio_dll(explicit=None):
@@ -65,6 +121,7 @@ def main():
     args = parser.parse_args()
 
     try:
+        load_clr_runtime()
         import clr  # noqa: F401
     except ImportError:
         print("ERROR: pythonnet not installed. Run: pip install 'pythonnet>=3.0'")
@@ -74,10 +131,11 @@ def main():
     if not ghio_path:
         print("ERROR: GH_IO.dll not found.")
         print("  Copy from Rhino 8 to vendor/ghio/GH_IO.dll, or pass --ghio <path>")
+        print("  (macOS: .../Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/"
+              "Resources/ManagedPlugIns/GrasshopperPlugin.rhp/GH_IO.dll)")
         sys.exit(1)
 
-    import clr as _clr
-    _clr.AddReference(os.path.splitext(ghio_path)[0])
+    add_ghio_reference(ghio_path)
 
     if VENDOR_COMPONENTIZER not in sys.path:
         sys.path.insert(0, VENDOR_COMPONENTIZER)
