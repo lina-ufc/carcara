@@ -87,7 +87,7 @@ def main(argv=None):
         shown = args.out.relative_to(ROOT)
     except ValueError:
         shown = args.out
-    print(f"{len(data['components'])} components → {shown.as_posix()}")
+    print(f"{len(data['components'])} components -> {shown.as_posix()}")
     return 0
 
 
