@@ -61,9 +61,9 @@ So **the only switch you flip to make a component SDK is `isAdvancedMode: true` 
 
 Build / deploy is unchanged:
 
-```powershell
+```bash
 conda run -n carcara python tools/build_userobjects.py
-powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
+conda run -n carcara python tools/deploy.py
 ```
 
 ---
@@ -73,16 +73,10 @@ powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
 ```python
 import sys, os
 # --- sys.path bootstrap so `import crc_modules` resolves (GHPython has no __file__) ---
-_bases = []
-_appdata = os.environ.get("APPDATA")
-if _appdata:
-    _bases.append(os.path.join(_appdata, "Grasshopper", "UserObjects", "carcara"))
-_bases.append(os.path.join(
-    os.path.expanduser("~"), "Library", "Application Support", "McNeel",
-    "Rhinoceros", "8.0", "Plug-ins", "Grasshopper", "UserObjects", "carcara"))
-for _b in _bases:
-    if os.path.isdir(_b) and _b not in sys.path:
-        sys.path.insert(0, _b)
+import Grasshopper
+_carcara_path = os.path.join(Grasshopper.Folders.DefaultUserObjectFolder, "carcara")  # per-OS
+if os.path.isdir(_carcara_path) and _carcara_path not in sys.path:
+    sys.path.insert(0, _carcara_path)
 
 from ghpythonlib.componentbase import executingcomponent as component
 import Rhino
@@ -227,7 +221,7 @@ and an `icon.png`.
 3. `conda run -n carcara python tools/build_userobjects.py` — confirm the bundle reports `[OK]` and
    routed through the SDK builder.
 4. `conda run -n carcara python -m pytest tests/ -q` — pure modules stay green; no Rhino leak.
-5. `tools/deploy.ps1`, restart Grasshopper, confirm the viewport preview renders and the clip box
+5. `conda run -n carcara python tools/deploy.py`, restart Grasshopper, confirm the viewport preview renders and the clip box
    frames the camera.
 
 ## 8. Verifying the built schema

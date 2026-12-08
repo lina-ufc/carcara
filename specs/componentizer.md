@@ -20,7 +20,8 @@ The Ladybug Tools / COMPAS ecosystem solved this years ago with a small Python t
 |---|---|---|
 | `compas-actions.ghpython_components` | Upstream componentizer scripts | GitHub (vendored at `vendor/componentizer/`) |
 | `componentize_cpy.py` | The CPython-3 variant we use (Rhino 8) | `vendor/componentizer/componentize_cpy.py` |
-| `GH_IO.dll` | Grasshopper's serialization assembly | Bundled with Rhino 8, or auto-fetched from NuGet |
+| `GH_IO.dll` | Grasshopper's serialization assembly | Local Rhino 8 install (Windows or macOS) |
+| `icon_patch.py` | Carcara addition: writes the icon without `System.Drawing` (byte array → re-typed to drawing-bitmap), so the build runs on macOS | `vendor/componentizer/icon_patch.py` |
 | `pythonnet` (`clr`) | CPython ↔ .NET bridge so we can call `GH_IO.dll` from Python 3.11+ | `pip install pythonnet>=3.0` |
 | `build_userobjects.py` | Carcara-specific thin wrapper | `tools/` |
 
@@ -151,19 +152,13 @@ Minimal template:
 import sys
 import os
 
-# GHPython has no __file__; the installer copies the deployable folder to
-# .../UserObjects/carcara (package at .../carcara/crc_modules). Put the parent
-# on sys.path so `import crc_modules` resolves.
-_bases = []
-_appdata = os.environ.get("APPDATA")
-if _appdata:
-    _bases.append(os.path.join(_appdata, "Grasshopper", "UserObjects", "carcara"))
-_bases.append(os.path.join(
-    os.path.expanduser("~"), "Library", "Application Support", "McNeel",
-    "Rhinoceros", "8.0", "Plug-ins", "Grasshopper", "UserObjects", "carcara"))
-for _b in _bases:
-    if os.path.isdir(_b) and _b not in sys.path:
-        sys.path.insert(0, _b)
+import Grasshopper
+
+# GHPython has no __file__. Grasshopper resolves the per-OS UserObjects folder
+# (Windows and macOS differ); the package sits at .../carcara/crc_modules.
+_carcara_path = os.path.join(Grasshopper.Folders.DefaultUserObjectFolder, "carcara")
+if os.path.isdir(_carcara_path) and _carcara_path not in sys.path:
+    sys.path.insert(0, _carcara_path)
 
 from crc_modules.db.query import run_query
 
@@ -201,7 +196,7 @@ Per the upstream README:
 | Rhino 8 (CPython) | Python 3.9+ with `pythonnet` | `componentize_cpy.py` | `GH_IO.dll` from Rhino 8 |
 | Rhino 8 (IronPython v2) | IronPython 2.7.8.1 | `componentize_ipy_v2.py` | `GH_IO.dll` |
 
-**Carcara uses row 2 only.** Rhino does not have to be installed on the build machine — the componentizer will fetch `GH_IO.dll` from NuGet if it cannot find one locally. But fetching adds a network call to every build, so on dev machines we point at the local Rhino install for speed.
+**Carcara uses row 2 only.** Rhino 8 must be installed on the build machine: `build_userobjects.py` has no NuGet fallback (the upstream CLI's `fetch_ghio_lib` pulls a Windows `lib/net48` build and is not wired in). The .NET runtime differs per OS (Windows: .NET Framework; macOS: coreclr via `brew install dotnet`). See [`python-execution.md`](python-execution.md).
 
 ### `GH_IO.dll` search order
 
@@ -211,40 +206,47 @@ Per the upstream README:
 2. `C:\Program Files\Rhino 8\Plug-ins\Grasshopper\`
 3. `C:\Program Files\Rhino 8 WIP\Plug-ins\Grasshopper\`
 4. `%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\Grasshopper\` (user-installed Rhino)
-5. Fall back: let the componentizer download from NuGet into a temp directory.
+5. macOS: `/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ManagedPlugIns/GrasshopperPlugin.rhp/`
+   (not `Resources/ref/net48/`, which is a reference-only assembly). Rhino's `Eto`, `System.Windows.Forms(.Primitives)`,
+   `System.Drawing.Common` from `Resources/` are preloaded first, or GH_IO's types fail to load under coreclr.
+
+No NuGet fallback. If nothing is found the build exits with a hint.
 
 ---
 
 ## 9. Running the build
 
-### Local dev (Windows, Rhino 8 installed)
+### Local dev (Windows or macOS, Rhino 8 installed)
 
-```powershell
-# one-time
-pip install pythonnet>=3.0 requests
+```bash
+# one-time (both OSes)
+conda run -n carcara pip install -r requirements.txt
+# one-time, macOS only: .NET runtime for pythonnet
+brew install dotnet
 
 # every build
-python tools/build_userobjects.py
+conda run -n carcara python tools/build_userobjects.py
 ```
 
 Outputs go to `release/userobjects/` (committed; shipped to users).
 
 ### With a version tag
 
-```powershell
-python tools/build_userobjects.py --version 1.0.0
+```bash
+conda run -n carcara python tools/build_userobjects.py --version 1.0.0
 ```
 
 ### Clean rebuild
 
-```powershell
-python tools/build_userobjects.py --clean
+```bash
+conda run -n carcara python tools/build_userobjects.py --clean
 ```
 
 ### Explicit DLL path
 
-```powershell
-python tools/build_userobjects.py --ghio "C:\Program Files\Rhino 8\Plug-ins\Grasshopper"
+```bash
+conda run -n carcara python tools/build_userobjects.py --ghio "C:\Program Files\Rhino 8\Plug-ins\Grasshopper"
+conda run -n carcara python tools/build_userobjects.py --ghio "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ManagedPlugIns/GrasshopperPlugin.rhp"
 ```
 
 ### CI (GitHub Actions sketch)
@@ -261,7 +263,7 @@ python tools/build_userobjects.py --ghio "C:\Program Files\Rhino 8\Plug-ins\Gras
     path: release/userobjects/*.ghuser
 ```
 
-No Rhino install is required in CI — `GH_IO.dll` is pulled from NuGet by the componentizer the first time. Cache `vendor/componentizer/` and (optionally) the downloaded `GH_IO.dll` between runs.
+Sketch only, not wired up. CI would need a `GH_IO.dll` (plus, on mac runners, Rhino's Eto/WinForms shims) since our wrapper has no NuGet fallback. A Windows runner with a vendored `vendor/ghio/GH_IO.dll` is the simplest route.
 
 ---
 
@@ -269,7 +271,7 @@ No Rhino install is required in CI — `GH_IO.dll` is pulled from NuGet by the c
 
 Installing is **one** copy: the whole deployable `release/` folder → the
 UserObjects folder. It carries the `crc_modules` package, the built
-`userobjects/*.ghuser`, and `version.txt` together. `tools/deploy.ps1` does it for dev;
+`userobjects/*.ghuser`, and `version.txt` together. `tools/deploy.py` does it for dev (Win + mac);
 end users get it via the GitHub installer (`build/installer/`). GHPython has
 no `__file__`, so each `code.py` puts `…/UserObjects/carcara` on `sys.path` and
 imports `crc_modules`.
@@ -286,14 +288,14 @@ Deployed layout:
 UserObjects folders:
 
 - **Windows**: `%APPDATA%\Grasshopper\UserObjects\carcara\`
-- **macOS**: `~/Library/Application Support/McNeel/Rhinoceros/8.0/Plug-ins/Grasshopper/UserObjects/carcara/`
+- **macOS**: `~/Library/Application Support/McNeel/Rhinoceros/8.0/Plug-ins/Grasshopper (b45a29b1-4343-4035-989e-044e8580d9cf)/UserObjects/carcara/`
 
 > Copying only the `.ghuser` yields `No module named 'crc_modules'`. Ship the
 > whole `release/` folder so the package is on Rhino's Python path.
 
 Third-party deps (e.g. `psycopg2` for DB components) must also be importable by
-Rhino's Python. They are installed once by `build/installer/install_python_libs.py`
-(run before the components are used).
+Rhino's Python. Each component's `code.py` carries a `# r: psycopg2-binary` / `# r: shapely`
+directive, so Rhino's ScriptEditor installs them on first run (both OSes).
 
 Restart Grasshopper (or reload the user objects via the GH menu) and the components appear in the **Carcara** tab.
 
@@ -304,11 +306,12 @@ Restart Grasshopper (or reload the user objects via the GH menu) and the compone
 | Symptom | Cause | Fix |
 |---|---|---|
 | `ImportError: No module named 'clr'` when running build | `pythonnet` not installed | `pip install pythonnet>=3.0` |
-| `Could not load file or assembly 'GH_IO'` | DLL not on disk and NuGet fetch blocked | Pass `--ghio` pointing at a folder that contains `GH_IO.dll` |
+| `Could not load file or assembly 'GH_IO'` / `No module named 'GH_IO'` | DLL not found, or (macOS) Eto/WinForms shims not preloaded | Pass `--ghio`; on mac see [`python-execution.md`](python-execution.md) troubleshooting |
+| macOS: `Failed to create a default .NET runtime … "mono"` | `clr` imported before coreclr was selected / no dotnet | `brew install dotnet`; run via `build_userobjects.py` |
 | Built `.ghuser` opens with all params blank | `metadata.json` typo in param names, or `inputParameters` missing/empty | Validate `metadata.json` against §4; check `name` fields |
 | Same component appears twice in toolbar after upgrade | `instanceGuid` changed between releases | Freeze `instanceGuid` per §4 — never let it regenerate after first ship |
 | Componentizer skips a bundle silently | Missing `metadata.json`, `code.py`, or `icon.png` | `build_userobjects.py` prints `SKIP <name>: missing [...]` — supply the missing file |
-| `code.py` runs in Rhino but fails to import `crc_modules` | the `carcara/` folder isn't in UserObjects, or the `sys.path` bootstrap doesn't resolve | Run `install_carcara.py` (or `deploy.ps1`); confirm `…\UserObjects\carcara\crc_modules` exists |
+| `code.py` runs in Rhino but fails to import `crc_modules` | the `carcara/` folder isn't in UserObjects, or the `sys.path` bootstrap doesn't resolve | Run `install_carcara.py` (or `tools/deploy.py`); confirm `…/UserObjects/carcara/crc_modules` exists |
 
 ---
 

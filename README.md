@@ -43,7 +43,7 @@ Three design decisions cut across all subcategories:
 
 ## Install
 
-> **Prerequisites:** Rhino 8 (Windows 10/11 primary, macOS secondary) and an active internet connection during installation. No git, no pip, no manual file copying.
+> **Prerequisites:** Rhino 8 (Windows 10/11 or macOS) and an active internet connection during installation. No git, no pip, no manual file copying.
 
 **1. Download the installer**
 [**`carcara_setup_rev00.gh`**](https://github.com/eugeniomoreira-iaud/carcara/raw/master/build/installer/carcara_setup_rev00.gh) — a small Grasshopper definition that bootstraps the whole plugin.
@@ -89,7 +89,7 @@ A minimal end-to-end workflow:
 │   └── installer/                      ← bootstrap installers (delivered as .gh)
 │
 ├── tests/                              ← pytest (DB mocked; no live database needed)
-├── tools/                              ← dev utilities (build_userobjects.py, make_release.py, deploy.ps1)
+├── tools/                              ← dev utilities (build_userobjects.py, make_release.py, deploy.py)
 ├── vendor/                             ← componentizer + GH_IO.dll (build toolchain)
 ├── legacy-0.4.0-beta.2/                ← read-only reference of the original plugin
 ├── pyproject.toml  requirements.txt
@@ -108,9 +108,9 @@ The source package lives *inside* the deployable folder (`release/crc_modules/`)
 | Python | CPython 3.11+ (Rhino 8 ScriptEditor) |
 | Database | PostgreSQL 14+ with PostGIS 3+ |
 | DB driver | `psycopg2` (no ODBC) |
-| Runtime deps | `psycopg2`, `shapely`, `svgwrite`, `matplotlib` |
-| Build/dev deps | `pythonnet`, `pytest`, `python-dotenv`, `requests` |
-| OS | Windows 10/11 (primary), macOS (secondary) |
+| Runtime deps | `psycopg2-binary`, `shapely` (SVG/charts are pure stdlib) |
+| Build/dev deps | `pythonnet` (+ .NET runtime on macOS: `brew install dotnet`), `pytest`, `python-dotenv` |
+| OS | Windows 10/11 and macOS (both supported for use and development) |
 
 ***
 

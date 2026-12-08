@@ -95,15 +95,16 @@ That is enough for me to write both `metadata.json` and `code.py` correctly.
 ## How to install for testing
 
 Components need BOTH the `.ghuser` files AND the `crc_modules` package on
-Rhino's path. `tools/deploy.ps1` does both in one shot by mirroring the whole
-`release/` folder into `%APPDATA%\Grasshopper\UserObjects\carcara\`.
+Rhino's path. `tools/deploy.py` does both in one shot by mirroring the whole
+`release/` folder into Grasshopper's UserObjects `carcara/` folder (Windows and macOS;
+paths in `specs/python-execution.md`).
 
 Every "Grasshopper checkpoint" section assumes this install step:
 
-**Windows**
-```powershell
-python tools/build_userobjects.py
-powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
+**Windows / macOS**
+```bash
+conda run -n carcara python tools/build_userobjects.py
+conda run -n carcara python tools/deploy.py
 ```
 
 Then **restart Grasshopper** (close + reopen Rhino, or reload GH) — `.ghuser`

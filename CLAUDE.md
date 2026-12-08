@@ -1,5 +1,11 @@
 # Carcara Plugin — Development Specification
 
+> **Session defaults for this repo: caveman `ultra` + ponytail `ultra`.** Set in
+> `.claude/settings.json` (`CAVEMAN_DEFAULT_MODE`, `PONYTAIL_DEFAULT_MODE`). Terse chat (no
+> filler, fragments ok; normal prose in docs, specs, commits, code comments, security warnings);
+> laziest working solution, shortest diff, YAGNI. Restate both in every subagent prompt —
+> subagents do not inherit them.
+
 ## Overview
 
 Carcara is a Python-based Grasshopper plugin for Rhino 8 that bridges PostGIS spatial databases with parametric design workflows. It enables architects and researchers to query, visualize, and export geospatial data directly from the Grasshopper canvas without leaving the design environment.
@@ -32,7 +38,7 @@ This document is the authoritative specification for agentic and collaborative d
 | Database | PostgreSQL 14+ with PostGIS 3+ |
 | DB driver | `psycopg2` (no ODBC) |
 | Package manager | conda (environment: `carcara`) |
-| OS | Windows 10/11 (primary), macOS (secondary) |
+| OS | Windows 10/11 and macOS — both first-class for dev **and** runtime; every change must keep working on both |
 
 ***
 
@@ -71,7 +77,6 @@ carcara/                              ← Repository root
 │   │   │   └── icon.png            ← 24×24 PNG
 │   │   └── …(one folder per component)
 │   └── installer/                  ← Self-contained bootstrap installers (delivered in a .gh)
-│       ├── install_python_libs.py  ← pip-installs deps into Rhino 8 CPython
 │       └── install_carcara.py      ← downloads repo zip, copies release/ → UserObjects
 │
 ├── specs/                          ← Internal specs and how-tos.
@@ -87,7 +92,7 @@ carcara/                              ← Repository root
 │   ├── decode_ghuser.py            ← Canonical legacy .ghuser decoder (stdlib only)
 │   ├── build_userobjects.py        ← Build script: bundles → release/userobjects/*.ghuser
 │   ├── make_release.py             ← Build + stamp version.txt (run before a release)
-│   └── deploy.ps1                  ← Dev: copy release/ → UserObjects/carcara/
+│   └── deploy.py                   ← Dev: mirror release/ → UserObjects/carcara/ (Win + mac)
 │
 ├── implementation-plans/           ← Phase-by-phase rebuild plans (00–12) + _archive/
 │
@@ -402,22 +407,16 @@ Plain Python source that runs as the component's `RunScript` body. Pattern:
 import sys
 import os
 
+import Grasshopper
+
 # Make the crc_modules package importable from a Grasshopper Python 3 component.
 # GHPython runs this code from an in-memory string, so __file__ is undefined.
-# The installer copies the whole deployable folder to:
-#   %APPDATA%\Grasshopper\UserObjects\carcara\   (Windows)
-# with the package at .../carcara/crc_modules. Put the PARENT (.../carcara) on
-# sys.path so `import crc_modules` resolves.
-_bases = []
-_appdata = os.environ.get("APPDATA")
-if _appdata:
-    _bases.append(os.path.join(_appdata, "Grasshopper", "UserObjects", "carcara"))
-_bases.append(os.path.join(
-    os.path.expanduser("~"), "Library", "Application Support", "McNeel",
-    "Rhinoceros", "8.0", "Plug-ins", "Grasshopper", "UserObjects", "carcara"))
-for _b in _bases:
-    if os.path.isdir(_b) and _b not in sys.path:
-        sys.path.insert(0, _b)
+# Grasshopper.Folders.DefaultUserObjectFolder resolves the per-OS UserObjects folder
+# (Windows %APPDATA%\Grasshopper\UserObjects, macOS .../Grasshopper (b45a29b1-…)/UserObjects).
+# Never hardcode OS paths here. Put the PARENT (.../carcara) on sys.path.
+_carcara_path = os.path.join(Grasshopper.Folders.DefaultUserObjectFolder, "carcara")
+if os.path.isdir(_carcara_path) and _carcara_path not in sys.path:
+    sys.path.insert(0, _carcara_path)
 
 from crc_modules.db.query import run_query
 
@@ -470,15 +469,16 @@ did.
 
 ## Build Pipeline
 
-`.ghuser` files are **binary `GH_Archive` artifacts** produced by the componentizer. They are never written by hand, never zipped manually, and never committed to git.
+`.ghuser` files are **binary `GH_Archive` artifacts** produced by the componentizer. They are never written by hand and never zipped manually. The built `release/userobjects/*.ghuser` **are committed** (`.gitignore` un-ignores them) because users install from the repo zip.
 
 ### Toolchain
 
 | Tool | Purpose |
 |---|---|
 | `componentize_cpy.py` | Upstream script from `compas-dev/compas-actions.ghpython_components` that writes binary `.ghuser` files via `GH_IO.dll` |
-| `GH_IO.dll` | Grasshopper's serialization assembly. Bundled with Rhino 8 or fetched from NuGet. |
-| `pythonnet` (`clr`) | Bridges CPython 3.11+ to `GH_IO.dll` |
+| `GH_IO.dll` | Grasshopper's serialization assembly, taken from the local Rhino 8 install (no NuGet fallback in our wrapper). |
+| `pythonnet` (`clr`) | Bridges CPython 3.11+ to `GH_IO.dll`. Windows: .NET Framework. macOS: .NET coreclr (`brew install dotnet`) |
+| `icon_patch.py` | Local addition in `vendor/componentizer/`: writes the component icon without `System.Drawing` (which is unusable outside Rhino on macOS), same path on both OSes |
 | `build_userobjects.py` | Thin local wrapper that invokes the componentizer with our paths |
 
 ### Build script: `tools/build_userobjects.py`
@@ -486,7 +486,7 @@ did.
 The wrapper must:
 
 1. Ensure `pythonnet` is importable (else error with install instructions).
-2. Locate `GH_IO.dll` — search Rhino 8 install paths first, then fall back to NuGet fetch.
+2. Select the .NET runtime (non-Windows: `pythonnet.load("coreclr")`), then locate `GH_IO.dll` in the Rhino 8 install (Windows `C:\Program Files\Rhino 8\…`, macOS `/Applications/Rhino 8.app/…/ManagedPlugIns/GrasshopperPlugin.rhp`). On macOS, preload Rhino's Eto/WinForms/System.Drawing.Common first.
 3. Locate `componentize_cpy.py` (vendored in `vendor/componentizer/` or fetched at build time).
 4. Invoke it with `source=build/components`, `target=release/userobjects`, `--ghio <path>`, `--version <from pyproject.toml>`.
 5. Surface any per-component failures without aborting the whole build.
@@ -501,23 +501,25 @@ conda run -n carcara python tools/build_userobjects.py
 
 Run from the repository root. Output: `release/userobjects/*.ghuser` (committed).
 
-> **Environment note:** On Windows PowerShell, the `python` command resolves to the Windows Store stub unless the conda `carcara` environment is activated. Always prefix with `conda run -n carcara` (or use the full interpreter path). See [`specs/python-execution.md`](specs/python-execution.md) for details.
+> **Environment note:** Always prefix with `conda run -n carcara`. Per-OS setup (Windows Store
+> python stub, macOS .NET runtime + GH_IO path), verification commands and troubleshooting:
+> [`specs/python-execution.md`](specs/python-execution.md). Read it before touching the build on a new machine.
 
 Installing is **one** copy: the whole deployable `release/` folder → the
 UserObjects folder. It carries the `crc_modules` package, the built
-`userobjects/*.ghuser`, and `version.txt` together. `deploy.ps1` does this for
+`userobjects/*.ghuser`, and `version.txt` together. `tools/deploy.py` does this for
 dev; end users get it via the GitHub installer (`build/installer/`).
 
 - **Windows**: `%APPDATA%\Grasshopper\UserObjects\carcara\`
-- **macOS**: `~/Library/Application Support/McNeel/Rhinoceros/8.0/Plug-ins/Grasshopper/UserObjects/carcara/`
+- **macOS**: `~/Library/Application Support/McNeel/Rhinoceros/8.0/Plug-ins/Grasshopper (b45a29b1-4343-4035-989e-044e8580d9cf)/UserObjects/carcara/`
 
 Components put `…/UserObjects/carcara` on `sys.path` and `import crc_modules`.
 Copying only the `.ghuser` gives `No module named 'crc_modules'` — ship the
 whole folder.
 
-```powershell
+```bash
 conda run -n carcara python tools/make_release.py    # build + stamp version.txt
-powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
+conda run -n carcara python tools/deploy.py          # mirror release/ → UserObjects/carcara (Win + mac)
 ```
 
 DB components need `psycopg2` (and geometry components `shapely`) available to Rhino's Python; their `code.py` carries a `# r: psycopg2-binary` / `# r: shapely` directive so Rhino installs it on first run.
@@ -529,7 +531,7 @@ DB components need `psycopg2` (and geometry components `shapely`) available to R
 ### Runtime (required by end users)
 
 ```
-psycopg2>=2.9    # DB components (installed in Rhino via `# r: psycopg2-binary`)
+psycopg2-binary>=2.9  # DB components (installed in Rhino via `# r: psycopg2-binary`)
 shapely>=2.0     # geometry/WKT components (installed via `# r: shapely`)
 ```
 
@@ -542,12 +544,12 @@ shapely>=2.0     # geometry/WKT components (installed via `# r: shapely`)
 python-dotenv
 pytest
 pythonnet>=3.0    # required by build_userobjects.py to call GH_IO.dll
-requests          # optional: NuGet fallback fetch of GH_IO.dll
+requests          # currently unused (legacy NuGet-fallback idea); safe to drop
 ```
 
 Verify the runtime deps are importable in the Rhino 8 CPython environment:
 
-```powershell
+```bash
 conda run -n carcara python -c "import psycopg2, shapely; print('OK')"
 ```
 
@@ -563,7 +565,7 @@ conda run -n carcara pytest tests/ -v
 
 Run from the repository root.
 
-> **Environment note:** On Windows PowerShell, the `python` command resolves to the Windows Store stub unless the conda `carcara` environment is activated. Always prefix with `conda run -n carcara` (or use the full interpreter path). See [`specs/python-execution.md`](specs/python-execution.md) for details.
+> **Environment note:** Always prefix with `conda run -n carcara`. Per-OS details: [`specs/python-execution.md`](specs/python-execution.md).
 
 ### Test file naming
 
@@ -719,3 +721,4 @@ When generating code for this repository, an AI agent must:
 12. **Paths are repo-root relative.** All commands (`pytest`, `python tools/build_userobjects.py`) run from the repository root. There is no install step — `release/` is already on `sys.path`.
 13. **Component layout is the componentizer bundle layout.** Each component is `build/components/CRC_<Name>/{metadata.json, code.py, icon.png}`. Flat, no subcategory subdirs. Subcategory is a metadata field. See [`specs/componentizer.md`](specs/componentizer.md) for the full schema and rationale.
 14. **Never `float()` the `Cx`/`Cy` correction values.** They are numeric **text**, applied as a false-origin shift **inside SQL** (`ST_Translate`), to avoid the precision loss that motivates the whole correction system. Validate them as numeric literals via `utils/correction.py`, then embed verbatim. See [Coordinate Correction](#coordinate-correction-projected-coordinates--false-origin).
+15. **Keep Windows and macOS both working.** No hardcoded OS paths in components or `crc_modules` (use `Grasshopper.Folders.*` / `os.path`); no `System.Drawing` or other Windows-only .NET in build tooling; write text with `"\n"`, not `os.linesep`. Dev tools must run on both (`tools/*.py`, no PowerShell-only scripts). Setup and gotchas: [`specs/python-execution.md`](specs/python-execution.md).
