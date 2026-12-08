@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "Creates a PostGIS table with attribute columns AND a geometry column named 'geom' (type auto-detected). Geometry is a DataTree: branch per row; more than one item per branch = multipart. Applies false-origin (Cx/Cy) add-back in SQL. Not a file export.",
+  "description_pt": "Cria uma tabela PostGIS com colunas de atributos E uma coluna de geometria chamada 'geom' (tipo detectado automaticamente). A geometria é uma DataTree: um ramo por linha; mais de um item por ramo = multiparte. Soma de volta a falsa origem (Cx/Cy) no SQL. Não é exportação de arquivo.",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password",
+        "description_pt": "String de conexão com a senha codificada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to CREATE the table and INSERT rows (destructive if replace_table=True)",
+        "description_pt": "Defina True para executar o CREATE da tabela e o INSERT das linhas (destrutivo se replace_table=True).",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Target schema",
+        "description_pt": "Schema de destino.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table name to create",
+        "description_pt": "Nome da tabela a criar.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -45,6 +50,7 @@
         "name": "columnNames",
         "nickname": "cols",
         "description": "Attribute column names (parallel to column_types; optional — geometry-only table allowed)",
+        "description_pt": "Nomes das colunas de atributos (paralelos a column_types; opcional — tabela só com geometria é permitida).",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -52,6 +58,7 @@
         "name": "columnTypes",
         "nickname": "types",
         "description": "SQL types parallel to column_names (e.g. text, integer, double precision)",
+        "description_pt": "Tipos SQL paralelos a column_names (p. ex. text, integer, double precision).",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -59,6 +66,7 @@
         "name": "values",
         "nickname": "vals",
         "description": "Attribute DataTree — branch per row, parallel to geometry branches (optional)",
+        "description_pt": "DataTree de atributos — um ramo por linha, paralelo aos ramos de geometria (opcional).",
         "typeHintID": "str",
         "scriptParamAccess": "tree"
       },
@@ -66,6 +74,7 @@
         "name": "idValues",
         "nickname": "ids",
         "description": "Optional DataTree of primary-key values — branch per row (one id per branch); omit for auto-increment id",
+        "description_pt": "DataTree opcional de valores de chave primária — um ramo por linha (um id por ramo); omita para id auto-incremental.",
         "typeHintID": "str",
         "scriptParamAccess": "tree"
       },
@@ -73,6 +82,7 @@
         "name": "geometry",
         "nickname": "geo",
         "description": "Rhino geometry DataTree — branch per row; >1 item per branch = multipart (required)",
+        "description_pt": "DataTree de geometria do Rhino — um ramo por linha; mais de 1 item por ramo = multiparte (obrigatório).",
         "typeHintID": "ghdoc",
         "scriptParamAccess": "tree"
       },
@@ -80,6 +90,7 @@
         "name": "srid",
         "nickname": "srid",
         "description": "SRID of the geometries (default 4326)",
+        "description_pt": "SRID das geometrias (padrão 4326).",
         "typeHintID": "int",
         "scriptParamAccess": "item"
       },
@@ -87,6 +98,7 @@
         "name": "Cx",
         "nickname": "cx",
         "description": "Correction X — false origin added back in SQL (numeric text, default '0')",
+        "description_pt": "Correção X — falsa origem somada de volta no SQL (texto numérico, padrão '0').",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -94,6 +106,7 @@
         "name": "Cy",
         "nickname": "cy",
         "description": "Correction Y — false origin added back in SQL (numeric text, default '0')",
+        "description_pt": "Correção Y — falsa origem somada de volta no SQL (texto numérico, padrão '0').",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -101,6 +114,7 @@
         "name": "replaceTable",
         "nickname": "rep",
         "description": "DROP TABLE IF EXISTS before CREATE (destructive)",
+        "description_pt": "Executa DROP TABLE IF EXISTS antes do CREATE (destrutivo).",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       }
@@ -108,11 +122,13 @@
     "outputParameters": [
       {
         "name": "affected",
-        "description": "Rows inserted"
+        "description": "Rows inserted",
+        "description_pt": "Linhas inseridas."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

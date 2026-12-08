@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "04.Dataviz",
   "description": "Converts Grasshopper Circle geometries to SVG <circle> element strings. Transforms center from Rhino Y-up to SVG Y-down using the canvas anchor.",
+  "description_pt": "Converte círculos do Grasshopper em strings de elemento SVG <circle>. Transforma o centro do sistema Y-para-cima do Rhino para o Y-para-baixo do SVG, usando a âncora do canvas.",
   "exposure": 4,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -13,16 +14,16 @@
     "marshalGuids": false,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "circle", "nickname": "c", "description": "Circle geometry or list of circles",                                    "typeHintID": "circle",  "scriptParamAccess": "list" },
-      { "name": "strokeColor",     "nickname": "sc", "description": "Stroke color or list of stroke colors. Default: none",                  "typeHintID": "color",   "scriptParamAccess": "list", "optional": true },
-      { "name": "strokeWidth",     "nickname": "sw", "description": "Stroke width or list of stroke widths. Default: 0",                    "typeHintID": "float",   "scriptParamAccess": "list" },
-      { "name": "fillColor",      "nickname": "f", "description": "Fill color or list of fill colors. Default: none",                     "typeHintID": "color",   "scriptParamAccess": "list", "optional": true },
-      { "name": "canvas", "nickname": "canvas", "description": "Canvas rectangle for Y-axis flipping. Default: (0,0,100,100)",              "typeHintID": "rectangle", "optional": true },
-      { "name": "dashPattern", "nickname": "dash", "description": "Stroke dash pattern e.g. '5,5'. Default: '' (solid)",                    "typeHintID": "str",     "scriptParamAccess": "list", "optional": true }
+      { "name": "circle", "nickname": "c", "description": "Circle geometry or list of circles", "description_pt": "Geometria de círculo ou lista de círculos.",                                    "typeHintID": "circle",  "scriptParamAccess": "list" },
+      { "name": "strokeColor",     "nickname": "sc", "description": "Stroke color or list of stroke colors. Default: none", "description_pt": "Cor do contorno ou lista de cores de contorno. Padrão: nenhuma.",                  "typeHintID": "color",   "scriptParamAccess": "list", "optional": true },
+      { "name": "strokeWidth",     "nickname": "sw", "description": "Stroke width or list of stroke widths. Default: 0", "description_pt": "Espessura do contorno ou lista de espessuras. Padrão: 0.",                    "typeHintID": "float",   "scriptParamAccess": "list" },
+      { "name": "fillColor",      "nickname": "f", "description": "Fill color or list of fill colors. Default: none", "description_pt": "Cor de preenchimento ou lista de cores de preenchimento. Padrão: nenhuma.",                     "typeHintID": "color",   "scriptParamAccess": "list", "optional": true },
+      { "name": "canvas", "nickname": "canvas", "description": "Canvas rectangle for Y-axis flipping. Default: (0,0,100,100)", "description_pt": "Retângulo do canvas, usado para inverter o eixo Y. Padrão: (0,0,100,100).",              "typeHintID": "rectangle", "optional": true },
+      { "name": "dashPattern", "nickname": "dash", "description": "Stroke dash pattern e.g. '5,5'. Default: '' (solid)", "description_pt": "Padrão de tracejado do contorno, p. ex. '5,5'. Padrão: '' (linha contínua).",                    "typeHintID": "str",     "scriptParamAccess": "list", "optional": true }
     ],
     "outputParameters": [
-      { "name": "svgCode", "description": "SVG element string(s); chain into CRC_SaveSVG for file export." },
-      { "name": "report",   "description": "Status message" }
+      { "name": "svgCode", "description": "SVG element string(s); chain into CRC_SaveSVG for file export.", "description_pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo." },
+      { "name": "report",   "description": "Status message", "description_pt": "Mensagem de status." }
     ]
   }
 }

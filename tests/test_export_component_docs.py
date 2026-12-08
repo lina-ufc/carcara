@@ -140,3 +140,10 @@ def test_components_json_in_sync():
     data = ecd.build_docs(ROOT / "build" / "components", ROOT / "pyproject.toml")
     on_disk = (ROOT / "docs" / "components.json").read_text(encoding="utf-8")
     assert ecd.dumps(data) == on_disk
+
+
+def test_all_pt_present():
+    data = ecd.build_docs(ROOT / "build" / "components", ROOT / "pyproject.toml")
+    for c in data["components"]:
+        for d in [c["description"]] + [p["description"] for p in c["inputs"] + c["outputs"]]:
+            assert isinstance(d["pt"], str) and d["pt"].strip(), c["id"]

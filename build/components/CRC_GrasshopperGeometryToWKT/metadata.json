@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Converts Grasshopper geometry (points, lines/polylines, polygons) to Well-Known Text. A branch with one geometry yields a single WKT; multiple uniform geometries yield a MULTI* WKT. No coordinate correction (geometry stays local).",
+  "description_pt": "Converte geometria do Grasshopper (pontos, linhas/polilinhas, polígonos) em Well-Known Text. Um ramo com uma geometria gera um único WKT; várias geometrias do mesmo tipo geram um WKT MULTI*. Sem correção de coordenadas (a geometria permanece local).",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "geometry",
         "nickname": "geo",
         "description": "Geometry or DataTree of geometries to convert (points, lines/polylines, polygons)",
+        "description_pt": "Geometria ou DataTree de geometrias a converter (pontos, linhas/polilinhas, polígonos).",
         "typeHintID": "ghdoc",
         "scriptParamAccess": "tree"
       }
@@ -24,11 +26,13 @@
     "outputParameters": [
       {
         "name": "WKT",
-        "description": "Well-Known Text per branch as DataTree"
+        "description": "Well-Known Text per branch as DataTree",
+        "description_pt": "Well-Known Text por ramo, como DataTree."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "Returns geometries from a table filtered by a spatial boundary with coordinate correction.",
+  "description_pt": "Retorna as geometrias de uma tabela filtradas por um limite espacial, com correção de coordenadas.",
   "exposure": 4,
   "componentVersion": "0.5-02",
   "date": "2026-06-18",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password",
+        "description_pt": "String de conexão com a senha codificada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Schema where the table is located",
+        "description_pt": "Schema onde a tabela está localizada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table to be queried",
+        "description_pt": "Tabela a ser consultada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -45,6 +50,7 @@
         "name": "spatialFilter",
         "nickname": "flt",
         "description": "Grasshopper geometries to act as spatial filter (list — all polygons dissolved into a single mask)",
+        "description_pt": "Geometrias do Grasshopper que atuam como filtro espacial (lista — todos os polígonos são dissolvidos em uma única máscara).",
         "typeHintID": "ghdoc",
         "scriptParamAccess": "list"
       },
@@ -52,6 +58,7 @@
         "name": "srid",
         "nickname": "srid",
         "description": "Spatial reference identifier for the spatial filter (default 4326)",
+        "description_pt": "Identificador de referência espacial do filtro espacial (padrão 4326).",
         "typeHintID": "int",
         "scriptParamAccess": "item"
       },
@@ -59,6 +66,7 @@
         "name": "function",
         "nickname": "fn",
         "description": "Filter function: 0 = ST_Intersects, 1 = ST_Contains",
+        "description_pt": "Função de filtro: 0 = ST_Intersects, 1 = ST_Contains.",
         "typeHintID": "int",
         "scriptParamAccess": "item"
       },
@@ -66,6 +74,7 @@
         "name": "Cx",
         "nickname": "cx",
         "description": "Correction X (false origin) - default 0",
+        "description_pt": "Correção X (falsa origem) — padrão 0.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -73,6 +82,7 @@
         "name": "Cy",
         "nickname": "cy",
         "description": "Correction Y (false origin) - default 0",
+        "description_pt": "Correção Y (falsa origem) — padrão 0.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -80,19 +90,23 @@
     "outputParameters": [
       {
         "name": "geometry",
-        "description": "Geometry list as DataTree"
+        "description": "Geometry list as DataTree",
+        "description_pt": "Lista de geometrias como DataTree."
       },
       {
         "name": "primaryKeys",
-        "description": "Primary keys as DataTree"
+        "description": "Primary keys as DataTree",
+        "description_pt": "Chaves primárias como DataTree."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       },
       {
         "name": "queries",
-        "description": "All SQL statements executed against the database (structured)"
+        "description": "All SQL statements executed against the database (structured)",
+        "description_pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
       }
     ]
   }

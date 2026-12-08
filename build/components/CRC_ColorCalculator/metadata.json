@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Calculates colors for mesh volumes based on numerical values. Supports continuous gradients, fixed class count, or custom class boundaries. Generates legend geometry and renders it directly in the Rhino viewport.",
+  "description_pt": "Calcula cores para volumes de malha a partir de valores numéricos. Aceita gradiente contínuo, número fixo de classes ou limites de classe personalizados. Gera a geometria da legenda e a desenha diretamente na viewport do Rhino.",
   "exposure": 4,
   "componentVersion": "0.5-02",
   "date": "2026-06-22",
@@ -13,22 +14,22 @@
     "marshalGuids": true,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "valueTree", "nickname": "val",  "description": "Tree of values for color mapping. One value per mesh.",                                                                                     "typeHintID": "ghdoc",   "scriptParamAccess": "tree" },
-      { "name": "colorGrad", "nickname": "col",  "description": "Color gradient or list of colors (min 2, default: Ladybug gradient).",                                                                     "typeHintID": "color",   "scriptParamAccess": "list" },
-      { "name": "classCount","nickname": "cls",  "description": "Number of classes (int, 0=continuous) OR list of class boundary floats e.g. [0,5,10].",                                                   "typeHintID": "ghdoc",   "scriptParamAccess": "list" },
-      { "name": "linear",    "nickname": "lin",  "description": "True=linear intervals, False=percentile-based (default: True).",                                                                           "typeHintID": "bool",    "scriptParamAccess": "item" },
-      { "name": "legendCfg", "nickname": "legCfg","description": "Legend config as 'key: value' pairs (title, min, max, segments, decimals, vertical, seg_height, seg_width, text_height, scale, etc.).", "typeHintID": "str",     "scriptParamAccess": "item" },
-      { "name": "legendPlane","nickname": "legPln", "description": "Base plane for legend positioning (default: World XY)",                                                                                   "typeHintID": "plane",   "scriptParamAccess": "item" }
+      { "name": "valueTree", "nickname": "val",  "description": "Tree of values for color mapping. One value per mesh.", "description_pt": "Árvore de valores para o mapeamento de cores. Um valor por malha.",                                                                                     "typeHintID": "ghdoc",   "scriptParamAccess": "tree" },
+      { "name": "colorGrad", "nickname": "col",  "description": "Color gradient or list of colors (min 2, default: Ladybug gradient).", "description_pt": "Gradiente de cores ou lista de cores (mínimo 2; padrão: gradiente Ladybug).",                                                                     "typeHintID": "color",   "scriptParamAccess": "list" },
+      { "name": "classCount","nickname": "cls",  "description": "Number of classes (int, 0=continuous) OR list of class boundary floats e.g. [0,5,10].", "description_pt": "Número de classes (inteiro; 0 = contínuo) OU lista de limites de classe, p. ex. [0,5,10].",                                                   "typeHintID": "ghdoc",   "scriptParamAccess": "list" },
+      { "name": "linear",    "nickname": "lin",  "description": "True=linear intervals, False=percentile-based (default: True).", "description_pt": "True = intervalos lineares; False = baseado em percentis (padrão: True).",                                                                           "typeHintID": "bool",    "scriptParamAccess": "item" },
+      { "name": "legendCfg", "nickname": "legCfg","description": "Legend config as 'key: value' pairs (title, min, max, segments, decimals, vertical, seg_height, seg_width, text_height, scale, etc.).", "description_pt": "Configuração da legenda em pares 'chave: valor' (title, min, max, segments, decimals, vertical, seg_height, seg_width, text_height, scale etc.).", "typeHintID": "str",     "scriptParamAccess": "item" },
+      { "name": "legendPlane","nickname": "legPln", "description": "Base plane for legend positioning (default: World XY)", "description_pt": "Plano de base para posicionar a legenda (padrão: World XY).",                                                                                   "typeHintID": "plane",   "scriptParamAccess": "item" }
     ],
     "outputParameters": [
-      { "name": "out",     "description": "Processing log" },
-      { "name": "colors",     "description": "Tree of colors for each value (structure matches input values)" },
-      { "name": "legendGeo", "description": "Legend gradient bar mesh (with vertex colors)" },
-      { "name": "textLocations", "description": "Text anchor points (title first, then value labels)" },
-      { "name": "textContents", "description": "Text strings (title first, then per legend bin)" },
-      { "name": "textSizes", "description": "Text heights (title first, then labels)" },
-      { "name": "stats",   "description": "Statistical summary (min, max, mean, median, valid count)" },
-      { "name": "report",  "description": "Status message" }
+      { "name": "out",     "description": "Processing log", "description_pt": "Log de processamento." },
+      { "name": "colors",     "description": "Tree of colors for each value (structure matches input values)", "description_pt": "Árvore de cores para cada valor (estrutura igual à dos valores de entrada)." },
+      { "name": "legendGeo", "description": "Legend gradient bar mesh (with vertex colors)", "description_pt": "Malha da barra de gradiente da legenda (com cores de vértice)." },
+      { "name": "textLocations", "description": "Text anchor points (title first, then value labels)", "description_pt": "Pontos de ancoragem dos textos (título primeiro, depois os rótulos de valor)." },
+      { "name": "textContents", "description": "Text strings (title first, then per legend bin)", "description_pt": "Strings de texto (título primeiro, depois uma por faixa da legenda)." },
+      { "name": "textSizes", "description": "Text heights (title first, then labels)", "description_pt": "Alturas dos textos (título primeiro, depois os rótulos)." },
+      { "name": "stats",   "description": "Statistical summary (min, max, mean, median, valid count)", "description_pt": "Resumo estatístico (mínimo, máximo, média, mediana, contagem de valores válidos)." },
+      { "name": "report",  "description": "Status message", "description_pt": "Mensagem de status." }
     ]
   }
 }

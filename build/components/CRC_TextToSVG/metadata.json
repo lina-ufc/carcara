@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "04.Dataviz",
   "description": "Converts text strings with Point3d or Plane insertion to SVG <text> elements. Plane input yields rotation from the plane X-axis angle. Justification 1–9 maps to SVG text-anchor/dominant-baseline pairs.",
+  "description_pt": "Converte strings de texto com inserção por Point3d ou Plane em elementos SVG <text>. Uma entrada Plane gera a rotação a partir do ângulo do eixo X do plano. A justificação de 1 a 9 corresponde a pares de text-anchor/dominant-baseline do SVG.",
   "exposure": 4,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -13,17 +14,17 @@
     "marshalGuids": false,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "texts",         "nickname": "t",      "description": "Text string(s) to render",                                             "typeHintID": "str",   "scriptParamAccess": "list" },
-      { "name": "points",        "nickname": "pt",     "description": "Insertion point(s) or plane(s) for text (Point3d or Plane)",           "typeHintID": "ghdoc", "scriptParamAccess": "list" },
-      { "name": "fontFamily",    "nickname": "ff",     "description": "Font family (default 'Arial')",                                        "typeHintID": "str",   "scriptParamAccess": "item" },
-      { "name": "fontSize",      "nickname": "fs",     "description": "Font size in pixels (default 12)",                                     "typeHintID": "float", "scriptParamAccess": "item" },
-      { "name": "fillColor",     "nickname": "fc",     "description": "Fill color (default black)",                                           "typeHintID": "color", "scriptParamAccess": "item", "optional": true },
-      { "name": "canvas",        "nickname": "canvas", "description": "Rectangle defining the SVG canvas (optional)",                         "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
-      { "name": "justification", "nickname": "j",      "description": "Justification 1–9 (1=TL 2=TC 3=TR 4=ML 5=MC 6=MR 7=BL 8=BC 9=BR). Default 6", "typeHintID": "int", "scriptParamAccess": "list" }
+      { "name": "texts",         "nickname": "t",      "description": "Text string(s) to render", "description_pt": "String(s) de texto a desenhar.",                                             "typeHintID": "str",   "scriptParamAccess": "list" },
+      { "name": "points",        "nickname": "pt",     "description": "Insertion point(s) or plane(s) for text (Point3d or Plane)", "description_pt": "Ponto(s) ou plano(s) de inserção do texto (Point3d ou Plane).",           "typeHintID": "ghdoc", "scriptParamAccess": "list" },
+      { "name": "fontFamily",    "nickname": "ff",     "description": "Font family (default 'Arial')", "description_pt": "Família da fonte (padrão 'Arial').",                                        "typeHintID": "str",   "scriptParamAccess": "item" },
+      { "name": "fontSize",      "nickname": "fs",     "description": "Font size in pixels (default 12)", "description_pt": "Tamanho da fonte, em pixels (padrão 12).",                                     "typeHintID": "float", "scriptParamAccess": "item" },
+      { "name": "fillColor",     "nickname": "fc",     "description": "Fill color (default black)", "description_pt": "Cor de preenchimento (padrão preto).",                                           "typeHintID": "color", "scriptParamAccess": "item", "optional": true },
+      { "name": "canvas",        "nickname": "canvas", "description": "Rectangle defining the SVG canvas (optional)", "description_pt": "Retângulo que define o canvas SVG (opcional).",                         "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
+      { "name": "justification", "nickname": "j",      "description": "Justification 1–9 (1=TL 2=TC 3=TR 4=ML 5=MC 6=MR 7=BL 8=BC 9=BR). Default 6", "description_pt": "Justificação de 1 a 9 (1=TL 2=TC 3=TR 4=ML 5=MC 6=MR 7=BL 8=BC 9=BR). Padrão 6.", "typeHintID": "int", "scriptParamAccess": "list" }
     ],
     "outputParameters": [
-      { "name": "svgCode", "description": "SVG element string(s); chain into CRC_SaveSVG for file export." },
-      { "name": "report",   "description": "Status message" }
+      { "name": "svgCode", "description": "SVG element string(s); chain into CRC_SaveSVG for file export.", "description_pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo." },
+      { "name": "report",   "description": "Status message", "description_pt": "Mensagem de status." }
     ]
   }
 }

@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "Queries a single column from a PostGIS table, replacing NULL values with a given replacement.",
+  "description_pt": "Consulta uma única coluna de uma tabela PostGIS, substituindo os valores NULL por um valor de reposição.",
   "exposure": 2,
   "componentVersion": "0.5-02",
   "date": "2026-06-18",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password (libpq format)",
+        "description_pt": "String de conexão com a senha codificada (formato libpq).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Schema name",
+        "description_pt": "Nome do schema.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table name",
+        "description_pt": "Nome da tabela.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -45,6 +50,7 @@
         "name": "column",
         "nickname": "col",
         "description": "Column name(s) to query (comma-separated for multiple)",
+        "description_pt": "Nome(s) da(s) coluna(s) a consultar (separados por vírgula, se forem várias).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -52,6 +58,7 @@
         "name": "nullReplacement",
         "nickname": "N",
         "description": "Value to replace NULL with (optional)",
+        "description_pt": "Valor que substitui NULL (opcional).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -59,19 +66,23 @@
     "outputParameters": [
       {
         "name": "rows",
-        "description": "Returned rows as strings"
+        "description": "Returned rows as strings",
+        "description_pt": "Linhas retornadas, como strings."
       },
       {
         "name": "columns",
-        "description": "Column names"
+        "description": "Column names",
+        "description_pt": "Nomes das colunas."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       },
       {
         "name": "queries",
-        "description": "All SQL statements executed against the database (structured)"
+        "description": "All SQL statements executed against the database (structured)",
+        "description_pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
       }
     ]
   }

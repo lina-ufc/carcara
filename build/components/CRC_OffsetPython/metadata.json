@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Offsets planar polylines using given distances and a corner style mapping.",
+  "description_pt": "Gera o offset de polilinhas planas com as distâncias informadas e um estilo de canto.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "curves",
         "nickname": "crv",
         "description": "Planar polylines to offset",
+        "description_pt": "Polilinhas planas para o offset.",
         "typeHintID": "curve",
         "scriptParamAccess": "tree"
       },
@@ -24,6 +26,7 @@
         "name": "distances",
         "nickname": "dist",
         "description": "Offset distances. Single value applies to all; list is cyclic.",
+        "description_pt": "Distâncias de offset. Um único valor vale para todas; uma lista é aplicada ciclicamente.",
         "typeHintID": "float",
         "scriptParamAccess": "tree"
       },
@@ -31,6 +34,7 @@
         "name": "cornerStyle",
         "nickname": "cs",
         "description": "Corner style: 0=None, 1=Sharp (default), 2=Round, 3=Smooth, 4=Chamfer",
+        "description_pt": "Estilo de canto: 0=None, 1=Sharp (padrão), 2=Round, 3=Smooth, 4=Chamfer.",
         "typeHintID": "int",
         "scriptParamAccess": "item"
       }
@@ -38,11 +42,13 @@
     "outputParameters": [
       {
         "name": "out",
-        "description": "Processing log"
+        "description": "Processing log",
+        "description_pt": "Log de processamento."
       },
       {
         "name": "offsetCurves",
-        "description": "Offset curves. Failed offsets return None at same branch/index."
+        "description": "Offset curves. Failed offsets return None at same branch/index.",
+        "description_pt": "Curvas resultantes do offset. Offsets que falham retornam None no mesmo ramo/índice."
       }
     ]
   }

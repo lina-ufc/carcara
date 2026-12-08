@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "04.Dataviz",
   "description": "Renders a heatmap chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
+  "description_pt": "Desenha um mapa de calor na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo.",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -13,31 +14,33 @@
     "marshalGuids": true,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "canvasRect",      "nickname": "cnv",  "description": "Canvas boundary rectangle (Rectangle3d)",                            "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
-      { "name": "dataMatrix",      "nickname": "mtx",  "description": "2D data matrix (DataTree one branch-per-row or nested list). Defaults to demo data if empty.",    "typeHintID": "ghdoc",     "scriptParamAccess": "tree" },
-      { "name": "gradientColors",  "nickname": "grad", "description": "Color gradient (min 2 System.Drawing.Color). Defaults cool-to-warm if absent.",                 "typeHintID": "color",     "scriptParamAccess": "list" },
-      { "name": "rowLabels",       "nickname": "rLbl", "description": "Row labels as strings (e.g. R1, R2)",                                                               "typeHintID": "str",       "scriptParamAccess": "list", "optional": true },
-      { "name": "colLabels",       "nickname": "cLbl", "description": "Column labels as strings (e.g. C1, C2)",                                                              "typeHintID": "str",       "scriptParamAccess": "list", "optional": true },
-      { "name": "showCellValues",  "nickname": "cVal", "description": "Show numeric values inside cells (default False)",                                                  "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
-      { "name": "decimals",        "nickname": "dec",  "description": "Decimal places for displayed numbers (default 1)",                                                  "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "legendSteps",     "nickname": "legN", "description": "Number of legend gradient steps (default 5)",                                                       "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "labelDist",       "nickname": "lblD", "description": "Distance from axis labels to chart edge (default 10.0)",                                            "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "legendBarW",      "nickname": "legW", "description": "Legend bar width (default auto, ~5% canvas dim)",                                                   "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "legendDist",      "nickname": "legD", "description": "Distance from chart area to legend (default 20.0)",                                                 "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "legendLabelDist", "nickname": "legLD","description": "Distance from legend bar to its labels (default 5.0)",                                              "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "legendOrientation","nickname": "legO","description": "Legend orientation: vertical or horizontal (default vertical)",                                    "typeHintID": "str",       "scriptParamAccess": "item", "optional": true },
-      { "name": "showLegend",      "nickname": "leg",  "description": "Display legend panel (default True)",                                                               "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
-      { "name": "cellOutlineWidth","nickname": "cellW","description": "Heatmap cell-border width in pixels (default 0.5)",                                                "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "legendCellOutlineWidth", "nickname": "lcW", "description": "Legend cell border width in pixels (default 0.5)",                                              "typeHintID": "float",     "scriptParamAccess": "item", "optional": true }
+      { "name": "canvasRect",      "nickname": "cnv",  "description": "Canvas boundary rectangle (Rectangle3d)", "description_pt": "Retângulo de limite do canvas (Rectangle3d).",                            "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
+      { "name": "dataMatrix",      "nickname": "mtx",  "description": "2D data matrix (DataTree one branch-per-row or nested list). Defaults to demo data if empty.", "description_pt": "Matriz de dados 2D (DataTree com um ramo por linha, ou lista aninhada). Usa dados de demonstração se estiver vazia.",    "typeHintID": "ghdoc",     "scriptParamAccess": "tree" },
+      { "name": "gradientColors",  "nickname": "grad", "description": "Color gradient (min 2 System.Drawing.Color). Defaults cool-to-warm if absent.", "description_pt": "Gradiente de cores (mínimo 2 System.Drawing.Color). Padrão: do frio ao quente, se ausente.",                 "typeHintID": "color",     "scriptParamAccess": "list" },
+      { "name": "rowLabels",       "nickname": "rLbl", "description": "Row labels as strings (e.g. R1, R2)", "description_pt": "Rótulos das linhas, como strings (p. ex. R1, R2).",                                                               "typeHintID": "str",       "scriptParamAccess": "list", "optional": true },
+      { "name": "colLabels",       "nickname": "cLbl", "description": "Column labels as strings (e.g. C1, C2)", "description_pt": "Rótulos das colunas, como strings (p. ex. C1, C2).",                                                              "typeHintID": "str",       "scriptParamAccess": "list", "optional": true },
+      { "name": "showCellValues",  "nickname": "cVal", "description": "Show numeric values inside cells (default False)", "description_pt": "Exibe os valores numéricos dentro das células (padrão False).",                                                  "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
+      { "name": "decimals",        "nickname": "dec",  "description": "Decimal places for displayed numbers (default 1)", "description_pt": "Casas decimais dos números exibidos (padrão 1).",                                                  "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "legendSteps",     "nickname": "legN", "description": "Number of legend gradient steps (default 5)", "description_pt": "Número de passos do gradiente da legenda (padrão 5).",                                                       "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "labelDist",       "nickname": "lblD", "description": "Distance from axis labels to chart edge (default 10.0)", "description_pt": "Distância dos rótulos dos eixos até a borda do gráfico (padrão 10.0).",                                            "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "legendBarW",      "nickname": "legW", "description": "Legend bar width (default auto, ~5% canvas dim)", "description_pt": "Largura da barra da legenda (padrão automático, ~5% da dimensão do canvas).",                                                   "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "legendDist",      "nickname": "legD", "description": "Distance from chart area to legend (default 20.0)", "description_pt": "Distância da área do gráfico até a legenda (padrão 20.0).",                                                 "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "legendLabelDist", "nickname": "legLD","description": "Distance from legend bar to its labels (default 5.0)", "description_pt": "Distância da barra da legenda até os seus rótulos (padrão 5.0).",                                              "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "legendOrientation","nickname": "legO","description": "Legend orientation: vertical or horizontal (default vertical)", "description_pt": "Orientação da legenda: vertical ou horizontal (padrão vertical).",                                    "typeHintID": "str",       "scriptParamAccess": "item", "optional": true },
+      { "name": "showLegend",      "nickname": "leg",  "description": "Display legend panel (default True)", "description_pt": "Exibe o painel da legenda (padrão True).",                                                               "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
+      { "name": "cellOutlineWidth","nickname": "cellW","description": "Heatmap cell-border width in pixels (default 0.5)", "description_pt": "Espessura da borda das células do mapa de calor, em pixels (padrão 0.5).",                                                "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "legendCellOutlineWidth", "nickname": "lcW", "description": "Legend cell border width in pixels (default 0.5)", "description_pt": "Espessura da borda das células da legenda, em pixels (padrão 0.5).",                                              "typeHintID": "float",     "scriptParamAccess": "item", "optional": true }
     ],
     "outputParameters": [
       {
         "name": "svgCode",
-        "description": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export."
+        "description": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
+        "description_pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
       },
       {
         "name": "report",
-        "description": "Verbose status — success details or error trace."
+        "description": "Verbose status — success details or error trace.",
+        "description_pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
       }
     ]
   }

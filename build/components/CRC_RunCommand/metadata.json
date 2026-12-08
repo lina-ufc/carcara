@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Runs a SQL DDL/DML command (non-SELECT) against a PostGIS database and returns execution feedback.",
+  "description_pt": "Executa um comando SQL DDL/DML (não SELECT) em um banco de dados PostGIS e retorna o resultado da execução.",
   "exposure": 4,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password",
+        "description_pt": "String de conexão com a senha codificada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "sql",
         "nickname": "sql",
         "description": "SQL DDL/DML command to execute (non-SELECT)",
+        "description_pt": "Comando SQL DDL/DML a executar (não SELECT).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -38,7 +42,8 @@
     "outputParameters": [
       {
         "name": "report",
-        "description": "Execution feedback: 'success: true\\nRows Affected: N' or error details"
+        "description": "Execution feedback: 'success: true\\nRows Affected: N' or error details",
+        "description_pt": "Resultado da execução: 'success: true\\nRows Affected: N' ou detalhes do erro."
       }
     ]
   }

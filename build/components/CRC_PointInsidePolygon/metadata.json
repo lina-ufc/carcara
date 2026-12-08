@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Finds the pole of inaccessibility (polylabel) for a polygon — the deepest interior point from the boundary. Falls back to centroid only when polylabel is unavailable.",
+  "description_pt": "Encontra o polo de inacessibilidade (polylabel) de um polígono — o ponto interior mais distante da fronteira. Recorre ao centroide apenas quando o polylabel não está disponível.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "polygon",
         "nickname": "pol",
         "description": "Closed planar polygon curve to be processed.",
+        "description_pt": "Curva de polígono plano e fechado a ser processada.",
         "typeHintID": "curve",
         "scriptParamAccess": "item"
       }
@@ -24,11 +26,13 @@
     "outputParameters": [
       {
         "name": "interiorPoint",
-        "description": "Resultant point guaranteed to be inside the polygon."
+        "description": "Resultant point guaranteed to be inside the polygon.",
+        "description_pt": "Ponto resultante, garantidamente dentro do polígono."
       },
       {
         "name": "report",
-        "description": "Status message."
+        "description": "Status message.",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

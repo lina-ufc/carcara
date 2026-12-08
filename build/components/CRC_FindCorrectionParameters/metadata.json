@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Finds the coordinate correction parameters (Cx, Cy) from a PostGIS table row. Returns the centroid of the selected row as text strings for use as false-origin correction in geometry query components.",
+  "description_pt": "Encontra os parâmetros de correção de coordenadas (Cx, Cy) a partir de uma linha de uma tabela PostGIS. Retorna o centroide da linha selecionada como texto, para uso como falsa origem nos componentes de consulta de geometria.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "A database connection string.",
+        "description_pt": "String de conexão com o banco de dados.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to connect.",
+        "description_pt": "Defina True para conectar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Schema where the table is located.",
+        "description_pt": "Schema onde a tabela está localizada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table to be queried.",
+        "description_pt": "Tabela a ser consultada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -45,6 +50,7 @@
         "name": "column",
         "nickname": "col",
         "description": "Column where a specific value can be searched (optional — omit for first row).",
+        "description_pt": "Coluna em que um valor específico pode ser buscado (opcional — omita para usar a primeira linha).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -52,6 +58,7 @@
         "name": "value",
         "nickname": "val",
         "description": "Value to be searched (optional — omit for first row).",
+        "description_pt": "Valor a ser buscado (opcional — omita para usar a primeira linha).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -59,15 +66,18 @@
     "outputParameters": [
       {
         "name": "Cx",
-        "description": "Correction X — positioning correction parameter on the X axis to bring geometries closer to the origin."
+        "description": "Correction X — positioning correction parameter on the X axis to bring geometries closer to the origin.",
+        "description_pt": "Correção X — parâmetro de posicionamento no eixo X para aproximar as geometrias da origem."
       },
       {
         "name": "Cy",
-        "description": "Correction Y — positioning correction parameter on the Y axis to bring geometries closer to the origin."
+        "description": "Correction Y — positioning correction parameter on the Y axis to bring geometries closer to the origin.",
+        "description_pt": "Correção Y — parâmetro de posicionamento no eixo Y para aproximar as geometrias da origem."
       },
       {
         "name": "report",
-        "description": "Exceptions — displays errors on the query."
+        "description": "Exceptions — displays errors on the query.",
+        "description_pt": "Exceções — exibe os erros da consulta."
       }
     ]
   }

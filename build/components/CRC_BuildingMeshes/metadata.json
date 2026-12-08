@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Extrudes a list of building footprints by their heights.",
+  "description_pt": "Extruda uma lista de projeções de edifícios (footprints) até as suas alturas.",
   "exposure": 2,
   "componentVersion": "0.5-02",
   "date": "2026-06-22",
@@ -13,14 +14,14 @@
     "marshalGuids": true,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "buildingFootprints", "nickname":"fp", "description": "Tree of building footprint polygons. Holes are auto-detected by containment.", "typeHintID": "polyline", "scriptParamAccess": "tree" },
-      { "name": "buildingHeights",  "nickname": "h", "description": "Tree of building heights matching buildingFootprints tree structure.",                    "typeHintID": "float", "scriptParamAccess": "tree" }
+      { "name": "buildingFootprints", "nickname":"fp", "description": "Tree of building footprint polygons. Holes are auto-detected by containment.", "description_pt": "Árvore de polígonos de projeção dos edifícios. Vazados (pátios) são detectados automaticamente por contenção.", "typeHintID": "polyline", "scriptParamAccess": "tree" },
+      { "name": "buildingHeights",  "nickname": "h", "description": "Tree of building heights matching buildingFootprints tree structure.", "description_pt": "Árvore de alturas dos edifícios, com a mesma estrutura da árvore buildingFootprints.",                    "typeHintID": "float", "scriptParamAccess": "tree" }
     ],
     "outputParameters": [
-      { "name": "out",  "description": "Performance summary report" },
-      { "name": "groundFaces", "description": "Ground faces with holes (ngon). One mesh per building." },
-      { "name": "lateralFaces", "description": "Lateral wall faces. One mesh per building." },
-      { "name": "rooftopFaces", "description": "Rooftop faces with holes (ngon). One mesh per building." }
+      { "name": "out",  "description": "Performance summary report", "description_pt": "Relatório resumido de desempenho." },
+      { "name": "groundFaces", "description": "Ground faces with holes (ngon). One mesh per building.", "description_pt": "Faces de base com vazados (ngon). Uma malha por edifício." },
+      { "name": "lateralFaces", "description": "Lateral wall faces. One mesh per building.", "description_pt": "Faces laterais (paredes). Uma malha por edifício." },
+      { "name": "rooftopFaces", "description": "Rooftop faces with holes (ngon). One mesh per building.", "description_pt": "Faces de cobertura com vazados (ngon). Uma malha por edifício." }
     ]
   }
 }

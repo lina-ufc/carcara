@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Converts Well-Known Text (WKT) strings into Grasshopper geometry. Real multipart members share a branch; singles get their own branch. No coordinate correction (WKT is already local).",
+  "description_pt": "Converte strings Well-Known Text (WKT) em geometria do Grasshopper. Membros multiparte reais compartilham um ramo; geometrias simples ganham cada uma o seu ramo. Sem correção de coordenadas (o WKT já está em coordenadas locais).",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "wktGeometry",
         "nickname": "wkt",
         "description": "List of WKT strings to convert to Grasshopper geometry",
+        "description_pt": "Lista de strings WKT a converter em geometria do Grasshopper.",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       }
@@ -24,11 +26,13 @@
     "outputParameters": [
       {
         "name": "geometry",
-        "description": "Converted Grasshopper geometry as DataTree"
+        "description": "Converted Grasshopper geometry as DataTree",
+        "description_pt": "Geometria do Grasshopper convertida, como DataTree."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

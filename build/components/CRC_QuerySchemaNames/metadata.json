@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "Lists all non-system schemas in a PostGIS database.",
+  "description_pt": "Lista todos os schemas que não são do sistema em um banco de dados PostGIS.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with plain-text password (libpq format)",
+        "description_pt": "String de conexão com a senha em texto simples (formato libpq).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       }
@@ -31,15 +34,18 @@
     "outputParameters": [
       {
         "name": "schemas",
-        "description": "List of schema names"
+        "description": "List of schema names",
+        "description_pt": "Lista de nomes de schemas."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       },
       {
         "name": "queries",
-        "description": "All SQL statements executed against the database (structured)"
+        "description": "All SQL statements executed against the database (structured)",
+        "description_pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
       }
     ]
   }

@@ -12,7 +12,7 @@
       "sdk": false,
       "description": {
         "en": "Extrudes a list of building footprints by their heights.",
-        "pt": null
+        "pt": "Extruda uma lista de projeções de edifícios (footprints) até as suas alturas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEI0lEQVR4nJWWW4hUdRzHP/9zzszsXBq1ErHLQ2VFGNFDD5EQThepsaConV4y3UvtiyRqBWLt7IAVgkYSSLuuuwtLRRqZ7k0RsbckkzC0hx4qNnSFLrbXmTlzzvnF/z/r6OzObPqFw8yc/+/2/V3+v4H/Q/akU/neNfgwPYOPzTlTC6nXPzxwwKaxMUApoffQYlR0CyJvIkRQqhN3eidtL41VZDMZ//ocZLMWK1eqisL+o01YbCeeuAfPAxEIh2FqcgwlOymO7qWtrYSIRUcH5HJBfQfXRtJ37HGQHKHwakJhmJkexyvuAjWJE9pGLLHMOCzkzyBBBy1rB2uxuepARJl0dB2+i1AkC/IaiaRielKLfY7ycqxf+0u5FsN3ELa2I9JCPBmiMAO+fwi/1E7r8+fmMzDGge6BzYSi7Tj2IgIfvOB7RN6l+ZnjVQXPpTzz2Tv8KKj3sZ0nsGzwSkVKpd0EFzq4eNHX6dJm9SNGYd/AKA3RO/F9CIL3aH52xyztMOfPe5X86oAOHgyRybjmd89QK8r5FIWN5xbx88toy4xrOau65OoyIoLvj6LUBvqPb4GsZQzpwusGKBsvvzMsjrVgOVuR4AKBLwiXiSXKAc9Gf5VB98BZltz6EH//tR5HTRGOfYIEE5TcrTSnh6uC6R1ahRP5GGXdTbHwDuJeIr5kkKmJSzTY97MuPTGfgaEP2CpE83Nfc+bHFUhwkFD4S/pPjLDv6Ao6R5bTf+ILnMhxkFNMjK2gJb2fQNWcqatTWuVExLQbuGTWtNN5pJtY/CNsOYVDAHIW132ElvTPldb8t6alOg40dC+/8UOI7ElFW2oUeJnugX6wb6PpqacrXbUaSKU8ug7foAON5ZNiWlJ3EfhM8A8EEVNsGh1yD7qsNEzrYn4NamHp0sAwCiRkHtOuf1ZdCfWwMIO50JOOfq4ftRmIZZXTcJ0oy9ZM1Rwjoq9nCEpTs1PrmMGqD8VYwjGyfjBudFHBAg6sOG7Rx4mso2voPnKpgknL7zVSeXNeRyxsShfpG7idhsjrlEo+SJxIqBKUU3WTKn5CqXuJxdIUZlbRN7KHcdlNU8pMJd2DOiBFViw2qSJ7hiMkrY2IvE1DbJlhUOQcf1x2rzDXCmIO9IubZl5herKZQv5XovFFNMTbSVqn6R3ZMBtAHsQlpwL6jr1I0vqOhugusxsK+THyU5uZtp9kayZvbCpVJ797P1tC9Ja3gI3EE0l8T2+wb1AqCpIgkN+IJV41m216qojQTVD4gNYXLs4v0lxcu5H2DT6A43RgWRliCZgcN31AcjEUC+C6R0HaaU6fNvJ6snMprVt1m86HTlfHt3ZlsfQNrwGrHctehWWB553F93fQkv6qEtSVPwg3BN3f5UsPGhtteka20TPyIZ1HYuVz0fthwXn5DwmoztkvSAYoAAAAAElFTkSuQmCC",
       "modules": [
@@ -27,7 +27,7 @@
           "optional": true,
           "description": {
             "en": "Tree of building footprint polygons. Holes are auto-detected by containment.",
-            "pt": null
+            "pt": "Árvore de polígonos de projeção dos edifícios. Vazados (pátios) são detectados automaticamente por contenção."
           }
         },
         {
@@ -38,7 +38,7 @@
           "optional": true,
           "description": {
             "en": "Tree of building heights matching buildingFootprints tree structure.",
-            "pt": null
+            "pt": "Árvore de alturas dos edifícios, com a mesma estrutura da árvore buildingFootprints."
           }
         }
       ],
@@ -47,28 +47,28 @@
           "name": "out",
           "description": {
             "en": "Performance summary report",
-            "pt": null
+            "pt": "Relatório resumido de desempenho."
           }
         },
         {
           "name": "groundFaces",
           "description": {
             "en": "Ground faces with holes (ngon). One mesh per building.",
-            "pt": null
+            "pt": "Faces de base com vazados (ngon). Uma malha por edifício."
           }
         },
         {
           "name": "lateralFaces",
           "description": {
             "en": "Lateral wall faces. One mesh per building.",
-            "pt": null
+            "pt": "Faces laterais (paredes). Uma malha por edifício."
           }
         },
         {
           "name": "rooftopFaces",
           "description": {
             "en": "Rooftop faces with holes (ngon). One mesh per building.",
-            "pt": null
+            "pt": "Faces de cobertura com vazados (ngon). Uma malha por edifício."
           }
         }
       ]
@@ -84,7 +84,7 @@
       "sdk": true,
       "description": {
         "en": "Converts Grasshopper Circle geometries to SVG <circle> element strings. Transforms center from Rhino Y-up to SVG Y-down using the canvas anchor.",
-        "pt": null
+        "pt": "Converte círculos do Grasshopper em strings de elemento SVG <circle>. Transforma o centro do sistema Y-para-cima do Rhino para o Y-para-baixo do SVG, usando a âncora do canvas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEbklEQVR4nLVVX2ibVRQ/535Jk/TLn80HIWgVRufW1vVBUARnRX0QxcEsixO2KT6Ykrr0WwIte5nJ96JIKCWJQRpB24lMVth04IPIdDg3rQ+KMNLi9GGsa5msSdOkX/L9PXLTpKRZU/vieUnuPef+zrnn/O7vA9jGYrEY286/kxjc7qAsyxb/H41GX0KiQdOy+gGACYIwj0Rf3VpYuDQzM2M2x+4oQeNAKBTa43K5PnOL4kCpVAIiyhGRiYj7fD5fx1q5fKOiqm9lMpnf2iW5LwEPjMfjJElSV4fdfo0x9rCuaRFg7OzExESex4yOjnp0XR+0CcJHjDFcU5SBdkm2TCDLMp0aGbnicDoPKpXKM+l0+hfuI6JaPCIS/x0ZGtrr8HhmTdO8t5zP909NTamItZCan9umAQUCAYFXIEnSc16fb2BNUU5z8HA47KAaLlIdHPleanLyZlVRgm63e+9un+8o98ViMaEZ09a86O3tXa+Q6A1FUXRRFLN1lujYVBWvMJ1Oa3XfheLKyj1APAYA07lcjtomaDgJ4HFN026nxseL9TZuOtRIksvlGGfRKUn6g4j2802+3u4G60CIHHVL2m1hSHw49ea3GttqjUQ5m832CGdLLBbjAFsdRl5QbSCI/UT0Z2OObW/Q1+gfY+dFUXwnXyi8nUgkUvl83gEAWlOr+JA7ZFlW86HQod1e74OrpdK55jluVNHu6RdXVq45HI4nlErl6XQ6/Xuzr8H14eHhR92iOGuYZqVcLvdNTk5WWmm66QYN4+8gHA4fJ6LrTodjNiJJ76q6fk6W5TL3c4oKgnDIbrN9DABeXdcPZ7NZpVAo8PaYO5aKk8HgfqfbfbZTFJ8slUqKZVk3ENFAxF6Px7NLUZS/KtXqm5lM5ucdS0VrEgDASCQyiACvE9EBPiFEnCeAC/l8/vz09HSVD7aVnv91A946a2lpSfD7/WY7pazHdgCAwRPH43EuhFu9mf/PsHXNtWR1dfW0gPgiAPxjWFYCAA53Op37lGp1BBEf83q9UrFYvKhp2kWn05niimtZ1t+maX6YTCZvEdGGILKWtlChUAgC0WhFVYcsgHkgep+Ifq2q6hHfnTvLlmXRWrn8mq7rl+0229cA4Nd1/QwQPQQA73GMeDy+8dg2EjSJ1E1krOpyuQar1ernqqYdTSaTl0zLWih1de1BxKf09cq5Th1UVfV4Mpmc1Q0jwBg7wwFkWTbvS8BZwCUhlUp9h4bxChIdEDs7L9vt9sF6yI9kmicA4AUUhC+J6AFE1DKZzHIkEnl+l8/3PZnmER4YCAQ2cDe1iPdNCoejFuKJxPj4Md0wvmCIH9RDPiGAMBB1K4ryrcfjuQtERlSSQnNzc9e5vBPAqzywWS6axa7GeWaz/YSMPRuNRn8QGHuZz4PvLy4uXgWiBSC6ms1mi7Isa8BYABg72dfT8w0AiID4aUu72z+0sbGxHl3X79a/w7VvQjAY7PT7/YYsy3qDKYFAoKO7u7vbMIzbiUSi1IrzLzWyW6iBWpmnAAAAAElFTkSuQmCC",
       "modules": [
@@ -100,7 +100,7 @@
           "optional": true,
           "description": {
             "en": "Circle geometry or list of circles",
-            "pt": null
+            "pt": "Geometria de círculo ou lista de círculos."
           }
         },
         {
@@ -111,7 +111,7 @@
           "optional": true,
           "description": {
             "en": "Stroke color or list of stroke colors. Default: none",
-            "pt": null
+            "pt": "Cor do contorno ou lista de cores de contorno. Padrão: nenhuma."
           }
         },
         {
@@ -122,7 +122,7 @@
           "optional": true,
           "description": {
             "en": "Stroke width or list of stroke widths. Default: 0",
-            "pt": null
+            "pt": "Espessura do contorno ou lista de espessuras. Padrão: 0."
           }
         },
         {
@@ -133,7 +133,7 @@
           "optional": true,
           "description": {
             "en": "Fill color or list of fill colors. Default: none",
-            "pt": null
+            "pt": "Cor de preenchimento ou lista de cores de preenchimento. Padrão: nenhuma."
           }
         },
         {
@@ -144,7 +144,7 @@
           "optional": true,
           "description": {
             "en": "Canvas rectangle for Y-axis flipping. Default: (0,0,100,100)",
-            "pt": null
+            "pt": "Retângulo do canvas, usado para inverter o eixo Y. Padrão: (0,0,100,100)."
           }
         },
         {
@@ -155,7 +155,7 @@
           "optional": true,
           "description": {
             "en": "Stroke dash pattern e.g. '5,5'. Default: '' (solid)",
-            "pt": null
+            "pt": "Padrão de tracejado do contorno, p. ex. '5,5'. Padrão: '' (linha contínua)."
           }
         }
       ],
@@ -164,14 +164,14 @@
           "name": "svgCode",
           "description": {
             "en": "SVG element string(s); chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -187,7 +187,7 @@
       "sdk": true,
       "description": {
         "en": "Calculates colors for mesh volumes based on numerical values. Supports continuous gradients, fixed class count, or custom class boundaries. Generates legend geometry and renders it directly in the Rhino viewport.",
-        "pt": null
+        "pt": "Calcula cores para volumes de malha a partir de valores numéricos. Aceita gradiente contínuo, número fixo de classes ou limites de classe personalizados. Gera a geometria da legenda e a desenha diretamente na viewport do Rhino."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEYUlEQVR4nMWVXYgWZRTHf+d5nnl3XvdDdldLJGs1kHTbAgMt82uhFLyIoLSbbgxhoRujGw0i3QgyKeqqi1ht0brZIOpGAkkXdddUBMkMA1N32zK/dV9334+ZeU7M7OvqukIiRGeYD4bnzHPO//8//4H/OCS79vRYpk8XeoEV/5LRC3S2J4De/wYPGpvVwBbGz85Of+8Nug6sIZdfRKVo0DTpXqUYxTqPT85wc3oXG+aWJ61RFbZUv9mZdijq2NHfhvc9xNGPIFcQkcndC3gFjadQE75N7cXrwNd0HdhIkGvAuoDRm32IfH83dI4kaUYYIrr0EtK4CiMGvWsHo0pdo6VwZjflxj2IPDxWscylVHqXXDgfsc/TffAXgobZRJWEcuEEHe2XHV4Va2KCpmcI67/F2rTViQ34BBoaYLTpVSBCzBjWopfpWH6ez/fkcWEbkc7A+fmgHucGgMtuHDvVCqMFxVrBp/kyxpAqeJ/iL3gpI17QxI7lMZfuIx8TuGaKI4OsX9YH9E2EKKtEBE8MOkiSGNAakErWHRICo9l760v4VAS3OpAhyiNbqQTzMPIsX/Y9QU394xRHPMQFBpf0OyQt1+Tw8QA2WIcNaoiT04ifhc3liKLTGGahWkMuOEKpUgeSzkEa5RRnvth/AUioaBN5eQxjPLFco/UbcahJZVnEBm2orgU/gCSvoFzBcBOjL2PMVfCWYjnE2BugVWiZQ/fhj3B2GqXiEB3L+oH+yRClpKitQ+NfKSeHcCxHzV6K5UECswn8PqJyCWw9qj5lt0ryH8TRByTl+SBL6ep7krr6eRSGR3DRXta1lwxWU1GGaPwbIovIBxtRdmH8i9SGGxDdhcpKwtrXceZnRPKIVDkwMeuXFIBCJu0kyoNMRbWOc5eyNY5EBEuEkYdQLgJDIAvRlHA/ispC0L9J9CKaPJLJFMZU5HUO3Yc+xbhpVEpn6FhxFDg6YYSq95hEmvF6lijeB9qKmFNE0X6QeYjdw/D17/A0ZlWPD6IfQEvvUC59lnWx/aen+er4a+w8XjtuMBlEqRQNpzKIArsJMTvBrySwbyF6GGjC5aZk6klnZtxBxHOutwIaZZv6yKE+ZPiaZA6NViEymuB9M9ZewusF1LeB/klCEZFZmTJMVCQRJbUqqoao0sLs1VtxQTOlkSHWLz0GHLvHoBHh3Ew0/ouEg6DbELOdxA9gaQcexYUVkkpVdVWS0bOc3b2JmataMfICO/oXkMs/RakYockwU8/vNpisJIeXvamrEQSLQd4H6gmDBXj5EAjJ52cQRD9kEKXHGES1tK6qwZAHpoz5FCMYSTsvc3KNOqwdRrUFwyckeoNKxSDSkjJIFKUyaEFVGb4K4t7DBctIop1VD7vCqN1C3uYZLR3mjcUngPS8TVNGxvWZbxKGz1Eu3q7u7pAU/wyh3ylc3caG1cOT1mzebGhtvZ2/du0tS3nA0DsUdefzhA7S6FHLyd77/z93rkjG7eL/jn8Apfv0+of588wAAAAASUVORK5CYII=",
       "modules": [
@@ -203,7 +203,7 @@
           "optional": true,
           "description": {
             "en": "Tree of values for color mapping. One value per mesh.",
-            "pt": null
+            "pt": "Árvore de valores para o mapeamento de cores. Um valor por malha."
           }
         },
         {
@@ -214,7 +214,7 @@
           "optional": true,
           "description": {
             "en": "Color gradient or list of colors (min 2, default: Ladybug gradient).",
-            "pt": null
+            "pt": "Gradiente de cores ou lista de cores (mínimo 2; padrão: gradiente Ladybug)."
           }
         },
         {
@@ -225,7 +225,7 @@
           "optional": true,
           "description": {
             "en": "Number of classes (int, 0=continuous) OR list of class boundary floats e.g. [0,5,10].",
-            "pt": null
+            "pt": "Número de classes (inteiro; 0 = contínuo) OU lista de limites de classe, p. ex. [0,5,10]."
           }
         },
         {
@@ -236,7 +236,7 @@
           "optional": true,
           "description": {
             "en": "True=linear intervals, False=percentile-based (default: True).",
-            "pt": null
+            "pt": "True = intervalos lineares; False = baseado em percentis (padrão: True)."
           }
         },
         {
@@ -247,7 +247,7 @@
           "optional": true,
           "description": {
             "en": "Legend config as 'key: value' pairs (title, min, max, segments, decimals, vertical, seg_height, seg_width, text_height, scale, etc.).",
-            "pt": null
+            "pt": "Configuração da legenda em pares 'chave: valor' (title, min, max, segments, decimals, vertical, seg_height, seg_width, text_height, scale etc.)."
           }
         },
         {
@@ -258,7 +258,7 @@
           "optional": true,
           "description": {
             "en": "Base plane for legend positioning (default: World XY)",
-            "pt": null
+            "pt": "Plano de base para posicionar a legenda (padrão: World XY)."
           }
         }
       ],
@@ -267,56 +267,56 @@
           "name": "out",
           "description": {
             "en": "Processing log",
-            "pt": null
+            "pt": "Log de processamento."
           }
         },
         {
           "name": "colors",
           "description": {
             "en": "Tree of colors for each value (structure matches input values)",
-            "pt": null
+            "pt": "Árvore de cores para cada valor (estrutura igual à dos valores de entrada)."
           }
         },
         {
           "name": "legendGeo",
           "description": {
             "en": "Legend gradient bar mesh (with vertex colors)",
-            "pt": null
+            "pt": "Malha da barra de gradiente da legenda (com cores de vértice)."
           }
         },
         {
           "name": "textLocations",
           "description": {
             "en": "Text anchor points (title first, then value labels)",
-            "pt": null
+            "pt": "Pontos de ancoragem dos textos (título primeiro, depois os rótulos de valor)."
           }
         },
         {
           "name": "textContents",
           "description": {
             "en": "Text strings (title first, then per legend bin)",
-            "pt": null
+            "pt": "Strings de texto (título primeiro, depois uma por faixa da legenda)."
           }
         },
         {
           "name": "textSizes",
           "description": {
             "en": "Text heights (title first, then labels)",
-            "pt": null
+            "pt": "Alturas dos textos (título primeiro, depois os rótulos)."
           }
         },
         {
           "name": "stats",
           "description": {
             "en": "Statistical summary (min, max, mean, median, valid count)",
-            "pt": null
+            "pt": "Resumo estatístico (mínimo, máximo, média, mediana, contagem de valores válidos)."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -332,7 +332,7 @@
       "sdk": false,
       "description": {
         "en": "Builds a libpq connection string (CString) with plain-text password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
-        "pt": null
+        "pt": "Monta uma string de conexão libpq (CString) com a senha em texto simples. Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABzElEQVR4nO2UP0hcQRDGf/fuTIhBMUZOiBJ70d4iNmkMCIJgk8omKRJBsNBC0EKwspI0trY2KVJpExFShIB/UBOwEAwYEaOekkMvnncy8j0YXzzuHUgqPxhmd/58uzu7s3CPMkjE8AfSBUloTwJF2UxXjORdxJY6QaCd1QEvgDQwD+zKb/Nu4Aj4Avx2OWVhgYZ+4KeOb/IVSMm/4Ox7wEAkt+xRXzuCC8kvF/dDtr8u7l2E48aOvdSoFJb0EXiv8QbQAXwCMrKNALMaZ1S6QIuEfP+gUwlnuoOXrkSTGl9K20mr3II9UTKr6XM3zgPtCt5X4hP5TU/rXsaAJqBWpdpRXiuw6riucS7JuXFRRAmgV/NtJRqWZXujmE3Nc1EuS3hIPBRjNOaD20rUFinRK2DK1TmQ3974Y6ALaJAtUExeegKY073kQ1I7nsdT7TQtwlPZj4EhYNw1VFaxzdIrwHdP5p9nUrIOHADVwIwu0/AIWFTnGrGhHvggbbZv4kqVeqZhk7x1DZTVSwm/Cd9of1zccISjJMJVB4FDR7Cm2loplpz9BBiN5Mb+7J6p0RrVwVvytwB92sBn9UHsz+6/fNchgsgzLZSx34OKcQWlQYiriKbEeQAAAABJRU5ErkJggg==",
       "modules": [
@@ -347,7 +347,7 @@
           "optional": true,
           "description": {
             "en": "Database name to connect to",
-            "pt": null
+            "pt": "Nome do banco de dados ao qual conectar."
           }
         },
         {
@@ -358,7 +358,7 @@
           "optional": true,
           "description": {
             "en": "Port (default 5432)",
-            "pt": null
+            "pt": "Porta (padrão 5432)."
           }
         },
         {
@@ -369,7 +369,7 @@
           "optional": true,
           "description": {
             "en": "Set True to open the credentials dialog and test the connection",
-            "pt": null
+            "pt": "Defina True para abrir o diálogo de credenciais e testar a conexão."
           }
         }
       ],
@@ -378,21 +378,21 @@
           "name": "CString",
           "description": {
             "en": "Connection string with plain-text password (libpq format). Feed into downstream DB components.",
-            "pt": null
+            "pt": "String de conexão com a senha em texto simples (formato libpq). Alimente com ela os demais componentes de banco de dados."
           }
         },
         {
           "name": "ok",
           "description": {
             "en": "True if the connection test succeeded",
-            "pt": null
+            "pt": "True se o teste de conexão foi bem-sucedido."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -408,7 +408,7 @@
       "sdk": false,
       "description": {
         "en": "Creates a PostGIS table with attribute columns AND a geometry column named 'geom' (type auto-detected). Geometry is a DataTree: branch per row; more than one item per branch = multipart. Applies false-origin (Cx/Cy) add-back in SQL. Not a file export.",
-        "pt": null
+        "pt": "Cria uma tabela PostGIS com colunas de atributos E uma coluna de geometria chamada 'geom' (tipo detectado automaticamente). A geometria é uma DataTree: um ramo por linha; mais de um item por ramo = multiparte. Soma de volta a falsa origem (Cx/Cy) no SQL. Não é exportação de arquivo."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACkklEQVR4nJ2VS6hNYRTHf2fv43KknLyKFGWgUJjJiAHlNSAiU68BJVcGt6QImQgjN5lgZI5M7uCmZCJTZXBzPQZeedzcOGfvo3X7r9M6X/tc8a+v/e39rce3/uuxoRe5Vl0rBzLtDSeB80G2FnSijf/CCaCjdbHifDmwUvuaVndjSrOBs8AE8AP4rucrYAtwFSgkaxFdUTRbgY2yMxd4CVwPjqYoMKwBrgGrgU3AHmAf8ExG20AZ9vZ8DhyRruM4cBtYkTrYDBxNwj4AfAN+B+Md7VuK6FTg3m2tA+4Cc2JS9gIH5XUGcCEY/Nu6BQzIgdu7bHbqHgYwHxiTggn9As7J2WFgsc6cW4vspnLWAGYpZ6XosahbXn6GJvBJezN+KZwtAo6JEi/Np8BQQmmmSyx1W/VwK+PrcxD2XmiHKFN4rxSJ3DLgrXu0kBCHX7X3SmmHiqlaUcapMywBxmMEDR1a7VdhQOdZ6B37lqIMdHcjqOnAkjSzj4NxlaUvu/HrPg4aung3B14xY+qFx3LsvKLRcIdevNfT5AgTwej5KWd5zMEDdbAnPaKtC8Rll4pw/q2CPvo3d5Bp5uSqAC9Hh/Pvk9OprcJkzI+3tgs/AXZUjN2OZIrgPHXgkX9Qkqe+ZQmPI8AqdW/kNtd7U+eFIvez6OBLKJYydnKutn+j8TsqRz7UdmlNKCcPJVME/VLjoqZqmowO/AaPgP1SbgELgTNSHlK327TcrXE+ogJpBUe2nwe8SxPklN3Qz2MncA/YlkTqsII4DQwDh4AF+j4IrI3JjcqFDA+qJ4bV4U5BJ1SR09PUD2oD8EKTd1TRVcJ+n+v73DoiJtlglG8H7idR98V09T6dI0PVrOpR8Hz8K+Kvkz/P67g7dTC5wAAAAABJRU5ErkJggg==",
       "modules": [
@@ -425,7 +425,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -436,7 +436,7 @@
           "optional": true,
           "description": {
             "en": "Set True to CREATE the table and INSERT rows (destructive if replace_table=True)",
-            "pt": null
+            "pt": "Defina True para executar o CREATE da tabela e o INSERT das linhas (destrutivo se replace_table=True)."
           }
         },
         {
@@ -447,7 +447,7 @@
           "optional": true,
           "description": {
             "en": "Target schema",
-            "pt": null
+            "pt": "Schema de destino."
           }
         },
         {
@@ -458,7 +458,7 @@
           "optional": true,
           "description": {
             "en": "Table name to create",
-            "pt": null
+            "pt": "Nome da tabela a criar."
           }
         },
         {
@@ -469,7 +469,7 @@
           "optional": true,
           "description": {
             "en": "Attribute column names (parallel to column_types; optional — geometry-only table allowed)",
-            "pt": null
+            "pt": "Nomes das colunas de atributos (paralelos a column_types; opcional — tabela só com geometria é permitida)."
           }
         },
         {
@@ -480,7 +480,7 @@
           "optional": true,
           "description": {
             "en": "SQL types parallel to column_names (e.g. text, integer, double precision)",
-            "pt": null
+            "pt": "Tipos SQL paralelos a column_names (p. ex. text, integer, double precision)."
           }
         },
         {
@@ -491,7 +491,7 @@
           "optional": true,
           "description": {
             "en": "Attribute DataTree — branch per row, parallel to geometry branches (optional)",
-            "pt": null
+            "pt": "DataTree de atributos — um ramo por linha, paralelo aos ramos de geometria (opcional)."
           }
         },
         {
@@ -502,7 +502,7 @@
           "optional": true,
           "description": {
             "en": "Optional DataTree of primary-key values — branch per row (one id per branch); omit for auto-increment id",
-            "pt": null
+            "pt": "DataTree opcional de valores de chave primária — um ramo por linha (um id por ramo); omita para id auto-incremental."
           }
         },
         {
@@ -513,7 +513,7 @@
           "optional": true,
           "description": {
             "en": "Rhino geometry DataTree — branch per row; >1 item per branch = multipart (required)",
-            "pt": null
+            "pt": "DataTree de geometria do Rhino — um ramo por linha; mais de 1 item por ramo = multiparte (obrigatório)."
           }
         },
         {
@@ -524,7 +524,7 @@
           "optional": true,
           "description": {
             "en": "SRID of the geometries (default 4326)",
-            "pt": null
+            "pt": "SRID das geometrias (padrão 4326)."
           }
         },
         {
@@ -535,7 +535,7 @@
           "optional": true,
           "description": {
             "en": "Correction X — false origin added back in SQL (numeric text, default '0')",
-            "pt": null
+            "pt": "Correção X — falsa origem somada de volta no SQL (texto numérico, padrão '0')."
           }
         },
         {
@@ -546,7 +546,7 @@
           "optional": true,
           "description": {
             "en": "Correction Y — false origin added back in SQL (numeric text, default '0')",
-            "pt": null
+            "pt": "Correção Y — falsa origem somada de volta no SQL (texto numérico, padrão '0')."
           }
         },
         {
@@ -557,7 +557,7 @@
           "optional": true,
           "description": {
             "en": "DROP TABLE IF EXISTS before CREATE (destructive)",
-            "pt": null
+            "pt": "Executa DROP TABLE IF EXISTS antes do CREATE (destrutivo)."
           }
         }
       ],
@@ -566,14 +566,14 @@
           "name": "affected",
           "description": {
             "en": "Rows inserted",
-            "pt": null
+            "pt": "Linhas inseridas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -589,7 +589,7 @@
       "sdk": false,
       "description": {
         "en": "CREATE TABLE in PostGIS and INSERT row data; always adds a primary key (from Id Values or auto-increment). Destructive when replace_table=True.",
-        "pt": null
+        "pt": "Executa CREATE TABLE no PostGIS e faz INSERT dos dados das linhas; sempre adiciona uma chave primária (de Id Values ou auto-incremental). Destrutivo quando replace_table=True."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADPUlEQVR4nK2WT2sUWRTFf/W6a6psY9Kj0RiTDFFCJuAki05AQRATEFyIg4ssdKPfYj7CfIJZiODCRVwE3USkhTFZGUToGcX/RqNNGbGnDSExmnRXV9Vw4y2tYKeDxAuXetWv+px37zl1u+HbMIl1us5nW4oYKAPcBO4Cu/Wz1I8EnwQizfvAnq2SxODbgFsK7GvK+t5WKrES4H8rYDVRgV+HxPpegu2JtlQS4JGkZVlfSIaGhg7EBJb1lUfWyfskuA1cA04CtYRz1kVLS0sYBIEZGBhYbm5uLubzeUtJkxHo9/8Arks7Le3pr4nNC8ARubcsKxVFET09PfT29uK6bpjJZMzU1BSLi4u0tbXheR6+79Pd3c3S0hLz8/MYY86FYXhZ8IwCPwaeAY+AB3oaaQ0Sra2tTE9Ph6VSKVxdXfXn5ub89vb26vDwcLWpqck3xvgjIyPVvr6+T9KFVColmOtCiH7S66VYXGPMmga5XC7q6upKarJOozp5VnHTcb/DRAp7YIyRUkPRyRhTc133Zjqdztu2HaysrBwzxjy2bbtUrVZ7oyjKOo5zVzSq1Wrn1TSfGeroKZup8HOYNfYwtDs7OydnZmb+6ujocIvF4kIYhpOVSmUZEFe1VyqV28AKMKCW/4YgdsQVYEculzuazWYXpJr+/v5HExMTC6Ojo6nx8fGsttJRB6bVKFklWOfVJEGgmxOS5XL5geM4VzOZzPzY2FitXC4Pz87OSsvknTghpwbeAgeBnZpC1A/806hFcjrX87zA87w8UAZ+BtqAO7q/HygAJX13ZFb9q+vTSdx6Y3hNbMuygsHBwYLjOIFa+AnwHFhSW0t+VFs/BD4AL7Qqu1EFa3pEUZQuFArHgf9UyBzwUveH9LTvgN90Rsk7sBfoVvKGBKgeXdpXaVEr8IsCC2CHdkC02AXsU7wd2oWGBJaKOabA0hZ0vuxRG95W8teqz1PAA46rwzbUII6akrwCFtVlMsbf6AnlHSjq9K0pOPpctFkFAtAJXATea9liv8MKcAg4pXv7df93rVyufyZbsVGLzqgG8TNyUlfXq4nZJaeXA8m9XEXsG2qIH/ZnYcNo9NPXyGGbRTw4+R/4oinLKksqfwAAAABJRU5ErkJggg==",
       "modules": [
@@ -604,7 +604,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -615,7 +615,7 @@
           "optional": true,
           "description": {
             "en": "Set True to CREATE the table and INSERT rows (destructive if replace_table=True)",
-            "pt": null
+            "pt": "Defina True para executar o CREATE da tabela e o INSERT das linhas (destrutivo se replace_table=True)."
           }
         },
         {
@@ -626,7 +626,7 @@
           "optional": true,
           "description": {
             "en": "Target schema",
-            "pt": null
+            "pt": "Schema de destino."
           }
         },
         {
@@ -637,7 +637,7 @@
           "optional": true,
           "description": {
             "en": "Table name to create",
-            "pt": null
+            "pt": "Nome da tabela a criar."
           }
         },
         {
@@ -648,7 +648,7 @@
           "optional": true,
           "description": {
             "en": "Column names (parallel to column_types)",
-            "pt": null
+            "pt": "Nomes das colunas (paralelos a column_types)."
           }
         },
         {
@@ -659,7 +659,7 @@
           "optional": true,
           "description": {
             "en": "SQL types parallel to column_names (e.g. text, integer, double precision)",
-            "pt": null
+            "pt": "Tipos SQL paralelos a column_names (p. ex. text, integer, double precision)."
           }
         },
         {
@@ -670,7 +670,7 @@
           "optional": true,
           "description": {
             "en": "DataTree of row data — branch per row; each branch holds values for all columns",
-            "pt": null
+            "pt": "DataTree com os dados das linhas — um ramo por linha; cada ramo contém os valores de todas as colunas."
           }
         },
         {
@@ -681,7 +681,7 @@
           "optional": true,
           "description": {
             "en": "Optional DataTree of primary-key values — branch per row (one id per branch); omit for auto-increment id",
-            "pt": null
+            "pt": "DataTree opcional de valores de chave primária — um ramo por linha (um id por ramo); omita para id auto-incremental."
           }
         },
         {
@@ -692,7 +692,7 @@
           "optional": true,
           "description": {
             "en": "DROP TABLE IF EXISTS before CREATE (destructive)",
-            "pt": null
+            "pt": "Executa DROP TABLE IF EXISTS antes do CREATE (destrutivo)."
           }
         }
       ],
@@ -701,14 +701,14 @@
           "name": "affected",
           "description": {
             "en": "Rows inserted",
-            "pt": null
+            "pt": "Linhas inseridas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -724,7 +724,7 @@
       "sdk": true,
       "description": {
         "en": "Custom viewport preview (lineweight, color, dash) for curves — CPython SDK-mode port of CRC_CurveDisplay.",
-        "pt": null
+        "pt": "Pré-visualização personalizada na viewport (espessura de linha, cor, tracejado) para curvas — port CPython em modo SDK do CRC_CurveDisplay."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB00lEQVR4nO1WzYoTQRCumu6enyxKNngKePWQkyj4JvMgId4n8wyBvMEiZGDFqyBoTiKIt9w8egkhAQmzM52eKqmQDrNBdhHdk/kuzfd1/U310NUADwxskzRNVVEUTZsDALS1LMuCxWKBg8GA8zwnHydN08DbFEUhOj908be/YDgcJkT0vNvtfs3z3GZZptfr9SsNQI97vS9SrVS/2WxeJkmSlGX5YzKZfBff0Wh00TTNC3AOQGuw1n6bTqdbiR+I0z4T4lME+LBarZ4IXy6Xj5RSHxnxPQDEhzpCYH4XR9GnAOC1L46Znxmt5yoM56Ex8yiKBqJL27Q3cs5xgFgaY/a9C8OQmblExMrbHAopd7sdIaJtJSDRxIGIkAH82cDxYO7gwamGiAGf/CCi+b27Av5zBOcE9+HcontxbtH/1CKllNyix8klQMTmVBPOzA6Yqe271wCcrIdYtxMQkVj1/G1orUVE7ALA5Xa7bd+cl0mSaEC88IJzTsdxrKMoMrIKPyYYj8f7bIj4ExCvqqoqhXc6HUtEV8D8xlor1UG/32+Auahubt4ywGcfhJnXdV1fV3V9LasxZiW6zO2/a/Cfwr8i2vx32mw2U37UHoCi+b32rP8F1/LbH2CFkzIAAAAASUVORK5CYII=",
       "modules": [
@@ -740,7 +740,7 @@
           "optional": true,
           "description": {
             "en": "Curves to preview",
-            "pt": null
+            "pt": "Curvas a pré-visualizar."
           }
         },
         {
@@ -751,7 +751,7 @@
           "optional": true,
           "description": {
             "en": "Color per curve (last value repeats for remaining curves)",
-            "pt": null
+            "pt": "Cor por curva (o último valor se repete para as curvas restantes)."
           }
         },
         {
@@ -762,7 +762,7 @@
           "optional": true,
           "description": {
             "en": "Lineweight per curve in pixels (last value repeats)",
-            "pt": null
+            "pt": "Espessura de linha por curva, em pixels (o último valor se repete)."
           }
         },
         {
@@ -773,7 +773,7 @@
           "optional": true,
           "description": {
             "en": "Dash pattern per curve: space-separated dash/gap values (e.g. '2 1'); last value repeats",
-            "pt": null
+            "pt": "Padrão de tracejado por curva: valores de traço/espaço separados por espaço (p. ex. '2 1'); o último valor se repete."
           }
         }
       ],
@@ -790,7 +790,7 @@
       "sdk": false,
       "description": {
         "en": "Finds the coordinate correction parameters (Cx, Cy) from a PostGIS table row. Returns the centroid of the selected row as text strings for use as false-origin correction in geometry query components.",
-        "pt": null
+        "pt": "Encontra os parâmetros de correção de coordenadas (Cx, Cy) a partir de uma linha de uma tabela PostGIS. Retorna o centroide da linha selecionada como texto, para uso como falsa origem nos componentes de consulta de geometria."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC1klEQVR4nK2WW4hNYRTHf2fOGcy45i5qGonwIJQnkQglIdRMEaIkoSgRD+TBixfygAblgRf3eHAZMXiQeSG5hFwyLqPGZTDNhaM1/ddunTMOqVn1tff+9vr+a63/uuwNHSWla5FWp0qqwF66MwDtPgv0Ag4AdcBF4HrQyQC/pGcrSr4T7XpuICU6bPMwcBz4AFQA/YGbwGngR55DTuHPf0WQltJu4BFwLOgMBGYDU4C7QDXwFajPwzGd6UAj8ASoAd5lAvgaoEngtm/SBhQDQ2RgJdAqA4+BE8BTYA7wCTgiYxuAHkCVezA+PGSCgRU6mP3LMlrn5zGzAyh3MOfwte6N1xZgtZKN3lUp7C+KaC6wDCjVu/fAHWCo8vYilrkZ2i9lC3Gc6MkCV4BBBXI4ScZN75kAF8u5JAAvr10CNjmjQw+B7kE5pZyYdNF1IvBN+kuBLcCYWERO03JgIVACfNeBCr0rliMOXhL2TQ4pF5bwPbGEvfZNHgBlsl6qSrkm5VZFVwtsB24AXZU7wzgnvRHCyf7JgNVubymZwkfgs+7N+3tqPqPyJNAcOvutMJpD57fjepbTapAmJdS86aNIvMrGAqOAU0ClctAWdJEzOfPMDfhmnUI37/spgT7sXgKzgEXKV6vOG+gMXbsBEyK2G3Canuv+tp63hYZqVPciujKKYDCwSo6cBYaHaDpIX2AnMDNMzb3h/TRgoxoNNdQt6TUAw1RFXmVJiXoeGhT6ZhlIA+vF/VVVUo06/JWoGa3crQXeKNEjFWXSyUUK0QxeDrRUixp/tnFwP1SXr4PB0UrNsCQAB0+HDm4RFagkazWDImi9Ju9UYJPm0QJVm+UumRL54LbOS2FfmCvlmvfzgMnAAHKlTIaOqhET+jPy0sHX6cNzAVginUIff3PMl4v1hI3vnr5xKcx1p8XnkjvgRiJg/g9CwZ8DA7fK2apnH2AJh/8pOYZ+A8BTxJhoQvKuAAAAAElFTkSuQmCC",
       "modules": [
@@ -805,7 +805,7 @@
           "optional": true,
           "description": {
             "en": "A database connection string.",
-            "pt": null
+            "pt": "String de conexão com o banco de dados."
           }
         },
         {
@@ -816,7 +816,7 @@
           "optional": true,
           "description": {
             "en": "Set True to connect.",
-            "pt": null
+            "pt": "Defina True para conectar."
           }
         },
         {
@@ -827,7 +827,7 @@
           "optional": true,
           "description": {
             "en": "Schema where the table is located.",
-            "pt": null
+            "pt": "Schema onde a tabela está localizada."
           }
         },
         {
@@ -838,7 +838,7 @@
           "optional": true,
           "description": {
             "en": "Table to be queried.",
-            "pt": null
+            "pt": "Tabela a ser consultada."
           }
         },
         {
@@ -849,7 +849,7 @@
           "optional": true,
           "description": {
             "en": "Column where a specific value can be searched (optional — omit for first row).",
-            "pt": null
+            "pt": "Coluna em que um valor específico pode ser buscado (opcional — omita para usar a primeira linha)."
           }
         },
         {
@@ -860,7 +860,7 @@
           "optional": true,
           "description": {
             "en": "Value to be searched (optional — omit for first row).",
-            "pt": null
+            "pt": "Valor a ser buscado (opcional — omita para usar a primeira linha)."
           }
         }
       ],
@@ -869,21 +869,21 @@
           "name": "Cx",
           "description": {
             "en": "Correction X — positioning correction parameter on the X axis to bring geometries closer to the origin.",
-            "pt": null
+            "pt": "Correção X — parâmetro de posicionamento no eixo X para aproximar as geometrias da origem."
           }
         },
         {
           "name": "Cy",
           "description": {
             "en": "Correction Y — positioning correction parameter on the Y axis to bring geometries closer to the origin.",
-            "pt": null
+            "pt": "Correção Y — parâmetro de posicionamento no eixo Y para aproximar as geometrias da origem."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Exceptions — displays errors on the query.",
-            "pt": null
+            "pt": "Exceções — exibe os erros da consulta."
           }
         }
       ]
@@ -899,7 +899,7 @@
       "sdk": false,
       "description": {
         "en": "Returns geometries from a table filtered by a spatial boundary with coordinate correction.",
-        "pt": null
+        "pt": "Retorna as geometrias de uma tabela filtradas por um limite espacial, com correção de coordenadas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACDklEQVR4nL3UOWuUURQG4OebTDKJ4DIuiYrGQrFQf4CVrZjGzsJG0FRWCiLWVlb6E6zERiwCopW9jWLlVojivqIGNSFO5IbzyeUmk2TcXrhczl3O9p5z+D1UsW/GHrSXeljKs0vIFfpwF1swiW94jxd4hNu42iwMzC5DbqCDs+jHVuzANgxjFPtwEjdLz9fFI5k8Et42Q05KN+I7LuN49v4gjmAVXqa/yZscfbFqNGL9wAxaGMMNXMH18LwR/7ZjZzhSZmdRjOESnuAdrkUU3bALryP6rqjTtgLT4fWBZXq2uzbQWICDDdnDNtbjLcYjFSciHenPUZzJqmo8yP1YKyi9aRYcNKNyOlEtoxF24kSQ2Y439VlycBMG9YCnUSHdMBwc3cIDfMb9lJHlMj0dXCxm4DBO4Q6eRZlO1gaqCHNtpCjlvOakE12a7g9FU52LP8ewEhOh8GJ0dXJoDmUf9Mcq5anYByOSTtYbM6G8itk0kvXPL5LrkZBKK8er2KfC8/NB6t6I9ktEfCH64nlUUJ2RecOuGyawHx+yypqKdCRCP+EeTsf5PAM5B43oVhkn7ch1uvuKx7EPZsbqsk1nb2qdZRWlPOdnzTh7GHIyMhTKa4VDUTVVzKq0ekajKIiqh/T+H1TF7NFFXrOAnM+u1Zk8p7PkoFXMooGiLwZi5XKrkHuaQf42SvL+VP73+AnDmGeTvnZFKQAAAABJRU5ErkJggg==",
       "modules": [
@@ -915,7 +915,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -926,7 +926,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -937,7 +937,7 @@
           "optional": true,
           "description": {
             "en": "Schema where the table is located",
-            "pt": null
+            "pt": "Schema onde a tabela está localizada."
           }
         },
         {
@@ -948,7 +948,7 @@
           "optional": true,
           "description": {
             "en": "Table to be queried",
-            "pt": null
+            "pt": "Tabela a ser consultada."
           }
         },
         {
@@ -959,7 +959,7 @@
           "optional": true,
           "description": {
             "en": "Grasshopper geometries to act as spatial filter (list — all polygons dissolved into a single mask)",
-            "pt": null
+            "pt": "Geometrias do Grasshopper que atuam como filtro espacial (lista — todos os polígonos são dissolvidos em uma única máscara)."
           }
         },
         {
@@ -970,7 +970,7 @@
           "optional": true,
           "description": {
             "en": "Spatial reference identifier for the spatial filter (default 4326)",
-            "pt": null
+            "pt": "Identificador de referência espacial do filtro espacial (padrão 4326)."
           }
         },
         {
@@ -981,7 +981,7 @@
           "optional": true,
           "description": {
             "en": "Filter function: 0 = ST_Intersects, 1 = ST_Contains",
-            "pt": null
+            "pt": "Função de filtro: 0 = ST_Intersects, 1 = ST_Contains."
           }
         },
         {
@@ -992,7 +992,7 @@
           "optional": true,
           "description": {
             "en": "Correction X (false origin) - default 0",
-            "pt": null
+            "pt": "Correção X (falsa origem) — padrão 0."
           }
         },
         {
@@ -1003,7 +1003,7 @@
           "optional": true,
           "description": {
             "en": "Correction Y (false origin) - default 0",
-            "pt": null
+            "pt": "Correção Y (falsa origem) — padrão 0."
           }
         }
       ],
@@ -1012,28 +1012,28 @@
           "name": "geometry",
           "description": {
             "en": "Geometry list as DataTree",
-            "pt": null
+            "pt": "Lista de geometrias como DataTree."
           }
         },
         {
           "name": "primaryKeys",
           "description": {
             "en": "Primary keys as DataTree",
-            "pt": null
+            "pt": "Chaves primárias como DataTree."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -1049,7 +1049,7 @@
       "sdk": false,
       "description": {
         "en": "Draws the geometric entities from a given table with coordinate correction (false origin).",
-        "pt": null
+        "pt": "Desenha as entidades geométricas de uma tabela, com correção de coordenadas (falsa origem)."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACpUlEQVR4nI2VS6iNURTHf+d8n3MQrrcUjlIMyICZx8iAkLwmigwkj25JkYQRuTJgYoAy8UimiiJFJqYGBsrgRkyuZ16Xc5xztG7/dVp3+47Ov3bffqy9Hv+19vpgNDKNXKMKlIEjwG/gl0YDuKo7Fd2JOjowJRHNZP1H35oU2XlJRhfprB5kxgEvtTaZVq4LbWAscBIYBr6GMQRMC0ZN1vBDCtcAK6VwEvAKuGDKTXeMYD4wEbgNTAemSnFNZ8gZd2ghMAC8Be4AzyWzH7gGnJOxEcuGVcBBijEgpXXRZvOnBXKuawlwA+hzipDX37U2unZofwywLSTQ5S2CA0q6UXVTlJrMC+CNzjqJ3gOsD4ouydNexj1gfKggo/V0DMkwGfgQ1v3AmaRSIqxUDdeBDcDPcDbHdZVDVViCP2reVmSnlKxKKFlXbtTdAnZLj1NnmAe8cwNWToj3z8FAU0aOy0guxfWgfGdwsh2MWASvY7jm4fmEMnQhTyqprYRS4LnfPwvMtkmsoqqqwR4QSSSZIrEIZgH7wntwihEbFY33vpmHpG4q6idCqcd1LRRHVg79x0pttebRK8KeN0P3PiLy78VS8gTZd1DzBd5HEgVoP6UlxbAoGpUUV/ZENV1EU1mKW5qnBeFGh9T0RvZcyNvwY7WAaqCuJGMtXVysuUeZJQY+qYztrBm7aabwBpWLRxJsyJi1kc3ANym/L4fcEXfCX/QEk40G/MHZxV0y0FDLPipKTqj8lgJbge0ycje0k0zzKXLmH54NF/U/WKe2uzGJ1DEXOAxcAfYCM7R/CFgekxsvW8hrgWPAQ+Ay8CVQ4C0hlngfsAVYoR/PTOAZ8IAusBe9rIvXETHJLmdR21/RH+1/kfaabkgNGTpvoduFtM57hRnq3P0LzbKmjSa7T2QAAAAASUVORK5CYII=",
       "modules": [
@@ -1065,7 +1065,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -1076,7 +1076,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -1087,7 +1087,7 @@
           "optional": true,
           "description": {
             "en": "Schema where the table is located",
-            "pt": null
+            "pt": "Schema onde a tabela está localizada."
           }
         },
         {
@@ -1098,7 +1098,7 @@
           "optional": true,
           "description": {
             "en": "Table to query",
-            "pt": null
+            "pt": "Tabela a consultar."
           }
         },
         {
@@ -1109,7 +1109,7 @@
           "optional": true,
           "description": {
             "en": "Correction X (false origin) - default 0",
-            "pt": null
+            "pt": "Correção X (falsa origem) — padrão 0."
           }
         },
         {
@@ -1120,7 +1120,7 @@
           "optional": true,
           "description": {
             "en": "Correction Y (false origin) - default 0",
-            "pt": null
+            "pt": "Correção Y (falsa origem) — padrão 0."
           }
         }
       ],
@@ -1129,28 +1129,28 @@
           "name": "geometry",
           "description": {
             "en": "Geometry list as DataTree",
-            "pt": null
+            "pt": "Lista de geometrias como DataTree."
           }
         },
         {
           "name": "primaryKeys",
           "description": {
             "en": "Primary keys as DataTree",
-            "pt": null
+            "pt": "Chaves primárias como DataTree."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -1166,7 +1166,7 @@
       "sdk": false,
       "description": {
         "en": "Converts Grasshopper geometry (points, lines/polylines, polygons) to Well-Known Text. A branch with one geometry yields a single WKT; multiple uniform geometries yield a MULTI* WKT. No coordinate correction (geometry stays local).",
-        "pt": null
+        "pt": "Converte geometria do Grasshopper (pontos, linhas/polilinhas, polígonos) em Well-Known Text. Um ramo com uma geometria gera um único WKT; várias geometrias do mesmo tipo geram um WKT MULTI*. Sem correção de coordenadas (a geometria permanece local)."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADmUlEQVR4nKVVT2jcRRT+3rx5u0nQVJtCo02hWi1CNKS9iKIiVVuhmkPx6kkQWrAHwYpeSg3SixdB8CiIohc9iIeC9lDEehCtUmujpoISagtCadNuzG925pPZnS2/rpvY6IPZZWbevPe97/35AYPFA1gPsx1lL7U7hzVIv7J2frS5U9UOa5It5bxR7vJKAMad9wcA3DIAwKoOirBJ8FHn+Ft5vAwgdpbZvar2qlA2OGe7a8BkJSrqktEhxupLVc+UuE/VFimcF7oFkXSB5Asxtver928K3KnyLjvnjTi4FgJFzgnTewmyR0QWmbiewGyKjd1msjURM0BSVZvsUpU+jzF+WqKJq1PUaNwG8ChFHnZAO4XwLhxHBHwRaF1KifsJHiLleDR9h8Kf6Nzt5bX8WwSCqvpd1LZSMAnBtKoNgdxFcefV3DyJTQDH4HCThngPBXck516u0YWVImBZV2IMB4X4wQkeo3COgreEHCe5QciFDjiiCaAplD8gEgYleqUcZFkCcDWEcBJAXlC18dQOh7JR5+zZDNApToTgWoh/9SruumQPykHnzHt/P4BRAFb64OZc/2Y2ncs2JXdMBFMhhDPA8q+DjK8kHQdmNgVgY70BobpTVZ/qUaHaeLroyVo7vF+0/H8A4MEboPd6tKvcSd9+CMC6Gh39Ov+Q1VCkAftcKZdrXKf/E0FPpBicKQl/EsBdpd7XxLuvReRqvDfL+WxxlCO4uzizouv71n9O+EsApteKOsutqvZKpiPG4SPetyZJtzHG6iNVO5IV6HDaUYYT0gO+7VpR+RyQlgD9GuCeMtJzTkYA+SzG6uNOIxYqliDcRPAZ4PJigrwG4dvdqYr7CDyiwPcED2dQyadRCA6S7izAhygcp2Aawl0ADZL21qjucm1m25367wCMqfpf1NtFABPq/YdlLEDVn85fMlV/UlVnetF37+x19f79+lmPok6phRDmnNqyqs1CeALEn/nLlSdnSu6rbIMABfIGBAlkq9i40jPK7jjJqC/WHbBHkwhPAW4fKHujYk4TfwRwDFiez8oiWMeE50XSOYj7BIjbAOTJmiUPx6oAztWVe+ZaOXW6kUmOA7waY/UFquoMgAtCfNOlQJ8AZFQE22OM3+akOvVHMTw80R2KfFyAHc1m804A7Z7t/jYfQaMxgar6ubttbgGWL3VDHtoMi2OdxyEsmNlmkkPtdjsDqbz3UyKSQghnAeQ3nQb9G/z3Wt/5/GsFAAAAAElFTkSuQmCC",
       "modules": [
@@ -1182,7 +1182,7 @@
           "optional": true,
           "description": {
             "en": "Geometry or DataTree of geometries to convert (points, lines/polylines, polygons)",
-            "pt": null
+            "pt": "Geometria ou DataTree de geometrias a converter (pontos, linhas/polilinhas, polígonos)."
           }
         }
       ],
@@ -1191,14 +1191,14 @@
           "name": "WKT",
           "description": {
             "en": "Well-Known Text per branch as DataTree",
-            "pt": null
+            "pt": "Well-Known Text por ramo, como DataTree."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -1214,7 +1214,7 @@
       "sdk": true,
       "description": {
         "en": "Renders a heatmap chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
-        "pt": null
+        "pt": "Desenha um mapa de calor na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADzElEQVR4nLVVO29cRRQ+39zHbljjKAsE20IkBQXYEnQ0NDSpaEDI/ABEQ7G+GwraZUVJYcuOSBNKGpsiDX8AiV+AdoWITREkWxbYu47xxvfemfnQufvIviQTCY50NbOzZ87jO985I/I/C4abRqNh/j4+fjmP49HZUKIoYp7nmD6bULq4EKlUJMsy7uzs/CUixf+m0WiEujnvdtfDxcV9A7SMyK/DDyKPbJ7r+W+610/31tp9m+e/O2sPirVUOnDWProWxwf1ev2O2tzd3Q0K4yoeuJWl6WMY86H3PgiCANZaB+ArId+jyPcQuUHgkqpOfhxF0W3rnAAooPCkBGEoPs+rarPVamHkgCSFfLK1ubk/nnmSJMcAMoocE+iCjNSJAE+8XiK9IjHAyznnAmOMHd4fOSiciARai6Ojo2B5eVmDsmfdbkQyMCLeAxUCBuRTAiEAkNRlWB8Mz4Y2zXRB2+02Op0Ohnv2lS2NKRyBvCRQLqLmZJ3nyThEENLt7e05TXUMokuIqKNLAB0hYwAXJFOFvXBOFoECcNNBjxwAOI/j+J0kSX5WFhYpsMD3NsnrEPmSIspNI95nAF4yxphyuRwX9/tBhsYYtcV5NVAITkD+oHsxRlnhQH4E4E2SLfT1PfsG3s+z7KEY86N4H4oxGow3wNfwvjwPonKWpn9s37u3OZ5ikiQ3ReQmjHlIckFESgBOSL4NkZ+2trYeTOjXaomIxPMgogCRNt7p6WlQrVaL4na73cqAKddE5BWQStkFrQWByqBRw5WVFXd4eMhupxOaQRfPsAhmhlQjAVlW4wqF6WehkDwni0TyZrOpTTJqlPrGRk/DIdDxpHZwLN6fiDEW5Pm0flKrWWXdjAMRScMwfC1Jks8BhANYnJDvQuQ6yTsGWCTpCDwVZRbwQX1joyIiAfsZ+TAIXnXepzMOgiDolUql1wNrv1WqDSXPc/HeSxSGn4w3lu6ttW9obQrq9iFwBljIvXdzIXLOMU3TdCozo6noGB7VA8jL5XLJ5vk3W9vb98cxT2q1XyDywjyIikGiZwrRdLHwbN5oMEFxJlJZX18PlpaWwmq16trttuIaYIxFM4aeRwBwdXW14MDa2lqxnnU6EzoTfaAyaPOrphj102I2m00tbjb8o54kSoxZBzoe9JHRdbzI88R7HxWPjDG3kiR5i6Tecfo2AFiUwfCbzMD7P51zXVXSR0OukF6vpzX4jOSnygKNGn2amtT7x6qjsD0rnAi+uHv3RpZliOP46kGvuGQZXtT3fPC7VCrhjPTfbW6e/pv7/4n8AzJ9FqgKelrGAAAAAElFTkSuQmCC",
       "modules": [
@@ -1231,7 +1231,7 @@
           "optional": true,
           "description": {
             "en": "Canvas boundary rectangle (Rectangle3d)",
-            "pt": null
+            "pt": "Retângulo de limite do canvas (Rectangle3d)."
           }
         },
         {
@@ -1242,7 +1242,7 @@
           "optional": true,
           "description": {
             "en": "2D data matrix (DataTree one branch-per-row or nested list). Defaults to demo data if empty.",
-            "pt": null
+            "pt": "Matriz de dados 2D (DataTree com um ramo por linha, ou lista aninhada). Usa dados de demonstração se estiver vazia."
           }
         },
         {
@@ -1253,7 +1253,7 @@
           "optional": true,
           "description": {
             "en": "Color gradient (min 2 System.Drawing.Color). Defaults cool-to-warm if absent.",
-            "pt": null
+            "pt": "Gradiente de cores (mínimo 2 System.Drawing.Color). Padrão: do frio ao quente, se ausente."
           }
         },
         {
@@ -1264,7 +1264,7 @@
           "optional": true,
           "description": {
             "en": "Row labels as strings (e.g. R1, R2)",
-            "pt": null
+            "pt": "Rótulos das linhas, como strings (p. ex. R1, R2)."
           }
         },
         {
@@ -1275,7 +1275,7 @@
           "optional": true,
           "description": {
             "en": "Column labels as strings (e.g. C1, C2)",
-            "pt": null
+            "pt": "Rótulos das colunas, como strings (p. ex. C1, C2)."
           }
         },
         {
@@ -1286,7 +1286,7 @@
           "optional": true,
           "description": {
             "en": "Show numeric values inside cells (default False)",
-            "pt": null
+            "pt": "Exibe os valores numéricos dentro das células (padrão False)."
           }
         },
         {
@@ -1297,7 +1297,7 @@
           "optional": true,
           "description": {
             "en": "Decimal places for displayed numbers (default 1)",
-            "pt": null
+            "pt": "Casas decimais dos números exibidos (padrão 1)."
           }
         },
         {
@@ -1308,7 +1308,7 @@
           "optional": true,
           "description": {
             "en": "Number of legend gradient steps (default 5)",
-            "pt": null
+            "pt": "Número de passos do gradiente da legenda (padrão 5)."
           }
         },
         {
@@ -1319,7 +1319,7 @@
           "optional": true,
           "description": {
             "en": "Distance from axis labels to chart edge (default 10.0)",
-            "pt": null
+            "pt": "Distância dos rótulos dos eixos até a borda do gráfico (padrão 10.0)."
           }
         },
         {
@@ -1330,7 +1330,7 @@
           "optional": true,
           "description": {
             "en": "Legend bar width (default auto, ~5% canvas dim)",
-            "pt": null
+            "pt": "Largura da barra da legenda (padrão automático, ~5% da dimensão do canvas)."
           }
         },
         {
@@ -1341,7 +1341,7 @@
           "optional": true,
           "description": {
             "en": "Distance from chart area to legend (default 20.0)",
-            "pt": null
+            "pt": "Distância da área do gráfico até a legenda (padrão 20.0)."
           }
         },
         {
@@ -1352,7 +1352,7 @@
           "optional": true,
           "description": {
             "en": "Distance from legend bar to its labels (default 5.0)",
-            "pt": null
+            "pt": "Distância da barra da legenda até os seus rótulos (padrão 5.0)."
           }
         },
         {
@@ -1363,7 +1363,7 @@
           "optional": true,
           "description": {
             "en": "Legend orientation: vertical or horizontal (default vertical)",
-            "pt": null
+            "pt": "Orientação da legenda: vertical ou horizontal (padrão vertical)."
           }
         },
         {
@@ -1374,7 +1374,7 @@
           "optional": true,
           "description": {
             "en": "Display legend panel (default True)",
-            "pt": null
+            "pt": "Exibe o painel da legenda (padrão True)."
           }
         },
         {
@@ -1385,7 +1385,7 @@
           "optional": true,
           "description": {
             "en": "Heatmap cell-border width in pixels (default 0.5)",
-            "pt": null
+            "pt": "Espessura da borda das células do mapa de calor, em pixels (padrão 0.5)."
           }
         },
         {
@@ -1396,7 +1396,7 @@
           "optional": true,
           "description": {
             "en": "Legend cell border width in pixels (default 0.5)",
-            "pt": null
+            "pt": "Espessura da borda das células da legenda, em pixels (padrão 0.5)."
           }
         }
       ],
@@ -1405,14 +1405,14 @@
           "name": "svgCode",
           "description": {
             "en": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Verbose status — success details or error trace.",
-            "pt": null
+            "pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
           }
         }
       ]
@@ -1428,7 +1428,7 @@
       "sdk": true,
       "description": {
         "en": "Renders a histogram chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
-        "pt": null
+        "pt": "Desenha um histograma na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADN0lEQVR4nL1VzWtTWRQ/5977Xl7STPyEKaJuRMEsRsGVUhfCjIgwy3agf0DFPp5JqUV3j/wBpShduRDqYgbbhSADs21w6cYpNptxIc6iK2372ny8+969ZzhpEoPNSIMfB15y370n53d/v/MRgO9tRITfLHgYhqL/+5sEn5ycPPLVmYSd4KVS6bf79+796/v+5f79LzEcHx+XKysrplwu/5px3efGGLDWGp0klxYXF9fCMMRKpWK7YLweBkAVi8U9Kay9qJPksTXmkkBck1JeAIC/AUDy6bCBewz4g28XRVFGa33KUeqFTpIz2WyW8vl8kwPPzMwcBWv/sERvHzx8eGsYgJ7GCwsLTdd1s0Sk4jh25+fn66urq2J5eVki4oibyVwHgF9YUn4OCqD62RhjSCCS67rE79VqNa1WqxAEwbY1xiLANudrGAb9ABy0bZ7WLB35vn+skMtdbSYJAZElAKdcLl+31rpjY2N/TUxMmGEAepbxPAZAIcRZx/OeNeP4FSDWkf2t/V0gHltfX/8BAOqfXu5gAHsSESImcRwbQNztFgQgbnVyl3YCf7YhBzUSaWOc2dnZESGE1ynTj35E/C53dnby09PTee6TAwMIIRQBRC2Am0qpN2TtnNbaUD9TREFELZOmT71M5p/W5ubJz3X9QAYkRE5JOQoAh4n2y4uIvPmjUmo0ThLFc6tWqw1kMhCViGyappyD9P+oI6JmHykl+xGX7yAWvQ1uHmttu4EQUSD/iqh7vu92fMY+LGsQBGeCICj0z6x9AHwDIvrAcwcAIq4SRGx2qqUFAAkBaCLSvMa9vbRF9E4CXMt63tqd27d/+hSkXe9hGMrtra1HUqkLaZqeQ4API7nc6XqjYTzPk604BtdxgCctIrafNE3B8zxoNJsvAeA9AvwshNA6Sa70T+F2ddRqNToxOvqSiGIgOm8BnkS7u+8lgGq2WikRyVhr7lrBurUlQsR6o0FCiDxYe1w5zg1r7WshxGbXpVKp7NHoUvJ9/0S5VNqAIa1UKt2Zu3v3z6mpqUOd/PRy1ltwkovFohNF0clCofD2oME3NjYwjmO5tLTEOWkH75Tx1zVWYdD/+H81a6JLEzTZvgAAAABJRU5ErkJggg==",
       "modules": [
@@ -1445,7 +1445,7 @@
           "optional": true,
           "description": {
             "en": "Canvas boundary Rectangle3d (default 100x100 at origin)",
-            "pt": null
+            "pt": "Retângulo de limite do canvas, Rectangle3d (padrão 100x100 na origem)."
           }
         },
         {
@@ -1456,7 +1456,7 @@
           "optional": true,
           "description": {
             "en": "Data values to histogram (uses demo data if absent)",
-            "pt": null
+            "pt": "Valores de dados para o histograma (usa dados de demonstração se ausente)."
           }
         },
         {
@@ -1467,7 +1467,7 @@
           "optional": true,
           "description": {
             "en": "Number of histogram bins (default 10)",
-            "pt": null
+            "pt": "Número de classes (bins) do histograma (padrão 10)."
           }
         },
         {
@@ -1478,7 +1478,7 @@
           "optional": true,
           "description": {
             "en": "Number of X-axis labels (default: all bin edges)",
-            "pt": null
+            "pt": "Número de rótulos no eixo X (padrão: todos os limites das classes)."
           }
         },
         {
@@ -1489,7 +1489,7 @@
           "optional": true,
           "description": {
             "en": "Number of Y-axis labels (default 5)",
-            "pt": null
+            "pt": "Número de rótulos no eixo Y (padrão 5)."
           }
         },
         {
@@ -1500,7 +1500,7 @@
           "optional": true,
           "description": {
             "en": "Decimal places for labels (default 1)",
-            "pt": null
+            "pt": "Casas decimais dos rótulos (padrão 1)."
           }
         },
         {
@@ -1511,7 +1511,7 @@
           "optional": true,
           "description": {
             "en": "Axis extension beyond canvas (default 0)",
-            "pt": null
+            "pt": "Extensão dos eixos além do canvas (padrão 0)."
           }
         },
         {
@@ -1522,7 +1522,7 @@
           "optional": true,
           "description": {
             "en": "Label distance from axis (default 10)",
-            "pt": null
+            "pt": "Distância dos rótulos até o eixo (padrão 10)."
           }
         },
         {
@@ -1533,7 +1533,7 @@
           "optional": true,
           "description": {
             "en": "Draw horizontal grid lines at Y labels (default False)",
-            "pt": null
+            "pt": "Desenha linhas de grade horizontais nos rótulos de Y (padrão False)."
           }
         },
         {
@@ -1544,7 +1544,7 @@
           "optional": true,
           "description": {
             "en": "Bar outline width in pixels (default 1)",
-            "pt": null
+            "pt": "Espessura do contorno das barras, em pixels (padrão 1)."
           }
         },
         {
@@ -1555,7 +1555,7 @@
           "optional": true,
           "description": {
             "en": "Axis line width in pixels (default 2)",
-            "pt": null
+            "pt": "Espessura da linha dos eixos, em pixels (padrão 2)."
           }
         },
         {
@@ -1566,7 +1566,7 @@
           "optional": true,
           "description": {
             "en": "Grid line width in pixels (default 1)",
-            "pt": null
+            "pt": "Espessura das linhas de grade, em pixels (padrão 1)."
           }
         }
       ],
@@ -1575,14 +1575,14 @@
           "name": "svgCode",
           "description": {
             "en": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Verbose status — success details or error trace.",
-            "pt": null
+            "pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
           }
         }
       ]
@@ -1598,7 +1598,7 @@
       "sdk": false,
       "description": {
         "en": "Computes a normalized signature for each polyline to handle differences in start point and direction. Groups those with identical signatures and outputs the duplicate indexes.",
-        "pt": null
+        "pt": "Calcula uma assinatura normalizada para cada polilinha, de modo a ignorar diferenças de ponto inicial e de sentido. Agrupa as polilinhas com assinaturas idênticas e retorna os índices dos duplicados."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEZUlEQVR4nO2Va2xURRTHf+feu9t2t0/KQ9GQiAlBSgwRNSom0hgftaXBRNdEiFAEGsGA+slvbT8piSECkaRsKfLFxNYQbZdCIKYqUaKi0fCSioqPIIi23Ve327t3xszdLm2lGBP96D+Z3ZuZM+d/5pz/nIH/8Z9Aa6GlxfK/u7ps+vsdWszQlr/2r9DVZf8DK7lKbP4NsZkr/FwXLf0ObbU5dh2opjS0G8u6Fdc9i8g3iJzF0ucJqJ9Z1TB0febpYI7d3W0RiXhEDy7DsTsJhRdgO+AEQCsYy0I6Bcr7DZHvERlAOItWAziBARLxCzwfSTnTpkTEAzw6D27Fsl8lVFpMYngILTsRXY1Yi9BqPnAzodLZFBfPxnbuwcvlSU0gxaEI0D2VwOSwtjZHe1cFwbLdBIue9o3TqROgm9jQcGoikE9KiCduYiw7n9H0bWjMWIIlS3HHLJR3xphNEGhtIZKjvecugsFOSkKLcccgm47y408v0NY8Qnt7gIsLNHygiNyXAc6PjyO+j729j1NadYD40AUygfMTBEaCIoporJmA87qfkpFUEuW9xLr6jryNtmgWd0qdWluFmhohPSvABXKo9AMEi01pv2LrY1njV8YjV0R736CsYhOZtNn+GTlvExsavqBL2zyJQkRfdVz4nkxm5qKxY5RXLiMx/BaiZ+M5ayy6u/NKEgb8lDgBRXZ0u+98R18REfH8SI1kC44MaV7rE853x6rQahG5MQH1Nuht4Mbzzo1xm3+KGJUz6kkM/0J2dCmXZwxSc0X7ci2g50SIxjtHru6r6XaIRFzaY/cSLvmYbOYimvfQ+lM2rNg/XuTWfCSvHXkKK36G8sp5DA9tp612tb+87/BCtH4ErRsZ/P0W9h1+F23vY52cBMbGM7CUcClkMt+hOIBIeKqKDGbk1qLUSdLJudjWKjpiCbReiFb3U14ZwLIh54Jtv0h8eDOdh/qwZS9rHo0h+g5MZUQGEXU3lrdrEkGrWdDs6ZmJ2Dtw3SuUVaxF5DmCQUgmIDl8jpw6CPoilr2aouIllIRWkhlZSbT3c4Qb/Rqi+rGkGs+qApIy5Qb7rSG2EZHliCzGth2U7kX0IRL6uC+9gu1IWT2a9WhdR0WVQypp2kYKz92Gkg/ZuOKYkelEik6f1v7GFKdw3W8RPUTOHqC5MV/QycgXvccfb/bdTjL+LLb9DK6XRVsJLFUHHDN3ZGqzK5xiT+8TWNLE+oZ6X6q2qiJwwx84l97B814BazOWfE35yE4ikXyR9/bNQnsPgj2IffkjmppG/YpcE50h+bU0TNibh5Yl5HQ/DsdR+mFsezmWeh+t56CCl8B9GXQKNdoCVdD8UNy/bLbayrrGL42MryUwbaOtTbHnUA3iRVFFdVjZuTjhH2iqNVFNoKN3MVYujhfYjDAfmy14dgXr685d4/cvmP6dMKcrPJ+Tn8roe3No75lJtGcLHbGj/pxpQX8PbfrU+E0ff4+nO+1kIlOv/UerJ5v8CYaX9upLbIdpAAAAAElFTkSuQmCC",
       "modules": [
@@ -1615,7 +1615,7 @@
           "optional": true,
           "description": {
             "en": "List of polyline objects to check for duplicates.",
-            "pt": null
+            "pt": "Lista de polilinhas a verificar quanto a duplicatas."
           }
         }
       ],
@@ -1624,14 +1624,14 @@
           "name": "duplicateIndices",
           "description": {
             "en": "DataTree of duplicate indexes. Each branch is one duplicate group. First occurrence is excluded from each group.",
-            "pt": null
+            "pt": "DataTree com os índices dos duplicados. Cada ramo é um grupo de duplicatas. A primeira ocorrência é excluída de cada grupo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message.",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -1647,7 +1647,7 @@
       "sdk": true,
       "description": {
         "en": "Renders a line chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
-        "pt": null
+        "pt": "Desenha um gráfico de linhas na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADOUlEQVR4nL1VT2gUZxR/781uNruViIFAYquV3kz8X1sp3gpFSoWWQlbIVQlkNzrjuF6dnUsPPfilrBHMIRB6Sw7twbYUPNljKaLCgh6KghL/ZkkibmZn5nvyJjNhjbub+q/vMMM37+P33u/3e983AP93MDO+N3DHcaj5/U4j6XxkZGRL8/ptY61jRGTTNI9t37btRrFY/ELW74IJDg8PG3Nzc6E1Pv5NJpe7HIYhaK1DBvhUKXXDcRx0XVe/MYPBwcFVKYh2N3z/54bvX2fmGWbeI0olLDdqtGNC9LZtu1trvR0Brj55+vSTvr4+rZRaifdJoZaRKNCWgTzK5TIqpepE1M3MqUwmk5G15EQiAekEXigUNjmOk2pbIGEThiGLuV1dXZywc11XC0hs+JoUAhh5Z1n57kzm34WFhf74+0uSNlddk2FzvJbNi7Xab0D0h+u6FZEyn89HbFzXDWzLMlPp9ITXaByvVCr3Zf/6gWhJq5HNCgjWarVvDaKviehwqVTai4gnACDS27btHw2i0416/aufLly40gq8bQHP84QNE2JZM/8AzBfTiFfP2PY1PwjyRFQ2iI4+r9cPTE5O3hS5hNFGHsTCsOH7/pJ98uR+ABgiootKqfsPHz0aYubbH+RytxHg4IrnDW0E3rKAuDw1NeVrxHMA8KuAj46OpmdmZlbOK3XMD4LvNfOhSqVyT6aoE/grEiEiAfOz0+Pjn2uAo0R0MPZCtMX4VP8ie2PNIz/EfMTVI9WRgRRAgGecSn0HiFeUUtcFND5ILCbOzs4aAthsqIx2MnXrC0RlJVGtVrG/v3+PQfRnw/c/y2azT5aXlxsDAwNcrVbbnmS5apaWlnYsLi4+nJ6eXm45TUnlQqHwsWWaj+E1w7Ks4tlS6W6xWDzQjJcwkKuAPty69VIqldoXBMEuAPiHmUPscAetizoSfUlEYaj14YmJiWvJLbxmMgP8rZl9ANgJzH8hQD02r22R1SxLvtcwjCNa61tBENRWP0WevSyRZVkDlmk+eF2JTNM8dbZU+n1sbCz6G66XKAqZ6Vwul+7t7f2op6fnzn8Fn5+fR8/zDDknUdsbsH7jkK5b/cdfABCSrq0JgVq5AAAAAElFTkSuQmCC",
       "modules": [
@@ -1664,7 +1664,7 @@
           "optional": true,
           "description": {
             "en": "Canvas boundary Rectangle3d (default 100x100 at origin)",
-            "pt": null
+            "pt": "Retângulo de limite do canvas, Rectangle3d (padrão 100x100 na origem)."
           }
         },
         {
@@ -1675,7 +1675,7 @@
           "optional": true,
           "description": {
             "en": "X coordinates (flat list = 1 series; DataTree = multi). Uses demo data if absent.",
-            "pt": null
+            "pt": "Coordenadas X (lista simples = 1 série; DataTree = várias). Usa dados de demonstração se ausente."
           }
         },
         {
@@ -1686,7 +1686,7 @@
           "optional": true,
           "description": {
             "en": "Y coordinates (same shape as xValues). Uses demo data if absent.",
-            "pt": null
+            "pt": "Coordenadas Y (mesma forma de xValues). Usa dados de demonstração se ausente."
           }
         },
         {
@@ -1697,7 +1697,7 @@
           "optional": true,
           "description": {
             "en": "Number of X-axis labels (default 5)",
-            "pt": null
+            "pt": "Número de rótulos no eixo X (padrão 5)."
           }
         },
         {
@@ -1708,7 +1708,7 @@
           "optional": true,
           "description": {
             "en": "Number of Y-axis labels (default 5)",
-            "pt": null
+            "pt": "Número de rótulos no eixo Y (padrão 5)."
           }
         },
         {
@@ -1719,7 +1719,7 @@
           "optional": true,
           "description": {
             "en": "Decimal places for labels (default 1)",
-            "pt": null
+            "pt": "Casas decimais dos rótulos (padrão 1)."
           }
         },
         {
@@ -1730,7 +1730,7 @@
           "optional": true,
           "description": {
             "en": "Axis extension beyond canvas (default 0)",
-            "pt": null
+            "pt": "Extensão dos eixos além do canvas (padrão 0)."
           }
         },
         {
@@ -1741,7 +1741,7 @@
           "optional": true,
           "description": {
             "en": "Label distance from axis (default 10)",
-            "pt": null
+            "pt": "Distância dos rótulos até o eixo (padrão 10)."
           }
         },
         {
@@ -1752,7 +1752,7 @@
           "optional": true,
           "description": {
             "en": "Left margin as % of X range (default 0)",
-            "pt": null
+            "pt": "Margem esquerda, como % do intervalo de X (padrão 0)."
           }
         },
         {
@@ -1763,7 +1763,7 @@
           "optional": true,
           "description": {
             "en": "Bottom margin as % of Y range (default 0)",
-            "pt": null
+            "pt": "Margem inferior, como % do intervalo de Y (padrão 0)."
           }
         },
         {
@@ -1774,7 +1774,7 @@
           "optional": true,
           "description": {
             "en": "Draw vertical grid lines at X labels (default False)",
-            "pt": null
+            "pt": "Desenha linhas de grade verticais nos rótulos de X (padrão False)."
           }
         },
         {
@@ -1785,7 +1785,7 @@
           "optional": true,
           "description": {
             "en": "Draw horizontal grid lines at Y labels (default False)",
-            "pt": null
+            "pt": "Desenha linhas de grade horizontais nos rótulos de Y (padrão False)."
           }
         },
         {
@@ -1796,7 +1796,7 @@
           "optional": true,
           "description": {
             "en": "Series line width in pixels (default 2)",
-            "pt": null
+            "pt": "Espessura da linha das séries, em pixels (padrão 2)."
           }
         },
         {
@@ -1807,7 +1807,7 @@
           "optional": true,
           "description": {
             "en": "Axis line width in pixels (default 2)",
-            "pt": null
+            "pt": "Espessura da linha dos eixos, em pixels (padrão 2)."
           }
         },
         {
@@ -1818,7 +1818,7 @@
           "optional": true,
           "description": {
             "en": "Grid line width in pixels (default 1)",
-            "pt": null
+            "pt": "Espessura das linhas de grade, em pixels (padrão 1)."
           }
         }
       ],
@@ -1827,14 +1827,14 @@
           "name": "svgCode",
           "description": {
             "en": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Verbose status — success details or error trace.",
-            "pt": null
+            "pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
           }
         }
       ]
@@ -1850,7 +1850,7 @@
       "sdk": true,
       "description": {
         "en": "Converts Grasshopper NURBS curves to SVG <path> elements via linear-segment approximation at a configurable sample count (default 50). Coordinates are transformed from Rhino Y-up to SVG Y-down using the canvas anchor.",
-        "pt": null
+        "pt": "Converte curvas NURBS do Grasshopper em elementos SVG <path>, por aproximação em segmentos lineares com número de amostras configurável (padrão 50). As coordenadas são transformadas do sistema Y-para-cima do Rhino para o Y-para-baixo do SVG, usando a âncora do canvas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFWElEQVR4nL1VbWhbZRQ+5733Jm2apLkNYqsddk6FtbIffuEmYxMRRbZf0g4qnQNd51ybpB2TydCb+0OFtbXJTaoOKf6aQsJA2XSsqFtnYT8URUv7Q3TDzdlOdGm+mpvk3vfIG5Pa9UP/eSAkee+5zzn3eZ5zLsCy6OzslDRNkzVNY7BOaGtfw/Xy171xDSCsnYVCoecODw6eGxwcPBUMBjf/S+FbK4dCoQdcTuf96Vzuu7GxsWkiQkQkkZfo7GRdyaQdDATibrf7EBEBYwyy2exlWVG2DA8PLyJW4ET+UlTomO3owJapqXcdirJfdjigvq6uGAqFnkHE84K29vZ27NJ1K9DXN+r1eg/l8/kFm/NeInrZ43bvzOXzDyLiRZGbTCbt5QWYruu8dWoqpPp8+4vF4lw6nU7Isuwkzt8QrTQ3N8u6rlvBvr4jbo8ntLi4mLZse3c0Gk0yxJ8lSSLkXBVgopGVFDFN0+psoj7TNC1AfDZqGHuKpjkny/JDwUBgQywWKwYCgRec9fXHS6WSVbasbsMwpkS3BHCnZVnIEf8UYLOzszV6lgrJqVTqPofD0WYWCj9EY7FLgrJ0KnWuoaFhb2ZhoSsUCmUUWT4h+DWLxZfi8fhnO3bskFVVRSDqKBQKtiRJVwSYqqpCaDsYDPZ43e5X0tnse+LgdkVRACXpJ1FZ13Uh7QelUokpTudQg8t1QtxcMM1D8Xh8XNM0x+TkpOV2uzcqirKBOP/R6/XOiZyWlpbaE2xVHI4ORGSMiKSK+kRCHOrt7ZWj0ejFQj4fBIDpQqFwtmyaTxiG8Y6gBQC4QOCcb3G5XOLn10JHMT+CokQiIQHRk+l02maMnZcBIGPbtvBWU7ULUQij8bgBAOJTiZpDBFDlgPPNwqaE+L04y+VyzmQymW9ubu5p9Ho3ZbLZS6qqzsiSJM0Xi0UORHcJ/kU3osAyQDY7O4sr7UeIfiDiiHhVuAwArIGBgUcY4gjnHGSANwWWbNv2dYZ4jTG2IZVK3QYANzRNE1pUAPW/C66eUKLfCICRbT8fCARMAHgYiA43uN0NCwsLJ4xY7IxokgkbAuK03+93IuJjNfvCOhEOhysUoiSdzGQyV30+3y6vx3Na9flel2W5IZNOvx01jIPiyZPJJK/wSURnzUKhTuJ8vurhNbsWUVsdo6Oj1wcOHNiWk6T9DGAj5/yaTfRxxDC+iRjGKoz/3oarY817Vi49XHlBzIGmaZKgoquri7W3t1e8vUxoYYDK44tvsUqESZxOJ2tqarKrgv9/gcv/iPUcDoeVTCajMca2A9HvnOg4t+3Oepfr3sXFxQMAsMXX2BjKptMnLaIzDkUZY4zdQZxfKZbLb8VisctilVe1+sctYljEYSqV6geig7lcbi8BzBDnryHRVNE0d8/Nzf0hcnO53NMoyxMS4mkiaixb1hGbSGWMHRN9hsNhMfFwS4HaJmSMTTPGih6Pp8e27Q8Vh6M7Eot9wjmfb21t3YiIW8uWlUDEAgE8ms5k9kUikW8ty+pGxGNVHe1VBYSAgqJIJDJRtqxdCLDJoSgTZdPcU+XyK7LtfUC0nTH2Ublc9iNiaXx8/OZAf//jqs93gXPeLXITicQS7iqKgsHgqxJiz9Dw8D6rXD5FjOnVxPcBcQAAWmVZ/kJV1XkiKg0Eg4GbmcylXDZbZIhPidyZmZklbZd7trKDAOBLZGzb4cHBC4yxnci5AEWPqk4C4i+A+PnIyEhe1/WSeEExSXrR7/d/iozVV5q49cWz/oAdPXr0Htu2bwwNDWWredTf3++cn5+3xAzUnCL2TVtb292WZf06OjpaWInzF++Hvg40gO8TAAAAAElFTkSuQmCC",
       "modules": [
@@ -1866,7 +1866,7 @@
           "optional": true,
           "description": {
             "en": "NURBS curve or list of curves",
-            "pt": null
+            "pt": "Curva NURBS ou lista de curvas."
           }
         },
         {
@@ -1877,7 +1877,7 @@
           "optional": true,
           "description": {
             "en": "Sample count per curve (default 50). Higher = smoother",
-            "pt": null
+            "pt": "Número de amostras por curva (padrão 50). Quanto maior, mais suave."
           }
         },
         {
@@ -1888,7 +1888,7 @@
           "optional": true,
           "description": {
             "en": "Stroke color or list of stroke colors. Default: none",
-            "pt": null
+            "pt": "Cor do contorno ou lista de cores de contorno. Padrão: nenhuma."
           }
         },
         {
@@ -1899,7 +1899,7 @@
           "optional": true,
           "description": {
             "en": "Stroke width or list of stroke widths. Default: 0",
-            "pt": null
+            "pt": "Espessura do contorno ou lista de espessuras. Padrão: 0."
           }
         },
         {
@@ -1910,7 +1910,7 @@
           "optional": true,
           "description": {
             "en": "Fill color or list of fill colors. Default: none",
-            "pt": null
+            "pt": "Cor de preenchimento ou lista de cores de preenchimento. Padrão: nenhuma."
           }
         },
         {
@@ -1921,7 +1921,7 @@
           "optional": true,
           "description": {
             "en": "Rectangle defining the SVG canvas (optional; uses bounding box if not provided)",
-            "pt": null
+            "pt": "Retângulo que define o canvas SVG (opcional; usa a caixa envolvente se não for informado)."
           }
         },
         {
@@ -1932,7 +1932,7 @@
           "optional": true,
           "description": {
             "en": "Stroke dash pattern e.g. '5,5'. Default: '' (solid)",
-            "pt": null
+            "pt": "Padrão de tracejado do contorno, p. ex. '5,5'. Padrão: '' (linha contínua)."
           }
         }
       ],
@@ -1941,14 +1941,14 @@
           "name": "svgCode",
           "description": {
             "en": "SVG element string(s); chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -1964,7 +1964,7 @@
       "sdk": false,
       "description": {
         "en": "Offsets planar polylines using given distances and a corner style mapping.",
-        "pt": null
+        "pt": "Gera o offset de polilinhas planas com as distâncias informadas e um estilo de canto."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADy0lEQVR4nOWUW2hcVRSGv7XPPhOTNGnSEm/UWqFFJQ8tIlpshQ5oFTVqb/Nk6qVJQEuFPPRFkMlgQUV9kFKtmWisFpQo2tRp44smgvjgJREk1kakRURb26aZ3DMzZy85Z2KbGJKC0Bf94cA+a+91X+uH/xvk8igkk4ZUi4IoHR0e/TVFvdozyrZtDol+lX+Fjg7v4lm9Bd8lu230FXXk0hl0d1vi8QL73ruOsuo3gBW44BjKAJ75EWcGcN5JGu86PZ8JmbcktEBKHOnMvVibpqx8WVQKPwaeB7kcjI9CfmoE5ATIz4j+hHjHsN4A5I9Tf9/wXAdheolEEJ3bu54Fk2TRIo+hwVOIvILqNXj2SlRvQnUlQhWLl4DvQxAUnYbnbHYzTXUf29mRd1sS8QLpzquwsTQlpXVYC2Mjn4BrROw7iGnGFdahpgvfHifI3Uk2mwW3CnQdxtzB1KQi7ofQpJlVllS8QFsmjl/yFeUVdeRzjrHRpynkP0O8BM49jzOncLIEdJBCbjUqawimenCFVahrpbzS4twJfqs8GZq1F42nHG2Z3Vj7AuUVhtGRXwiCvYieBcYQrqChrmc6nBenyxkDDnK+uhTJtYJLEAtFfB8F29HhWZJqSInSljlARdV2xkcdY2Ofk8u9jOiveN4eGuo2zTMkQdSv9JGtoH0gK9FwXeSb6LamRiy1H4SNdjj5mtzkdqyvTIy/jkgzyHPseGAT7V0rmAiy+PoSnr6G824jCD4k8WCYXajeBPSgXM/keCj4LhKfOaMmiiDMoun+fUxMHKKkxMMzr2KCxzCyhtajaykEe4i5WxC6wa9B9UbELKMtk6btUAWNdRsQ+YLS8hsYHR4mN9UfOejv1+kmt4CqYIKdjA6fpbLqWrBJlGo8txwba8fGNmK8RzBmPzF/HOMtR7WXwN5OOtOJ09WUlYerdYyntvwZ2UulXLHJYYNraz0aEr+TzjSTz72LSBPq9uLYiRTWs6jKRCObm4JYyTMMncuj/vtY9QlcO4at0QKK9BZj7gnponBxD6JSdVsa4wdp7dxCRdXDWH8X1oOhQRjJ9uGCTpDTGPMo1l9L5eJ6RrL1FCa/BF3J5ETIed/OnILZi0aPi1J7+8iTTIzfisgfqB7GmC4e39gbsWkR+3nr07s5P7gDDR5iac16RrLhQgYQ9BWfbHALk93ej5aya/O5OZselTReuCA7kLkZ9beDPEF+qoyh2NXsvmcsClQuBPQPhJczjSajYZA5nDWTyt88WhMRIzN0F0TRiVzyXcgCf2d2WaEqszL6z+AvakCWkJ8DxMIAAAAASUVORK5CYII=",
       "modules": [
@@ -1979,7 +1979,7 @@
           "optional": true,
           "description": {
             "en": "Planar polylines to offset",
-            "pt": null
+            "pt": "Polilinhas planas para o offset."
           }
         },
         {
@@ -1990,7 +1990,7 @@
           "optional": true,
           "description": {
             "en": "Offset distances. Single value applies to all; list is cyclic.",
-            "pt": null
+            "pt": "Distâncias de offset. Um único valor vale para todas; uma lista é aplicada ciclicamente."
           }
         },
         {
@@ -2001,7 +2001,7 @@
           "optional": true,
           "description": {
             "en": "Corner style: 0=None, 1=Sharp (default), 2=Round, 3=Smooth, 4=Chamfer",
-            "pt": null
+            "pt": "Estilo de canto: 0=None, 1=Sharp (padrão), 2=Round, 3=Smooth, 4=Chamfer."
           }
         }
       ],
@@ -2010,14 +2010,14 @@
           "name": "out",
           "description": {
             "en": "Processing log",
-            "pt": null
+            "pt": "Log de processamento."
           }
         },
         {
           "name": "offsetCurves",
           "description": {
             "en": "Offset curves. Failed offsets return None at same branch/index.",
-            "pt": null
+            "pt": "Curvas resultantes do offset. Offsets que falham retornam None no mesmo ramo/índice."
           }
         }
       ]
@@ -2033,7 +2033,7 @@
       "sdk": false,
       "description": {
         "en": "Finds the pole of inaccessibility (polylabel) for a polygon — the deepest interior point from the boundary. Falls back to centroid only when polylabel is unavailable.",
-        "pt": null
+        "pt": "Encontra o polo de inacessibilidade (polylabel) de um polígono — o ponto interior mais distante da fronteira. Recorre ao centroide apenas quando o polylabel não está disponível."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADwElEQVR4nOWVXWgcVRTHf3fu7G6STTd2m6R+FFrzYksUv6LFPnWhfmDa0oAGUUst3QoVsSI+u9kHfatYWkJ1N6GKFtygyCYNLRI2IEilHxJpMKYVzYsgm5ptNtnN7M7MlTuzaRpNKgh90fN453/P+Z9z//8z8H8LcXsuKOXjhFBkMpKWFsEo0LPd1V+9838dmYz8W6HVcLmcSSJnopSxSP7WHSRyJsmYzQen1hNZewJptGE7PyLUTyg1gQxMEghO8VJserUUKxfQTAcGDLq7HVKD2zEDfdQ3tCFNCAR8TMWC0jzY9jUEvwJXvKKGmEAGJ6nOXyW+p2iu2KoQDuDQP/w2wniXcGOQ2cI0imNAFCnaUdyLUvdQ37COuvp1yMCjuA7MFyEQhKrVDQwsL6BnGIvZHMlEia45QbDueaQBc8VzSHc/+3dPLMN/OrKRaqWNhYXNoLaAegRhbKVSFSgua8hSgYQyiAmbdPYJzFA/dfWbqVagstBLcfItDh+2SH+TxHZHMOWDKOMKL287A0xpal6Ojwa7uKPpS67/8QtN5Z+XCiQSBknhkjr9OqY8QkM4SGmuQLX6Jgd3feyNTWOgSDico2IVcKpPeqTuvigJFiWbsLk6FyMY0k87Rnd3Rd/zJaV1nBr6kEjkVUpzivnityzYr3Fo15inpHEgmXRI75AofM0bhvBIJRT0YHs50kMPobQ1uOBhWlqEwcCAVpJCMIZlgRlQVKxjXvKjwyFPpouSRUis8lZw30G4d/qzHa0RzERBtVMuaRX6BfJ5ZXpS9LvoJZXdQSTaRcV6n+NDo+S/m/bGkBR+EXivJoSLN0ZLvmaq8BZCoSjzcyUc/4EZH685UwN7ehQnT69HiR8IN7VQLHxOfOcLvlq+foCq/Qyu2oM0NgFZbKOP+FM+Ux2poTeINh9lZvoSBzo7EF7qm6yvH9IzVvZFwms+o6RbdfuA+5ByG5G1ukuwq3qMcH3GwRBncFU/U+e+YkNHH613vUL+9z7infHFLbAkU51cHx6MnSKVfY7GSBeGPOCZZrYAxcJlHHcI1G8IsZdg6DHCjZ2Uy51s6PgeIVqxFjQpf3y1+IuTR11vTaRHDlEuP45gGsQghhpmY915z4T+KjnOybNPU5iJAzuJNj9McVa72MUQlzxMe16ttot8VfV+0Uqzc83r7IYZtZK0ZGuFdKQH70ea+zDkPipWhDrZyt5nZz2iq67xm9dyImfWVvZyMvrMX8t+fHK2lfTg7luu9BWKiH/EaQUudnZbQymx7Of0n4k/AZ+tlVQvMkrGAAAAAElFTkSuQmCC",
       "modules": [
@@ -2050,7 +2050,7 @@
           "optional": true,
           "description": {
             "en": "Closed planar polygon curve to be processed.",
-            "pt": null
+            "pt": "Curva de polígono plano e fechado a ser processada."
           }
         }
       ],
@@ -2059,14 +2059,14 @@
           "name": "interiorPoint",
           "description": {
             "en": "Resultant point guaranteed to be inside the polygon.",
-            "pt": null
+            "pt": "Ponto resultante, garantidamente dentro do polígono."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message.",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -2082,7 +2082,7 @@
       "sdk": true,
       "description": {
         "en": "Converts Grasshopper polylines/polygons to SVG <polyline>/<polygon> element strings. Closed polylines emit <polygon>; open polylines emit <polyline>. Coordinates are transformed from Rhino Y-up to SVG Y-down using the canvas anchor.",
-        "pt": null
+        "pt": "Converte polilinhas/polígonos do Grasshopper em strings de elemento SVG <polyline>/<polygon>. Polilinhas fechadas geram <polygon>; abertas geram <polyline>. As coordenadas são transformadas do sistema Y-para-cima do Rhino para o Y-para-baixo do SVG, usando a âncora do canvas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFJklEQVR4nJVVbWwUZRCeeXdv77btdauIWPGjYIkCxkRNMH5ExZAYRQkJXI0K8YdJwXK7e20pShPcnokRKba5O6CxJEj/qNzJD/yKIQYJMSYGE2OQ1kDUFElaLdJe7zxub3ffMe/2rrYVAsyP29v3nnlm5pl55wCu0YgIxdOyLAbXa63R6IrOzs6YaZpLr0LCrjeID+SS9FKdpvUS0cqZ58IikYgknrquP9K5ffsvuq5vjMfj3LIs+ZoDMKIzly5dchHxxrmAZcuW+dJIiE/LkrRECQTej0ajK+LxuFsJfvUKEMc45zJwvvBKQEK8tWjbHBFVJRA4pOv6/Ewmw68gF1bOpz44/8vzPADEevE+ODhIM8Dc9wBYxDlHp1Q6GwqFGhjih0RU4cC5+ZRlZH4AkqQLjuMI1C3iPZ1O+6TCUQB9AqLbXddFRhQpFAqnNE1bZZrmLiGVZVmzpLIsK9TS0nKn8K2Ud9G2bQ6INwtdEZFmZmWapkYAorrJ3j17fkLGXi4UCvkqVd0ajUY3lIPIlcZns9l1Wm3tzzHDmNJJ07QsEU0AwPzFixfXlLPA5uZm4cSIqDYQCISJaFiQ9Pb2nrJLpc0CFwoG+3Rdv18EEdL6eM7bGWOCZ6SSJcYMY4hJ0t0e54vq6urOd3V1eeVKIBaLra9S1Y/+KRSOJhKJ1bquB1OplG3o+i5N0zry+fxZ1/MeTaVSY6Zprqmprj6Sz+d/TCSTD7Jyt4kQR4OKAoyxsMhm06ZNcnsstro1FjsCRIcURRHl/yYCCjlFJYlU6vXJXO6rcDi8hDF20JeIaKskSYCMvSd4BbkvExKNSrIv4XLDMF4N19ScDKrq5+FweA1j7M/JbLY7EAi8LaD9/f2uP93ifkjSxlwu97saCj2bHR//VJKkh7OTk8Pj4+OHxXr57zYijjmO43LPO6DV1qqe60KxWPwBifYroVBm586d4zMnJR6PkxiInp6eC4ZhvOA4zglJlp+RZRk82+4ZGBgoNjQ0TKXsjyrAeVVV5VKpRIVC4TB53v6eROLo1E9+0+V4PO5V3oVlMhmvfH7SMIzNteHwwXw+P6Yoygcie0QU+KlxbGtru6mjo6PFMIx758y0fJmLNMsqKyOm6xtN03y87Dcl/eUcLMtSRkZGqL6+XmTrX7rBwUEUGQufdDrNIk1Nfg/E99OnT9PIyIjU39/vVASfWel0F64l26vZ3AU4l8y/XDVVVZ1Mlp8EzkddzruB86aQqt41kc1ukWX5vnnz5rVMTExkHMf5LBQKJRljt3HOf/U8791EIjEsdlTlDk1vwnL2pKrqFgIwS6VSM+d8mDh/iwOctG173YIFCy4yxjCfy60lomMBWT4CAPWO4+wAIrGJ3xQcXV1d01VMB6hsUCI6g4hOMBhc63jefkDckEwmD3ucj2az2TsQ8SHHddM3FIs5AHjMtu0NiUTie8d1I4yxHYKjPG2zA1QamEwmvySA54HogaCiHAOANT4Q8Vvg/BUgegIRPx6T5fmIWNq7d+/fra2tK+s07Rh53vpyH6Z5/yeRYRhvENH67t27X3Q97xMEeMcHEolq2hBgoeM4X0uSNAoATptpvjY0NPRdoVBwCOA5ga38C84KUB5HlIlOSIir2lpbv5EYewqJOsR5vlg8LrYjMHZ83759ebHsALEJGIsuX7r0CwCoBsQDM+W+3BRNn2/btu2eXC432tfXJ1aEP9ft7e3V586dczKZjFOZlEgkojQ2Nja6rvtHd3e36Mss+xem84z0zU/pcgAAAABJRU5ErkJggg==",
       "modules": [
@@ -2098,7 +2098,7 @@
           "optional": true,
           "description": {
             "en": "Polyline geometry or list of polylines",
-            "pt": null
+            "pt": "Geometria de polilinha ou lista de polilinhas."
           }
         },
         {
@@ -2109,7 +2109,7 @@
           "optional": true,
           "description": {
             "en": "Stroke color or list of stroke colors. Default: none",
-            "pt": null
+            "pt": "Cor do contorno ou lista de cores de contorno. Padrão: nenhuma."
           }
         },
         {
@@ -2120,7 +2120,7 @@
           "optional": true,
           "description": {
             "en": "Stroke width or list of stroke widths. Default: 0",
-            "pt": null
+            "pt": "Espessura do contorno ou lista de espessuras. Padrão: 0."
           }
         },
         {
@@ -2131,7 +2131,7 @@
           "optional": true,
           "description": {
             "en": "Fill color or list of fill colors. Default: none",
-            "pt": null
+            "pt": "Cor de preenchimento ou lista de cores de preenchimento. Padrão: nenhuma."
           }
         },
         {
@@ -2142,7 +2142,7 @@
           "optional": true,
           "description": {
             "en": "Rectangle defining the SVG canvas (optional; uses bounding box if not provided)",
-            "pt": null
+            "pt": "Retângulo que define o canvas SVG (opcional; usa a caixa envolvente se não for informado)."
           }
         },
         {
@@ -2153,7 +2153,7 @@
           "optional": true,
           "description": {
             "en": "Stroke dash pattern or list (e.g. '5,5'). Default: '' (solid)",
-            "pt": null
+            "pt": "Padrão de tracejado do contorno ou lista de padrões (p. ex. '5,5'). Padrão: '' (linha contínua)."
           }
         }
       ],
@@ -2162,14 +2162,14 @@
           "name": "svgCode",
           "description": {
             "en": "SVG element string(s); chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -2185,7 +2185,7 @@
       "sdk": false,
       "description": {
         "en": "Lists all columns and their types in a specified table.",
-        "pt": null
+        "pt": "Lista todas as colunas de uma tabela e os seus tipos."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABhElEQVR4nMWWPUvEQBCGn8nGqODh5zV2FmIhRBSuUrC2sbKysvZn+RPsLP0DwlXXeIW1+K2IMXuRPedgC+92NQEHQnZnZ+edvO9OEiFsApgxaxao+E+TwFoFLAHHzpGm6XChLEvnT4Bz4MaL/ZW5BM5y3fzTdTiMGE8h3yVNttJdIkKe52RZRrfbtUVRuKRFaHMMgLi4JEkGnU6HVqtFr9eriqJIjTFirdP5bzaiaHMCRQdNUCTAAOgbYyoRkbIsP4F1rwjqABjgGdi11t56oH1gJrQ5WIGX0Am6BmzrPGpvzBOgfD8pyJtSZgN9FA1QAVPACXCnyd18To9wbQC00mmPcxNTfchGHG8BDzrOgEUdO5GPPMCJSaKaDVgBVj1f8P0TA1Bp3D6wrL4dpczp0YjIKbAHvHj+2RiAWA3uPVFH9+sYDWJPkQEWtNGcDpd6VIMaxAJ8AI/Aled7bwpAgDZwoZ0s2mAbTX0y28ApMO/FO3FfgTPtB6dXLcH/bDHtXuu35QsqOWJK9L61wQAAAABJRU5ErkJggg==",
       "modules": [
@@ -2200,7 +2200,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with plain-text password (libpq format)",
-            "pt": null
+            "pt": "String de conexão com a senha em texto simples (formato libpq)."
           }
         },
         {
@@ -2211,7 +2211,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -2222,7 +2222,7 @@
           "optional": true,
           "description": {
             "en": "Schema name",
-            "pt": null
+            "pt": "Nome do schema."
           }
         },
         {
@@ -2233,7 +2233,7 @@
           "optional": true,
           "description": {
             "en": "Table name",
-            "pt": null
+            "pt": "Nome da tabela."
           }
         }
       ],
@@ -2242,28 +2242,28 @@
           "name": "columns",
           "description": {
             "en": "List of column names",
-            "pt": null
+            "pt": "Lista de nomes de colunas."
           }
         },
         {
           "name": "types",
           "description": {
             "en": "List of column data types",
-            "pt": null
+            "pt": "Lista de tipos de dados das colunas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -2279,7 +2279,7 @@
       "sdk": false,
       "description": {
         "en": "Lists all non-system schemas in a PostGIS database.",
-        "pt": null
+        "pt": "Lista todos os schemas que não são do sistema em um banco de dados PostGIS."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABH0lEQVR4nO2VPUsDQRCGn1ttbAJiFRItk19gm0bBwhSm9b/5C7S1MF3AQntBW+1TxC9E0JOBd2E4bi9n7tLlheOW3ZnnnZ05ONhoibJ/xmZa53rWWkhoC76l9y5wCVwD/cJZK/A715pHYL+pSRn8C/h0JivfJDj4vYA/wAQ4kpHtPa1ikiXg5y5mnDAJdeAWtOfguYNfaNCmU+DbmRy4/KTiNa+U+Ka2RHg0tHPTMTDX3qzMIOW2o3euoZo67ryj3FfgtyQnqaAqesBDYbjxZjdaj4APxbwAwzot8rfqOhPr9ZmLGan6CB8s6UhyFt2CyQlwqNnY3rMqN23XhVeZvAOLNuBVJrngg6bwMpMpcNsmnIrhhXX8cPw6fv8b0Uh/mYBRQZFELc0AAAAASUVORK5CYII=",
       "modules": [
@@ -2294,7 +2294,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with plain-text password (libpq format)",
-            "pt": null
+            "pt": "String de conexão com a senha em texto simples (formato libpq)."
           }
         },
         {
@@ -2305,7 +2305,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         }
       ],
@@ -2314,21 +2314,21 @@
           "name": "schemas",
           "description": {
             "en": "List of schema names",
-            "pt": null
+            "pt": "Lista de nomes de schemas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -2344,7 +2344,7 @@
       "sdk": false,
       "description": {
         "en": "Lists all tables in a specified schema.",
-        "pt": null
+        "pt": "Lista todas as tabelas de um schema."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADCUlEQVR4nLWWz29UVRTHP/e+15EZplV+jQPRSI1msJlpilAMpgm/lMiChGjc6EZXumfN3+CesFFYACvYskP/AUvapElJtAEToDBVcUY7vjeXnPb74DIdd+NJbuaemXPu93y/59z3xvHCvNYorK/1/5tT1YbWAE4DeZqmG0yyLNsIStOU2Pfeb6xBv79pCfAz8FOhyGY2fA2EEa2LOlOlbdq6FVkul7NWq5V2u10WFhZwzjE9PU2pVGJ+fp5er8fU1BTVapXFxUU6nQ6Tk5PUajWWl5ezdrudOuf+CsFwXlRvFF2/308rlUp/bm7Or66uGoAzgNnZ2TA+Ps7S0pIzgJmZmVCv11lZWTEA12g0QrPZZG1tzbfb7cR77/M8f155AfLlCCX6bphE1pB159zdJElKIYR+nucT1vQkSTpGJcuyMjCWJMkfzjmrMgkhTHjvn3jvkzzP10MIb8bKxAy+Ae5osgr7Cjgb+acVV9gB4MLAVP4AXC7OHrxYXkFHgdet6cYA2A0cAv7Vd+YfBnqSxJh9rNy4wJeoOCXbnfgNeAh0gKfAY8Dm2+h35Y8JwPy/gfvKtWncNgzAqtsBnFPVM8BJAewQ+Adi1pH/tpgUOXZZ3wXuDgMoWLyifVCVJUmQaZ+qwlyxhR8imcMwADusDVwD6sADHWpy/CgW94B3gOvArkjvq8Ak8It68VyiuMkh8k3rCfmm/XbgDe195Kf6zmy/Pgt/C4O+pDgI/KOEJvC7mFlD3wf2aZzN/1BxB8XUPmvAo2EApuk4cCJ6wh7QlBS6vgfsBD6SX1ejTyrGJN2rKdzC4ls9Zoka/RlwLJLTpuiLyN8DnJdvxZldAq4UZw/2YEyHn1EzK0AVeAv4RPuKZLGYV9WP14BPlVuO32bpAEBXF+WGvmsBfwIrWkd0B37V2qPfrU/fK+epitgCgC7NDVWSS991aeqkeVVPXqe9sTkl9jYcx4Gbw16ZNjGfK6mQrqcYSzaz226xRY9sbzHF3JtvILeBWyP8E/HfFj/5Rvm3xfq58Up7BjocCpSxWw3LAAAAAElFTkSuQmCC",
       "modules": [
@@ -2359,7 +2359,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with plain-text password (libpq format)",
-            "pt": null
+            "pt": "String de conexão com a senha em texto simples (formato libpq)."
           }
         },
         {
@@ -2370,7 +2370,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -2381,7 +2381,7 @@
           "optional": true,
           "description": {
             "en": "Schema name",
-            "pt": null
+            "pt": "Nome do schema."
           }
         }
       ],
@@ -2390,21 +2390,21 @@
           "name": "tables",
           "description": {
             "en": "List of table names",
-            "pt": null
+            "pt": "Lista de nomes de tabelas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -2420,7 +2420,7 @@
       "sdk": false,
       "description": {
         "en": "Queries a single column from a PostGIS table, replacing NULL values with a given replacement.",
-        "pt": null
+        "pt": "Consulta uma única coluna de uma tabela PostGIS, substituindo os valores NULL por um valor de reposição."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABbUlEQVR4nM2UTUoDQRCFvzaJiQq6MmLQjQiiCxfiUvAC0RuYtVsPILjxIB7DveBC8AaiguJCVBAxBJ2MNLyBQpzpTmYWFgzzuvqn6vWragibA+rCNYPrmvu/5vRfBk6Fe8CR8DGwITyRd0hGt8gawJLwCtARXgSmQptjAnwClzrsxGhxDbxpnOZtzqX2i0Eb6BtfAswDLY1dGQZf+vaAocnY4wElLGO3rQMfgQd99/J1zZWNzSAFnoF14N34b0bJssicdPBXsgpsat9kTKPFMMhYfABPwLSCJVUFGIrBgSlLP54BvqsIgDJtmsaq5B2yVfQq7IPMCd8B+6EqihEZZevUcB2zN7eDRwmQat2usvd4y1RWocX2QQPY0buE2LRiAsRq8PLH/G2MBrFVVANmgTX9L8QqqEFsgIGeiSvj61cZoA2cm8ZK9GwEzQXmUmABOFQFZeu93zM6kxZer1KCj20x7e7X5FWJv6pCHX4AD/dBSA1VWxEAAAAASUVORK5CYII=",
       "modules": [
@@ -2435,7 +2435,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password (libpq format)",
-            "pt": null
+            "pt": "String de conexão com a senha codificada (formato libpq)."
           }
         },
         {
@@ -2446,7 +2446,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -2457,7 +2457,7 @@
           "optional": true,
           "description": {
             "en": "Schema name",
-            "pt": null
+            "pt": "Nome do schema."
           }
         },
         {
@@ -2468,7 +2468,7 @@
           "optional": true,
           "description": {
             "en": "Table name",
-            "pt": null
+            "pt": "Nome da tabela."
           }
         },
         {
@@ -2479,7 +2479,7 @@
           "optional": true,
           "description": {
             "en": "Column name(s) to query (comma-separated for multiple)",
-            "pt": null
+            "pt": "Nome(s) da(s) coluna(s) a consultar (separados por vírgula, se forem várias)."
           }
         },
         {
@@ -2490,7 +2490,7 @@
           "optional": true,
           "description": {
             "en": "Value to replace NULL with (optional)",
-            "pt": null
+            "pt": "Valor que substitui NULL (opcional)."
           }
         }
       ],
@@ -2499,28 +2499,28 @@
           "name": "rows",
           "description": {
             "en": "Returned rows as strings",
-            "pt": null
+            "pt": "Linhas retornadas, como strings."
           }
         },
         {
           "name": "columns",
           "description": {
             "en": "Column names",
-            "pt": null
+            "pt": "Nomes das colunas."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -2536,7 +2536,7 @@
       "sdk": false,
       "description": {
         "en": "Runs a SQL DDL/DML command (non-SELECT) against a PostGIS database and returns execution feedback.",
-        "pt": null
+        "pt": "Executa um comando SQL DDL/DML (não SELECT) em um banco de dados PostGIS e retorna o resultado da execução."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADIklEQVR4nKWWy4sdRRTGf6dOVfcgSZyYxLgYX0gkRMMYQhZiwIgbEQMiWfpnDAouZuNW4kYwy4Abs1LIEJxNHqsEH4jiQlRQ1AhBTRwxmXi7q45UW3foudzpueIHRTX1+M453zmnu4XtIYABe4B9Ze0u8MMMd2ciFyAAnxTi28CfwLFyxg0R+BmMGFABDwM1kArp/T0ntsSg9XJZy/PdYiyVeVT2/lcEqcxN8X7srZSoYhn/GWOvTwGrwJWe9+MIvgVWgLd7uZoZrkS3G/ioEDZlzqMt8w3geHFItyKahuxlS13PO+8vOVWceu/UR6fenHrNa6K6Wtf1z0NSTRoYh7pTvX9fY7oK8rwTfd0sXbaU1FISs3TTiS6LuB1tTNecD+dLn2wrVZd01fCu8+ESsKO3twu4DNwCnu6tzzkfPlTvz/U5NhFOwoQFzHZ57w+1bftpkSw314nJiEMIB2NityHjHNiQgW5TsHUDb8Z7qt5M5BsxfgR+F5HGzB4wsQUxDqRkuXzXEPl1moGpSTZkHienY2wXwZbArnWvC7HHjfQkWO1wn4F7I8b2KcEtY52EMzdalMSh3L0xxlzreWwJk/RE1nUWA90pwf5AZMn58BiJD7yXz0ej0S/AepHgHqpqv2ttUZy9DHLKhIt9jk2EPeRERefDihlfO7hj2EkR5jtiK7Uu/76DzFgTZNVEbmP2XIrNiSJ72k6iWhxfxaY5CyznGq+qan9KaWfHL/JX0zS5i3/rvNLqRYMXhmTcZDDXtdPwMVV1cNsbdf2o8+Gi03Clp8JmwkkI9jci+zTaBdNwQ+ALE/sekdxkYDYvJo8YHJYYF7KsJvLdlh730NWwIfcivJlav+p8cxKTRZDjJDqJyJpj1xHOxVZXVC2X82t9jsEIMObM0kOwfj21nBnWqMXMv4RItSHAALJ+olq9oj7cVA3veO+fBfZOOXuf9/4Z1fCW+nDLufBqj2MD06x1fxEhhCPJbAnjaI7U4A5I7oOco7muFyCZ8KWD023bXu39gQwayOjXslJVBzTGB81c/gAhktai6k+MRjmx+ds8eWcD/wAUYB3x64ui1QAAAABJRU5ErkJggg==",
       "modules": [
@@ -2551,7 +2551,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -2562,7 +2562,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -2573,7 +2573,7 @@
           "optional": true,
           "description": {
             "en": "SQL DDL/DML command to execute (non-SELECT)",
-            "pt": null
+            "pt": "Comando SQL DDL/DML a executar (não SELECT)."
           }
         }
       ],
@@ -2582,7 +2582,7 @@
           "name": "report",
           "description": {
             "en": "Execution feedback: 'success: true\\nRows Affected: N' or error details",
-            "pt": null
+            "pt": "Resultado da execução: 'success: true\\nRows Affected: N' ou detalhes do erro."
           }
         }
       ]
@@ -2598,7 +2598,7 @@
       "sdk": false,
       "description": {
         "en": "Runs a raw SQL SELECT against a PostGIS database and returns results as a DataTree organised by column.",
-        "pt": null
+        "pt": "Executa um SELECT SQL bruto em um banco de dados PostGIS e retorna os resultados como uma DataTree organizada por coluna."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADBElEQVR4nK2Vy4sdRRTGf6cefeOQ6PjAB0TRQXzCCMGNLgYFYcQH+EAQwYX/gkoExZ07QRcushUNiNn4CsgEBuNCxYVI1IUQwYXiE3SiMePc7qpPqqfv0HO59+YS88GhqrtPne+cr05Vw/xwY8/GeUToxqeBw8BgCun/Cv4coM6OAXvOB4nvxoNd4BrY6uZrvUrOSa5RZs/3gufevIzrwIWdr51L5o93wYY9eUaWO3tjLKG5YN2Che55P/BnF3CU/VPdt4tnVTDawHFsZzkYXOVSWjW4XaLqEQvjYWBfcG5tOBwW8rl7u9g+H8JbPuVPwB5B9peUt5Rz05pyIpdKbDVlHXchvg9c2ls/FW1F3sdDzsfjhaj3bWNsD+7o3i+4EN/zIbw9SZWJEsnYj9gbQri5aZovgASsAjd2Lv8An5VJjPGGlFkUNmoMzSJoPxraFESJw96HJLOTJr42s9+Kj6QlmZ4wcVPOKmfhFGa/z0PQedgijldSXR/x3t/jYFmwlFFbgcHfDndC8GZKw3XvqxVJL0zVfAKSZW4BNlNKHwDFpkKWby26zkPQehnawOwZF8IS2d7Jwb5kOPwZONNJsEBVXekTy1h+COwxGR/1Y+wK2EPZqORCPCrxrYNNoQfMWGwDqz1kBRHDIU6BHZPZaaS7c6rv6lo/n02igTm+SXX9OvBi6fGqqq7IOZd7BzM7Xdf1r0C7sd5X9wnunSXjLkIX4rvOx8+pqlFbTsdgcJ0Lcd35+HFPhd0Bx2FoC7PLfdKH8vEXgxMyfY/Z9pUgLZrsWsGypVTOTGnl76Zm3EPbw8IuwngpN2HNhfpBZLeBrZDZ2/IXzdFPGEdS4496r2Wkg/0YMytA7JHy1bD5Y244NFujBincj1m1I8AMFP3M++pRH+If3sfXQggrwGUTfC8JIdzpfXy5+DoXn+zF2MEktvJOMcYDWXoWcaBbdEbYv9tXlS7AWEBkGV85eLVpmk9Ha89GUNDv5UBVXe9TukZy5ediZnnDOfdDXdcnu7/d+Jod/Af44Ck+8//2GQAAAABJRU5ErkJggg==",
       "modules": [
@@ -2613,7 +2613,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -2624,7 +2624,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -2635,7 +2635,7 @@
           "optional": true,
           "description": {
             "en": "SQL SELECT statement to execute",
-            "pt": null
+            "pt": "Instrução SQL SELECT a executar."
           }
         }
       ],
@@ -2644,21 +2644,21 @@
           "name": "rows",
           "description": {
             "en": "DataTree of results organised by column (branch i = column i values)",
-            "pt": null
+            "pt": "DataTree dos resultados organizada por coluna (ramo i = valores da coluna i)."
           }
         },
         {
           "name": "columns",
           "description": {
             "en": "DataTree of column names mirroring rows structure (branch i = column i name)",
-            "pt": null
+            "pt": "DataTree dos nomes das colunas, espelhando a estrutura de rows (ramo i = nome da coluna i)."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -2674,7 +2674,7 @@
       "sdk": false,
       "description": {
         "en": "Generates SQL statements by replacing variable placeholders with corresponding values.",
-        "pt": null
+        "pt": "Gera instruções SQL substituindo marcadores de variáveis pelos valores correspondentes."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADwElEQVR4nLWVX4jVVRDHPzNzfvfutWtorKRLBSZYgvXQHx986CEhCS2wJFjrwQqiB6kgqCiiItCiQgqC/vemjxEY9lAYBQuJ4EK1CKnVUmr1sKyVe3fvPWfidM9PfhiBCn1huL9zmDNnvnPmOxf+d7TbK82q3YyMXAkYUOVf1Wo8hPBM8ZKLjm/WukOtOloCN/e3qIVjZanFLhjDQ+KHzVp3Wgh7tKrGLYS9EGcRmS5+qZhczAUOsjTGhS8cuuK86kk+jqq/4X4p8C7wJbBh6HthTEI5lLP7S+BPoCUicwiDsv88cB3wOrAe+KMw8fNlkGtfaQjbHRn1xJMu/oi6ry+BfgE+BY78BwtrvJGWdW2iqv4TjrRC+CQN+rel1P8wDfobiN4V/Hjj4GHgxhK0+Rax8UaprGvzpmO+kQZ1KU5WfrcCW4D7Cut+vtjMNsaoP4fgi1T1dIzx2rM3xzhJCOEmtergyFAHZ7NTDY9qCPsaDG4APjunvMvMwqxZ2Gtmh8zsPbMwbxYGZsHN7IXgrmPg/V6vdxpYWmcu4t+4y/2FdsZkyXwJMApk7fzunnaIyIncGO5+uTuHRPxkrkSMejwUHZxSDdsQduDyEuJPuKddqM4Aq4FLSpkyHgQ2Ad8Bz4noa+AnUuKoiNwtwry7HADmzdIPYtbanLsmDfqb1aoDAhO57jHoGzqIH6U4+BpYVS5Ym9u5sMq1Xq0aboc0IyIn3X0F6CJVjqTEGjM5WOsgY0HF9zmyMw50JSHXWHrAw4267wd2AvcCjwHTIjwNMu0u+bvnzjJ3PyIiD7n7i6E81jVANyU5hvi3MP+jpmocfHmjJceArOyDwFdlr+0uT4l41soqd8m+LWDKPU2I6PEQo05qGLxFq7WC5NvE/fEcVFI64y4vN1r3aiC/yXyZALlMl4n4s+4yKcJdNU33nIAO3H0qr1u026vKQzZasDMGnSsa+sgd9U75HjbHEItL1ssblmN1MkM1a99iMU10Op3cfjVSCP1xs/7nDRGuAb7n38izaQE41bDcCHOZrYJ3HA7Nzc2dMGttNbNNIYR1qrrfkZmG7Nc3al9roxamnDOP6j2ph5YzMnKVi29H9G13uWdBZAG8DTwAvA/MArll9ZwLvDGRa6v3fOjsdOn1pknscZiKsf9KiHEJSL/UMqt2W+PgeWNISchjYrEoH/xT8NDarapnSjZvArsKgzrj80YAmRN8bbvdHk0prXP37sD0V4lxo0C3Me/zH9AFBa/RNbNbi4jOoqqq60MIN19MwCb+Bqp8coUlIvuPAAAAAElFTkSuQmCC",
       "modules": [
@@ -2689,7 +2689,7 @@
           "optional": true,
           "description": {
             "en": "SQL template with placeholders (e.g., 'SELECT * FROM #table# WHERE col = #value#').",
-            "pt": null
+            "pt": "Modelo SQL com marcadores (p. ex. 'SELECT * FROM #table# WHERE col = #value#')."
           }
         },
         {
@@ -2700,7 +2700,7 @@
           "optional": true,
           "description": {
             "en": "List of placeholder strings to be replaced.",
-            "pt": null
+            "pt": "Lista de strings de marcadores a substituir."
           }
         },
         {
@@ -2711,7 +2711,7 @@
           "optional": true,
           "description": {
             "en": "List of replacement values corresponding to the placeholders.",
-            "pt": null
+            "pt": "Lista de valores de substituição correspondentes aos marcadores."
           }
         }
       ],
@@ -2720,21 +2720,21 @@
           "name": "out",
           "description": {
             "en": "Processing log",
-            "pt": null
+            "pt": "Log de processamento."
           }
         },
         {
           "name": "statement",
           "description": {
             "en": "Final SQL statement after all replacements.",
-            "pt": null
+            "pt": "Instrução SQL final, após todas as substituições."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -2750,7 +2750,7 @@
       "sdk": false,
       "description": {
         "en": "Assembles SVG element strings into a complete SVG document (viewBox from canvas dimensions) and writes it to disk. File is only written when save_flag is True.",
-        "pt": null
+        "pt": "Monta strings de elemento SVG em um documento SVG completo (viewBox a partir das dimensões do canvas) e o grava em disco. O arquivo só é gravado quando save_flag é True."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEFklEQVR4nL1VX2hbZRQ/57t33e2SStI4HaOs7SyKVXAowt5KnzaLVJnkQR+KiI1IzE0TI1T2kFyfhA5SmgrS0TdlI6VDBhtMwRUfFES3F9snUaEr1E6SLbtpknvv9x05ae7ov7WrDx74+O49Od/vd75fzjkX4DEsm80K3pOmeTVpmr9Fo1ENALC19rTmwf3MsiziHQH6AOBkV1dXGwA0ffuZDgcxRBcB3IMcORABETVl2VeXx5WIAbPZLCexK2YsFtP9/+c/3QARWWfPf/X91WoVmRwR95VL7CEFpFKpvkwmEx8YGOBEmEwwaiAQYHRKpVIfmKb5Ksc+6ia7OnO5nNYievPJSGT65VOnLjEAIjrsz+fztaRpTjx19OiXAmB0L6wd2m7OZH19PeC67lfhUGi4XCpdAsSXAOBppdSVUCg0atv2L4poOJ/Pr+ZyuSaWZVlqT4Jtv1EikTisCXElGAwO2bYtiYiCwaC+Xqvd9jzvTKFQuMtJbQfeTaImWTqdfvaTePw4g3PHFgoFRyp1zq5WrxuGoRmGodfq9Vs+eLFY1Bg8Ho9HTNN8cXviO3STUn7r6Xqen/v7+7lMsVAoNKSU5xr1+jXXcX52Xfcsg3MCi4uLTbA2XU8jwO1sNmu0CgK3l+lG6xPpBGDw4VKppK2urhL3Qi6XcxDx9VZSKhaLHSqXy4pjotEoK3cEEfXl5eVDAFB/ZB8gogSi2tzcnOQL+X7LsvzHptYzMzN+DzRjxkzTJiIVDofVfo0mhKYNJU3zO0TUOLXN7K1bPvRxX5BSCoV4AYhQ1/UtmGJ7eSLAvKZpywDQ01q9vCMi7yeQF2IvInbzAqJeQOwWQtwHosvlcnndr0D4Pww3vxAAmolEmy7EeU3XBwngrud5E0T0RiAQeN6rVD6sC/FcOBzOVO7dKx5ub//Gc5wvUIjjpNSfrpSfT01N/c4KtubYFol0BOAZM0oAY/VGYwSJfuXJoQH80KjXh/9aW/tHCCGrtj3keN6NRq12lQCe8KTMEFEYET/lPP1Rs4VgaWlpg1GpJaFp1SOGMaIcZ14pFc1PTV2XUt45cexYHxKd9lx3HgBsAjh9v1J5d3Jy8pYr5duIeJ4xLMuSOwhaZYmT09PfSylfI4BuzTBuaIjvbIiJNyXiCCEOoqZdNgyDM3ZmZ2dLqURiMBwKLSilmrHFYvEh7haJ+HpjiUQGEWMTFy6853re14D42QY+XiSAjxDgGe72jo6Ov4nISSWTZqlS+cl+8KAhEM9wrN/dWwhaDYSg1IIQ4pWP0+kFDfEsEo2xf2Vl5UdA/IMAbhYKhYplWQ4gviU07f1IJHINhWgXABc3y72jijbb+Ph4X7VaXWMw38eTtbOzU7LGfqXwSOnp6Tnped4d/k5sx/kXiAn0ElBzArsAAAAASUVORK5CYII=",
       "modules": [
@@ -2765,7 +2765,7 @@
           "optional": true,
           "description": {
             "en": "SVG element string(s) to assemble (list or single string)",
-            "pt": null
+            "pt": "String(s) de elemento SVG a montar (lista ou string única)."
           }
         },
         {
@@ -2776,7 +2776,7 @@
           "optional": true,
           "description": {
             "en": "Rectangle geometry defining canvas width/height (optional; uses 800x600 default if absent)",
-            "pt": null
+            "pt": "Geometria de retângulo que define a largura/altura do canvas (opcional; usa 800x600 se ausente)."
           }
         },
         {
@@ -2787,7 +2787,7 @@
           "optional": true,
           "description": {
             "en": "Output file path including filename (e.g. C:\\output.svg)",
-            "pt": null
+            "pt": "Caminho do arquivo de saída, com o nome do arquivo (p. ex. C:\\output.svg)."
           }
         },
         {
@@ -2798,7 +2798,7 @@
           "optional": true,
           "description": {
             "en": "Set True to write the file to disk",
-            "pt": null
+            "pt": "Defina True para gravar o arquivo em disco."
           }
         }
       ],
@@ -2807,21 +2807,21 @@
           "name": "path",
           "description": {
             "en": "Absolute path of the written SVG file",
-            "pt": null
+            "pt": "Caminho absoluto do arquivo SVG gravado."
           }
         },
         {
           "name": "svgDoc",
           "description": {
             "en": "Complete SVG document string (for inspection without saving)",
-            "pt": null
+            "pt": "String do documento SVG completo (para inspeção sem salvar)."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -2837,7 +2837,7 @@
       "sdk": true,
       "description": {
         "en": "Renders a scatter chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
-        "pt": null
+        "pt": "Desenha um gráfico de dispersão na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADZ0lEQVR4nN1VXWgUVxQ+Z+7OZH/YbDfBokUoSEFY+qIGoQ/moShY+rxCX6TSl1QzmcmuLIGCs1OwlEqyMQmspC0S0ZcspS9SEKT076W0Ly0VodpCK2XtmjRVM3czOz+nnHXXrm7UbNAXDxzmzp1zvm/Od+6cAXiuzLIshYiQ/ZmAw4OGTx18dHR0b6FQuKTr+pZHkPZsyCC2bZNpmnsUxK/i8XhCOs71EGA4lUr9zUHFYpEQkXqHB1BazslvIcBPd+/c+YUQ7xLRAQ5437ZDBt9sNawzNxXyR49u91X1RUT83HXdoVgsppZKpb90Xe/3fV+Uy+WVzVZAxWIRp8rlG80dokQymawzuGEYb2iqejUei10zDOMwP7YsK8K+0UNwv2w+mkEQIMuhKIrSAjgphHgJAAaB6AMGtm3bZ2/JunECBhZCUEcWAdFvmqZBNBpltj8BIMzn8y8XCoV3WDoCwMVsVmyI4H9YIillkyeiqseklGfW1tbOEeIR27ZD3/ftbVu3fhJRlLcRgA5VKsHjCFjLLguCIOTr5ORkDQDe7eDG8fHxT2u1mgeK8sXExERaSvnKzMzMDz0RsGWzWZFOp5VEIrErFo2erDvOGUT8DAC+bTkYY2MXtwwOvmma5oHp6enLnFN5qKJHErQCA0PXXx1Ip/ffWF29ouv697Fo9ILrur+GRKMK4teOlINhGP7BOZlMpqvxXQR8jBzH8U3T1FVVHQrD8ETt5s2DSiTyDRK919/fPywdZ3hVytnS6dOnAOBUO5V79KQm8319YGBgZ0SImRdSqcOB5x37aGrqUqlUqqPvV/69fftHWa+fF0JcY0k6cmm9KdzcaI+B5eXloYgQFxUhMqHvf9zX17fb9bwjqVTqO35u23ajM9eyLKxWq9FkMrljaWnp+sLCwhqTdM2tNsHIyMhOY2zsFvRo46Z59ng+//N6UxjbjKZhzKqq+nrD83YA0VVuMAIEgMh9uq9tWwbOaa1DQHT7NG2f12j83vD9vXNzc/8gNsMowgsOzBnGl0TEoCOEWAEAN2Tyh0fCvcTmJhIpgMin7TVVVcFtNC5rmiZ5tj0wStol6bq+3TCMK71KlDPN2Vwu92Hna3Qt2h8WAMRXVlZWM5nMhqZltVrF+fl5ry3fZn9MjzUGXlxcXHfo/QeAT5Z0AX5BOgAAAABJRU5ErkJggg==",
       "modules": [
@@ -2854,7 +2854,7 @@
           "optional": true,
           "description": {
             "en": "Canvas boundary Rectangle3d",
-            "pt": null
+            "pt": "Retângulo de limite do canvas, Rectangle3d."
           }
         },
         {
@@ -2865,7 +2865,7 @@
           "optional": true,
           "description": {
             "en": "X coordinates of data points (default demo data if absent)",
-            "pt": null
+            "pt": "Coordenadas X dos pontos de dados (usa dados de demonstração se ausente)."
           }
         },
         {
@@ -2876,7 +2876,7 @@
           "optional": true,
           "description": {
             "en": "Y coordinates of data points (default demo data if absent)",
-            "pt": null
+            "pt": "Coordenadas Y dos pontos de dados (usa dados de demonstração se ausente)."
           }
         },
         {
@@ -2887,7 +2887,7 @@
           "optional": true,
           "description": {
             "en": "Dot radius — single value or list for variable sizes (default 2.0)",
-            "pt": null
+            "pt": "Raio dos pontos — valor único ou lista para tamanhos variáveis (padrão 2.0)."
           }
         },
         {
@@ -2898,7 +2898,7 @@
           "optional": true,
           "description": {
             "en": "Number of X-axis labels (default 5)",
-            "pt": null
+            "pt": "Número de rótulos no eixo X (padrão 5)."
           }
         },
         {
@@ -2909,7 +2909,7 @@
           "optional": true,
           "description": {
             "en": "Number of Y-axis labels (default 5)",
-            "pt": null
+            "pt": "Número de rótulos no eixo Y (padrão 5)."
           }
         },
         {
@@ -2920,7 +2920,7 @@
           "optional": true,
           "description": {
             "en": "Decimal places for labels (default 1)",
-            "pt": null
+            "pt": "Casas decimais dos rótulos (padrão 1)."
           }
         },
         {
@@ -2931,7 +2931,7 @@
           "optional": true,
           "description": {
             "en": "Axis extension beyond canvas (default 0)",
-            "pt": null
+            "pt": "Extensão dos eixos além do canvas (padrão 0)."
           }
         },
         {
@@ -2942,7 +2942,7 @@
           "optional": true,
           "description": {
             "en": "Label distance from axis (default 10.0)",
-            "pt": null
+            "pt": "Distância dos rótulos até o eixo (padrão 10.0)."
           }
         },
         {
@@ -2953,7 +2953,7 @@
           "optional": true,
           "description": {
             "en": "Left margin as % of X range (default 0)",
-            "pt": null
+            "pt": "Margem esquerda, como % do intervalo de X (padrão 0)."
           }
         },
         {
@@ -2964,7 +2964,7 @@
           "optional": true,
           "description": {
             "en": "Bottom margin as % of Y range (default 0)",
-            "pt": null
+            "pt": "Margem inferior, como % do intervalo de Y (padrão 0)."
           }
         },
         {
@@ -2975,7 +2975,7 @@
           "optional": true,
           "description": {
             "en": "Draw vertical grid lines (default False)",
-            "pt": null
+            "pt": "Desenha linhas de grade verticais (padrão False)."
           }
         },
         {
@@ -2986,7 +2986,7 @@
           "optional": true,
           "description": {
             "en": "Draw horizontal grid lines (default False)",
-            "pt": null
+            "pt": "Desenha linhas de grade horizontais (padrão False)."
           }
         },
         {
@@ -2997,7 +2997,7 @@
           "optional": true,
           "description": {
             "en": "Generate color legend (default False)",
-            "pt": null
+            "pt": "Gera a legenda de cores (padrão False)."
           }
         },
         {
@@ -3008,7 +3008,7 @@
           "optional": true,
           "description": {
             "en": "Values for color mapping; if None uses Y values",
-            "pt": null
+            "pt": "Valores para o mapeamento de cores; se None, usa os valores de Y."
           }
         },
         {
@@ -3019,7 +3019,7 @@
           "optional": true,
           "description": {
             "en": "Color gradient list for legend (min 2 System.Drawing.Color). Defaults cool-to-warm if absent.",
-            "pt": null
+            "pt": "Lista de cores do gradiente da legenda (mínimo 2 System.Drawing.Color). Padrão: do frio ao quente, se ausente."
           }
         },
         {
@@ -3030,7 +3030,7 @@
           "optional": true,
           "description": {
             "en": "Number of legend steps (default 5)",
-            "pt": null
+            "pt": "Número de passos da legenda (padrão 5)."
           }
         },
         {
@@ -3041,7 +3041,7 @@
           "optional": true,
           "description": {
             "en": "Legend bar width (default 5% of canvas)",
-            "pt": null
+            "pt": "Largura da barra da legenda (padrão 5% do canvas)."
           }
         },
         {
@@ -3052,7 +3052,7 @@
           "optional": true,
           "description": {
             "en": "Distance from chart to legend (default 20)",
-            "pt": null
+            "pt": "Distância do gráfico até a legenda (padrão 20)."
           }
         },
         {
@@ -3063,7 +3063,7 @@
           "optional": true,
           "description": {
             "en": "Distance from legend bar to labels (default 5)",
-            "pt": null
+            "pt": "Distância da barra da legenda até os rótulos (padrão 5)."
           }
         },
         {
@@ -3074,7 +3074,7 @@
           "optional": true,
           "description": {
             "en": "Legend orientation: vertical or horizontal (default vertical)",
-            "pt": null
+            "pt": "Orientação da legenda: vertical ou horizontal (padrão vertical)."
           }
         },
         {
@@ -3085,7 +3085,7 @@
           "optional": true,
           "description": {
             "en": "Dot outline width in pixels (default 0.5)",
-            "pt": null
+            "pt": "Espessura do contorno dos pontos, em pixels (padrão 0.5)."
           }
         },
         {
@@ -3096,7 +3096,7 @@
           "optional": true,
           "description": {
             "en": "Axis line width in pixels (default 2)",
-            "pt": null
+            "pt": "Espessura da linha dos eixos, em pixels (padrão 2)."
           }
         },
         {
@@ -3107,7 +3107,7 @@
           "optional": true,
           "description": {
             "en": "Grid line width in pixels (default 1)",
-            "pt": null
+            "pt": "Espessura das linhas de grade, em pixels (padrão 1)."
           }
         }
       ],
@@ -3116,14 +3116,14 @@
           "name": "svgCode",
           "description": {
             "en": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Verbose status — success details or error trace.",
-            "pt": null
+            "pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
           }
         }
       ]
@@ -3139,7 +3139,7 @@
       "sdk": false,
       "description": {
         "en": "Sorts a list of points by a list of containers. Output tree always matches curve count with empty branches for curves containing no points.",
-        "pt": null
+        "pt": "Ordena uma lista de pontos segundo uma lista de contêineres. A árvore de saída sempre tem o mesmo número de ramos que de curvas, com ramos vazios para as curvas que não contêm pontos."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE9ElEQVR4nIWVTWxdxRXHf2fm3vue/RKRFAKKUpEFUoFmUVVxJRJi6kihoqgIusAbKKSRE1e0VVcVKAJcA1LVXRatqO3ntF32wQKpqsoCkY/3DBsoCGGatsACNYK2RE7My/u4984cNPMcf8RpeqT7MXPPzDn3P///OUKjYdmxQ7ie/XdMGRd3XZ/fLdxBXqTYVOM4NY6PX/379Tf+fzZ1KmH6YMls6zi12rN0LwNqUJSsCnnvDwknW6NktTvotiuIbAyoqlSGHHnnUybueeV/BhL9FsZWQAuQBMEDFmQ0QfVJvDuEmL+hPkMQFBeDiZSovwVi3OsF6GAMJGmKsSExi7XhQztBxdDrzXHswE+vuXju7H0gv90Mz5ThK92wSwkmpSguUJbnoUxRdWTchGiWRMxEhuOCrx76JmKewVUm2P7xEouLipgaqF0Hm3D6tOXgwRLox/H8wnY67d9wbHRq1W/27NGwV3JlGdPTntl7HYbPyGzJ4g5hetoxd0gHCIWsYzIB35J682m8/xciv6feciTpbcyc2Y+1FYz0ga9TarESIC6CYwfeBX60AQrvBWsG79PiqbduJ01/gnN72X7zPmab54ALWLMTZ78BkuFdgU13Ia5MiPlpQeONITrmBN68QKXfpmf/iOsfwWYdfDlIZK65FzEv4TmBK3exvPQOVj9CuZFe53Umx15cd3bLYPatQbSUCVmxG3GWpbJg2H5INcvJ/Ur64UflBdQ9yQ/3v8TJN1r8+5OPeGr8EvVWTrX2PeYXUryvIqaPNXdRunaCBIWKYXKkA9y3Dpwn4v1kK8HTZeatFO3eQsFrUWBH9v81HvBTKrAQWPQOPq8jVPFDPaR0oF8LLMqpDE0w1/xOxI8okkD98K3AZtvweZvefwy1La9ihz2/2OvY07DMvm1gpECaQb0dtlUu8LmrcpPvsUw77JKgybMY5kP1wGioIz1UXFRxMDEO0Qv87P7AjONxbjLeHVOnBvxSlhge/jHL7cdIJWXZO9J0iKL8R8LRfe8B4YKZMzvJqi/i8q2IDLDvd4O2E+aaN4A4hms9Ou0/c3T0efbsGPiE2mNsFZFqVHDILSq60CRye89iAh84LiZ3YuRBSo4jsa4IYjSiJnIJ9QlF/igwBjzPp5+s1S7nFNUcV6QxEWcigZLI7UbDMT7uqC+U5P3PODr6S662k2f2U9TepX+5hjHryRCCb6PXncW7XyFaRaWHl8MIP1ij4JpzQuPUltXxzFspU40MZ2YwvQcw1mBCZdtgFq9fsO3G81Sr5+PT6UUUe0UHa6ZYFsc6zC8cQ/0uJkamYpBqeTcfdjvcmk3jdWPzUe1QScf44uJzeKr0lnKSZISy7GwOcMV8ZKsOWDNSAOGCeutaTWoL3e6fmLznudWZeutwOKfNAQTHnjcrjI/OrjkvPITRnCN3/wVtmZX+sB7WLpVshPnmOGoq8bCtHaN03c1nEOxyXyO7Gu8H4YUf+T7O3xs3DqS9lgWqOuOjfkQHz8iiTY7qOTzWRyQ45HFu4sDja9BpP7SwqzYfIu+9xuS3X16dmz2bIObQxgBBwdXhm5lfOMdcM8pgJaiu9OuC6tBuut3TV8F6idrWn1NvPhDaPZiCLN1Nnl8cBHj44UH9yew5ivIRRIdQCb15dYf4HgKplHj3zzi987uhqwUdngDdilJDJB84yzlUf/0lqK4r38si3gkAAAAASUVORK5CYII=",
       "modules": [
@@ -3155,7 +3155,7 @@
           "optional": true,
           "description": {
             "en": "Planar closed curves used as containers. Each curve becomes one output branch.",
-            "pt": null
+            "pt": "Curvas planas fechadas usadas como contêineres. Cada curva vira um ramo de saída."
           }
         },
         {
@@ -3166,7 +3166,7 @@
           "optional": true,
           "description": {
             "en": "Points to sort into the container curves. If your objects are not points, create representative points first. TIP: use 'Point Inside Polygon' to get interior points for polylines.",
-            "pt": null
+            "pt": "Pontos a distribuir entre as curvas contêiner. Se os seus objetos não são pontos, crie antes pontos representativos. DICA: use 'Point Inside Polygon' para obter pontos interiores de polilinhas."
           }
         }
       ],
@@ -3175,14 +3175,14 @@
           "name": "indices",
           "description": {
             "en": "Global point indices sorted by container. Branch k corresponds to containers[k] (empty branch = no points in that container). Use with 'List Item' component to sort original lists.",
-            "pt": null
+            "pt": "Índices globais dos pontos, ordenados por contêiner. O ramo k corresponde a containers[k] (ramo vazio = nenhum ponto nesse contêiner). Use com o componente 'List Item' para ordenar as listas originais."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message.",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -3198,7 +3198,7 @@
       "sdk": true,
       "description": {
         "en": "Converts text strings with Point3d or Plane insertion to SVG <text> elements. Plane input yields rotation from the plane X-axis angle. Justification 1–9 maps to SVG text-anchor/dominant-baseline pairs.",
-        "pt": null
+        "pt": "Converte strings de texto com inserção por Point3d ou Plane em elementos SVG <text>. Uma entrada Plane gera a rotação a partir do ângulo do eixo X do plano. A justificação de 1 a 9 corresponde a pares de text-anchor/dominant-baseline do SVG."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD70lEQVR4nLVVXWhcRRQ+Z2Z2c7PZbTSKsjFBkaWSDcE3n/RBfar6UEs3PmgFXyKiadjEpHmpe28fFIlLvIt5iUQQFQoBi0IfpFTBqqD0UTfVptLWdrGBmGx+NnvnzsyRSbIhbjZpCHjgwmXmm+/8fGfOAPzPho3WMpkMa29vPxPh/HGllCCLQwQgWgcwRDC1f861MeZPIcSpfD6/usm5sWn3GzikdDrdBEQjhihhAGYBcZa0vgaI1xHght74n0XEP8gYHY1E3gSA+y1BLpf7T9D1DmpmAGAxkHIIABY4Yz2xeLxDKZV3wvBUcyyWZIz1IICgarVfSrkQhuFW1NtNNFpcWVnhgBiLRqNnokIcCaT8SCv1Guf8+YDzm8KYo0brD5od5+0AoJMA7hVC8EZcjTLA5eVliQBfcsY6AikvfOj7/YGUV4lIaoBASlnyC4XhahCc5Zw/TETn4/H4vD3sui7dTeQdlsvlWHlx8XdDNA4ANxHx01Kp9MD09LS+21m2FykRYS6XE57nWU22R0aW3GJq3248DTWwZkk9z7OOzF6Y+rbcdwZ1hvULNrv9HNyvAwKi7ZkYRKQDRdbIhoeHE1qpK9qYMSsy5/zzcrncMTU19c+BS1Qrwejo6H2hlJcdxzFE9CMRXY4I8fehePzXbDabstC9RN51w3XddQdra2uJpqamw5XV1VmG+CpDtP3/W6ylJUlED1pMsVjEg5RoPfWhoaEWrZSPiI8YY6KAiAxAEsAcF2Ign8/P2Wx306ShA9v7Vsju7m7s7e3d8zLVsLYaruvq/Yrf0Gifrbnd6g/Ym8uXlpZGOeKzADCnNjrnaMxxHqtUqydR68OH2toGyuXyOSnlOcdxCoyxDmPMNa31+77v3yAiqGXC6lKlhYWFPiAaXguC1w3AFSB6l4h+qQbB8dbbt+cNY7S6svJiGIYXI0J8BQDJMAxPA9FDAPCO5XBdd2uybjkoFou12l1FxqrNzc3HqtXqZ4GUL/m+/7U25tZyZ+ejiPhEuBF5GQCeDILgFd/3fw6VyjDGTlsCz/P0Dgd2eNkaFwqFC6jUc0jU0xKLXYxEIsc2Id+T1icA4Bnk/CwRtSGinJiYmM9ms0/f09r6LWl93ALtk7vDgS2RrdtAf/+gQTwxls+/HCr1BUN8bxPyMQH0A1GqUql8k0gk7gCRGhwYeGNmZuanSqVin7QXLDCdTm9pu/2irU9GJsQPyNhTg4OD33HGjlg97HqpVLoERLeA6NLk5GTZ8zwJjGWAsbe6u7rOA0ALIH5SV+7dL9rIyEhXGIZ3xsfHt+ZNX19fLJlMKs/zwlqnZDKZaCqVSiml/hobG1uu5/kX1NYB5auiwTAAAAAASUVORK5CYII=",
       "modules": [
@@ -3214,7 +3214,7 @@
           "optional": true,
           "description": {
             "en": "Text string(s) to render",
-            "pt": null
+            "pt": "String(s) de texto a desenhar."
           }
         },
         {
@@ -3225,7 +3225,7 @@
           "optional": true,
           "description": {
             "en": "Insertion point(s) or plane(s) for text (Point3d or Plane)",
-            "pt": null
+            "pt": "Ponto(s) ou plano(s) de inserção do texto (Point3d ou Plane)."
           }
         },
         {
@@ -3236,7 +3236,7 @@
           "optional": true,
           "description": {
             "en": "Font family (default 'Arial')",
-            "pt": null
+            "pt": "Família da fonte (padrão 'Arial')."
           }
         },
         {
@@ -3247,7 +3247,7 @@
           "optional": true,
           "description": {
             "en": "Font size in pixels (default 12)",
-            "pt": null
+            "pt": "Tamanho da fonte, em pixels (padrão 12)."
           }
         },
         {
@@ -3258,7 +3258,7 @@
           "optional": true,
           "description": {
             "en": "Fill color (default black)",
-            "pt": null
+            "pt": "Cor de preenchimento (padrão preto)."
           }
         },
         {
@@ -3269,7 +3269,7 @@
           "optional": true,
           "description": {
             "en": "Rectangle defining the SVG canvas (optional)",
-            "pt": null
+            "pt": "Retângulo que define o canvas SVG (opcional)."
           }
         },
         {
@@ -3280,7 +3280,7 @@
           "optional": true,
           "description": {
             "en": "Justification 1–9 (1=TL 2=TC 3=TR 4=ML 5=MC 6=MR 7=BL 8=BC 9=BR). Default 6",
-            "pt": null
+            "pt": "Justificação de 1 a 9 (1=TL 2=TC 3=TR 4=ML 5=MC 6=MR 7=BL 8=BC 9=BR). Padrão 6."
           }
         }
       ],
@@ -3289,14 +3289,14 @@
           "name": "svgCode",
           "description": {
             "en": "SVG element string(s); chain into CRC_SaveSVG for file export.",
-            "pt": null
+            "pt": "String(s) de elemento SVG; encadeie em CRC_SaveSVG para exportar o arquivo."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]
@@ -3312,7 +3312,7 @@
       "sdk": false,
       "description": {
         "en": "Returns a single column's values for rows intersecting a spatial filter boundary, with coordinate correction. Output is a DataTree (branch per row) parallel to CRC_GeometriesWithSpatialFilter.",
-        "pt": null
+        "pt": "Retorna os valores de uma única coluna das linhas que intersectam um limite de filtro espacial, com correção de coordenadas. A saída é uma DataTree (um ramo por linha), paralela a CRC_GeometriesWithSpatialFilter."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC60lEQVR4nLWWyWsUURDGf90dk3HDuKCjouiouBCIB43LIXPw4IaIguBBhXhQ0YOiJ8lBFE9exIuiMEQUFxA1/4EHEcGTggqiATeiSNxwmzDpbqnxe/HZk4QoWNDzuqvfq6/e91X1G6i1Bo3bgZOev45/tDnAcaAI1Mu3APgCvAduA7Pkj4Ags75ukKt/XguQAp+At8AVoAc4A4wBrgO9QJsXNAsyqNnEZcA1AS0HNsrfJmCzDcBloBPYDXyXfySwyTIOw7DqSJIkAezhDtDleB0hSjpF0ygFD4A9ercQeA7cAG5px+OBSwqcTd4S6foF+xvEOG4G5il4CkxW8NfAKyDnaWXvPwN9hUKh0tTU1JfL5cr2LFr/qAxzxkB7JpOjGusV3IDeeQCWVFQsFpN8Ph+USqWwXC4bZYHtygdwFeJ4z1ri0VajZUdHR+Ql0k+ZA6hoq2b7FOi0xNol8HPyTwIapYEDexNFkcWIkiTpTdN0htZWf2yRObZosoFO1LtE2lhWFfHa4GkQaM7aOI4LcRzPTNN0EfBQJV4N8gw4pYxfAOOA81q4FVgNLAWuArMltK+BgXzVrhY7cZ0ZwAfgAFAAjgFrlMFd4ALwEuhWkLMS2bdU76yUv3l6VelzLR1qQgm4qKbbBtwETmQCjpUO1u3O1lvNC2y6WKg4gFTlGQrM6v6RGgwFczt1AK5iAl39ospMp5rOy1q9Fq0AWuXzg5hNVfVN0bN1ttk9YP9AC/ysEl3r9C1yVNro90+gBsxLZJ+ZAQHSTLN1K4Dr2lRd79ZWRJGN973dGO1Dms/vU2Ca/NYXc3WfF6B9XT+q+Xrk28swLNK4E3gC7JAej4HDwGjgiKquWZ97O6wO6RgYloUaW9VsnaLthxqvXeeC7XCV5lr2K4cLkNWqUWdCiyg8qFL259phtSS7cChL3GdZ3bpZpWhlOV+dbDTa7myuneETbOHf/FNwVWGjKwCrJhPV7o22B5pjgrtj9f/aT8yzweAnLUQ1AAAAAElFTkSuQmCC",
       "modules": [
@@ -3328,7 +3328,7 @@
           "optional": true,
           "description": {
             "en": "Connection string with encoded password",
-            "pt": null
+            "pt": "String de conexão com a senha codificada."
           }
         },
         {
@@ -3339,7 +3339,7 @@
           "optional": true,
           "description": {
             "en": "Set True to execute",
-            "pt": null
+            "pt": "Defina True para executar."
           }
         },
         {
@@ -3350,7 +3350,7 @@
           "optional": true,
           "description": {
             "en": "Schema where the table is located",
-            "pt": null
+            "pt": "Schema onde a tabela está localizada."
           }
         },
         {
@@ -3361,7 +3361,7 @@
           "optional": true,
           "description": {
             "en": "Table to be queried",
-            "pt": null
+            "pt": "Tabela a ser consultada."
           }
         },
         {
@@ -3372,7 +3372,7 @@
           "optional": true,
           "description": {
             "en": "Single column name to query",
-            "pt": null
+            "pt": "Nome de uma única coluna a consultar."
           }
         },
         {
@@ -3383,7 +3383,7 @@
           "optional": true,
           "description": {
             "en": "Value to replace NULL items with",
-            "pt": null
+            "pt": "Valor que substitui os itens NULL."
           }
         },
         {
@@ -3394,7 +3394,7 @@
           "optional": true,
           "description": {
             "en": "Grasshopper geometries to act as spatial filter (list — all polygons dissolved into a single mask)",
-            "pt": null
+            "pt": "Geometrias do Grasshopper que atuam como filtro espacial (lista — todos os polígonos são dissolvidos em uma única máscara)."
           }
         },
         {
@@ -3405,7 +3405,7 @@
           "optional": true,
           "description": {
             "en": "Spatial reference identifier for the spatial filter (default 4326)",
-            "pt": null
+            "pt": "Identificador de referência espacial do filtro espacial (padrão 4326)."
           }
         },
         {
@@ -3416,7 +3416,7 @@
           "optional": true,
           "description": {
             "en": "Filter function: 0 = ST_Intersects, 1 = ST_Contains",
-            "pt": null
+            "pt": "Função de filtro: 0 = ST_Intersects, 1 = ST_Contains."
           }
         },
         {
@@ -3427,7 +3427,7 @@
           "optional": true,
           "description": {
             "en": "Correction X (false origin) - default 0",
-            "pt": null
+            "pt": "Correção X (falsa origem) — padrão 0."
           }
         },
         {
@@ -3438,7 +3438,7 @@
           "optional": true,
           "description": {
             "en": "Correction Y (false origin) - default 0",
-            "pt": null
+            "pt": "Correção Y (falsa origem) — padrão 0."
           }
         }
       ],
@@ -3447,28 +3447,28 @@
           "name": "values",
           "description": {
             "en": "Values as DataTree (one branch per row, ORDER BY pk)",
-            "pt": null
+            "pt": "Valores como DataTree (um ramo por linha, ORDER BY pk)."
           }
         },
         {
           "name": "primaryKeys",
           "description": {
             "en": "Primary keys as DataTree (parallel to values, one branch per row)",
-            "pt": null
+            "pt": "Chaves primárias como DataTree (paralelas a values, um ramo por linha)."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         },
         {
           "name": "queries",
           "description": {
             "en": "All SQL statements executed against the database (structured)",
-            "pt": null
+            "pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
           }
         }
       ]
@@ -3484,7 +3484,7 @@
       "sdk": false,
       "description": {
         "en": "Converts Well-Known Text (WKT) strings into Grasshopper geometry. Real multipart members share a branch; singles get their own branch. No coordinate correction (WKT is already local).",
-        "pt": null
+        "pt": "Converte strings Well-Known Text (WKT) em geometria do Grasshopper. Membros multiparte reais compartilham um ramo; geometrias simples ganham cada uma o seu ramo. Sem correção de coordenadas (o WKT já está em coordenadas locais)."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADsUlEQVR4nLVVXWhcRRT+zs/cm91IU22DPyhqDazUJyUo+GBFxII+KYJQFQURfBOL+GZpq+KjWB9KqSCCvmgRoQWF+iQKWsWi+FMMKSZgG3+IbVJLdu/MHJmbuXFdko0RPHB3Zu6e+33nfGfmDPA/G+WxJSK3EZF5778AMAqMtIGlWRG5k4g8EV0wszaAyvtiVrV3LYDSe50RqbbVYETRzFwIbgpYmmnwGcCYiDsh6s7Uc9U3WFwigoj7XFSn2bldos5E3GtFUXTy/KCIe1VUf2JxU6LuZxb9llWP5MB15UdEdrK4E4lVRKdFXZUiFNHDrPpc7aN6WkTuElcDH6o/Vp1EC1eJuBdE9S0Am1T1jkahBB7SLITwFQu12LknzTAN4DtWfcKMOgx7PQJqhkUifheGy0KorkzZe++/hE/s2GrAGIAF7/3HmcASgWWZfgPhFBn2G2wfmU2B+E0j/Oi9PwnAE6ENQ4ryIos7FkM1WUMvB3megM0ZuATQ7S92LVOSQlxhKMsJAK7WWfXt2qMotqd1luuSPH8Py6AjLO5TUZ0CsDWT0gpwI1P08g5ruICuTxKZRTzGjO9rxxgvjeDdIPwBtMYM1TNktBlot4CLHmTHLKkxMtLG0tLvfTt0Q9u52MhHawE1WTUZck45jUmSndmvzP835DqwXnnZb6ngaU805vOYCAbNN9IO+P7DeJ1sqG8dM+CfOZB/ZcMILD8NyT15ng7Rtjwf9v26VqAsr+sDeTkTLgJI2/g/WQ2mqjtE3EvM7pH8rszjQQB3Jxdm91Da/xslqIspUtzPoidRFJ1VfFJjfKVuclI8kImLteQa3EWpkAih95mIqoT4LMSdBehrojjnvZwRDS8G4efFx6eyf3p6a0U8SNDYooHmCXwEHO8zizcYcAVLOMRED4dUC8LTsLiFVW8ksxYRHffef5IzqQPFKsc5rS31HY4xHSgDeFP0vf3M7lEiWgyh976IO2BkM4i0EB0f5xDurbuJ9wdy0H5YBoReb46c65hhgmA3s2qPDA+C4g8iMmmEDgGXG2NUfLwehInAvKdf5sZ4jb0/H6pqL5mdhsXHyWg0Ah8C2GHEtxNs3kBjZNiSOiuAcyVR1Yexbg2SzQH0awj+KBCO1m/ExRiqfaklM+suYyay8A2BznW73dSBlyUeksHfdXHuJgDj+Qy4dBUCdjVQXgPglxj5AzIbDyF8VN9qq4APJZAYxwMjFS3dTEnXBSIcFrFbln16p4xsVlVvzTir9v+/AH2mUT2X4SGtAAAAAElFTkSuQmCC",
       "modules": [
@@ -3499,7 +3499,7 @@
           "optional": true,
           "description": {
             "en": "List of WKT strings to convert to Grasshopper geometry",
-            "pt": null
+            "pt": "Lista de strings WKT a converter em geometria do Grasshopper."
           }
         }
       ],
@@ -3508,14 +3508,14 @@
           "name": "geometry",
           "description": {
             "en": "Converted Grasshopper geometry as DataTree",
-            "pt": null
+            "pt": "Geometria do Grasshopper convertida, como DataTree."
           }
         },
         {
           "name": "report",
           "description": {
             "en": "Status message",
-            "pt": null
+            "pt": "Mensagem de status."
           }
         }
       ]

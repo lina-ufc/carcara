@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Runs a raw SQL SELECT against a PostGIS database and returns results as a DataTree organised by column.",
+  "description_pt": "Executa um SELECT SQL bruto em um banco de dados PostGIS e retorna os resultados como uma DataTree organizada por coluna.",
   "exposure": 4,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password",
+        "description_pt": "String de conexão com a senha codificada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "sql",
         "nickname": "sql",
         "description": "SQL SELECT statement to execute",
+        "description_pt": "Instrução SQL SELECT a executar.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -39,16 +43,19 @@
       {
         "name": "rows",
         "description": "DataTree of results organised by column (branch i = column i values)",
+        "description_pt": "DataTree dos resultados organizada por coluna (ramo i = valores da coluna i).",
         "scriptParamAccess": "tree"
       },
       {
         "name": "columns",
         "description": "DataTree of column names mirroring rows structure (branch i = column i name)",
+        "description_pt": "DataTree dos nomes das colunas, espelhando a estrutura de rows (ramo i = nome da coluna i).",
         "scriptParamAccess": "tree"
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

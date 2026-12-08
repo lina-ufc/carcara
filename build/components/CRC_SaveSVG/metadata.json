@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "04.Dataviz",
   "description": "Assembles SVG element strings into a complete SVG document (viewBox from canvas dimensions) and writes it to disk. File is only written when save_flag is True.",
+  "description_pt": "Monta strings de elemento SVG em um documento SVG completo (viewBox a partir das dimensões do canvas) e o grava em disco. O arquivo só é gravado quando save_flag é True.",
   "exposure": 16,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "svgCode",
         "nickname": "svg",
         "description": "SVG element string(s) to assemble (list or single string)",
+        "description_pt": "String(s) de elemento SVG a montar (lista ou string única).",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -24,6 +26,7 @@
         "name": "canvas",
         "nickname": "canvas",
         "description": "Rectangle geometry defining canvas width/height (optional; uses 800x600 default if absent)",
+        "description_pt": "Geometria de retângulo que define a largura/altura do canvas (opcional; usa 800x600 se ausente).",
         "typeHintID": "ghdoc",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "filePath",
         "nickname": "path",
         "description": "Output file path including filename (e.g. C:\\output.svg)",
+        "description_pt": "Caminho do arquivo de saída, com o nome do arquivo (p. ex. C:\\output.svg).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "saveFlag",
         "nickname": "save",
         "description": "Set True to write the file to disk",
+        "description_pt": "Defina True para gravar o arquivo em disco.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       }
@@ -45,15 +50,18 @@
     "outputParameters": [
       {
         "name": "path",
-        "description": "Absolute path of the written SVG file"
+        "description": "Absolute path of the written SVG file",
+        "description_pt": "Caminho absoluto do arquivo SVG gravado."
       },
       {
         "name": "svgDoc",
-        "description": "Complete SVG document string (for inspection without saving)"
+        "description": "Complete SVG document string (for inspection without saving)",
+        "description_pt": "String do documento SVG completo (para inspeção sem salvar)."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

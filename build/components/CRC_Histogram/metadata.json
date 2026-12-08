@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "04.Dataviz",
   "description": "Renders a histogram chart in the Rhino viewport and exports raw SVG body content. Chain svgCode into CRC_SaveSVG to write the file.",
+  "description_pt": "Desenha um histograma na viewport do Rhino e exporta o conteúdo SVG bruto. Encadeie svgCode em CRC_SaveSVG para gravar o arquivo.",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -13,27 +14,29 @@
     "marshalGuids": true,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "canvasRect",      "nickname": "cnv",  "description": "Canvas boundary Rectangle3d (default 100x100 at origin)",        "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
-      { "name": "dataValues",      "nickname": "val",  "description": "Data values to histogram (uses demo data if absent)",             "typeHintID": "float",     "scriptParamAccess": "list" },
-      { "name": "numBins",         "nickname": "bins", "description": "Number of histogram bins (default 10)",                           "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "numXLabels",      "nickname": "nxL",  "description": "Number of X-axis labels (default: all bin edges)",               "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "numYLabels",      "nickname": "nyL",  "description": "Number of Y-axis labels (default 5)",                            "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "decimals",        "nickname": "dec",  "description": "Decimal places for labels (default 1)",                          "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
-      { "name": "axisExtension",   "nickname": "axE",  "description": "Axis extension beyond canvas (default 0)",                       "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "labelDist",       "nickname": "lblD", "description": "Label distance from axis (default 10)",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "drawGridY",       "nickname": "gY",   "description": "Draw horizontal grid lines at Y labels (default False)",         "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
-      { "name": "barOutlineWidth", "nickname": "barW", "description": "Bar outline width in pixels (default 1)",                        "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "axisLineWidth",   "nickname": "axW",  "description": "Axis line width in pixels (default 2)",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
-      { "name": "gridLineWidth",   "nickname": "grdW", "description": "Grid line width in pixels (default 1)",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true }
+      { "name": "canvasRect",      "nickname": "cnv",  "description": "Canvas boundary Rectangle3d (default 100x100 at origin)", "description_pt": "Retângulo de limite do canvas, Rectangle3d (padrão 100x100 na origem).",        "typeHintID": "rectangle", "scriptParamAccess": "item", "optional": true },
+      { "name": "dataValues",      "nickname": "val",  "description": "Data values to histogram (uses demo data if absent)", "description_pt": "Valores de dados para o histograma (usa dados de demonstração se ausente).",             "typeHintID": "float",     "scriptParamAccess": "list" },
+      { "name": "numBins",         "nickname": "bins", "description": "Number of histogram bins (default 10)", "description_pt": "Número de classes (bins) do histograma (padrão 10).",                           "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "numXLabels",      "nickname": "nxL",  "description": "Number of X-axis labels (default: all bin edges)", "description_pt": "Número de rótulos no eixo X (padrão: todos os limites das classes).",               "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "numYLabels",      "nickname": "nyL",  "description": "Number of Y-axis labels (default 5)", "description_pt": "Número de rótulos no eixo Y (padrão 5).",                            "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "decimals",        "nickname": "dec",  "description": "Decimal places for labels (default 1)", "description_pt": "Casas decimais dos rótulos (padrão 1).",                          "typeHintID": "int",       "scriptParamAccess": "item", "optional": true },
+      { "name": "axisExtension",   "nickname": "axE",  "description": "Axis extension beyond canvas (default 0)", "description_pt": "Extensão dos eixos além do canvas (padrão 0).",                       "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "labelDist",       "nickname": "lblD", "description": "Label distance from axis (default 10)", "description_pt": "Distância dos rótulos até o eixo (padrão 10).",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "drawGridY",       "nickname": "gY",   "description": "Draw horizontal grid lines at Y labels (default False)", "description_pt": "Desenha linhas de grade horizontais nos rótulos de Y (padrão False).",         "typeHintID": "bool",      "scriptParamAccess": "item", "optional": true },
+      { "name": "barOutlineWidth", "nickname": "barW", "description": "Bar outline width in pixels (default 1)", "description_pt": "Espessura do contorno das barras, em pixels (padrão 1).",                        "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "axisLineWidth",   "nickname": "axW",  "description": "Axis line width in pixels (default 2)", "description_pt": "Espessura da linha dos eixos, em pixels (padrão 2).",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true },
+      { "name": "gridLineWidth",   "nickname": "grdW", "description": "Grid line width in pixels (default 1)", "description_pt": "Espessura das linhas de grade, em pixels (padrão 1).",                          "typeHintID": "float",     "scriptParamAccess": "item", "optional": true }
     ],
     "outputParameters": [
       {
         "name": "svgCode",
-        "description": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export."
+        "description": "Raw SVG body content (no <svg> wrapper). Chain into CRC_SaveSVG for file export.",
+        "description_pt": "Conteúdo SVG bruto (sem o invólucro <svg>). Encadeie em CRC_SaveSVG para exportar o arquivo."
       },
       {
         "name": "report",
-        "description": "Verbose status — success details or error trace."
+        "description": "Verbose status — success details or error trace.",
+        "description_pt": "Status detalhado — detalhes do sucesso ou rastreamento do erro."
       }
     ]
   }

@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Sorts a list of points by a list of containers. Output tree always matches curve count with empty branches for curves containing no points.",
+  "description_pt": "Ordena uma lista de pontos segundo uma lista de contêineres. A árvore de saída sempre tem o mesmo número de ramos que de curvas, com ramos vazios para as curvas que não contêm pontos.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "containers",
         "nickname": "C",
         "description": "Planar closed curves used as containers. Each curve becomes one output branch.",
+        "description_pt": "Curvas planas fechadas usadas como contêineres. Cada curva vira um ramo de saída.",
         "typeHintID": "curve",
         "scriptParamAccess": "tree"
       },
@@ -24,6 +26,7 @@
         "name": "points",
         "nickname": "P",
         "description": "Points to sort into the container curves. If your objects are not points, create representative points first. TIP: use 'Point Inside Polygon' to get interior points for polylines.",
+        "description_pt": "Pontos a distribuir entre as curvas contêiner. Se os seus objetos não são pontos, crie antes pontos representativos. DICA: use 'Point Inside Polygon' para obter pontos interiores de polilinhas.",
         "typeHintID": "point",
         "scriptParamAccess": "tree"
       }
@@ -31,11 +34,13 @@
     "outputParameters": [
       {
         "name": "indices",
-        "description": "Global point indices sorted by container. Branch k corresponds to containers[k] (empty branch = no points in that container). Use with 'List Item' component to sort original lists."
+        "description": "Global point indices sorted by container. Branch k corresponds to containers[k] (empty branch = no points in that container). Use with 'List Item' component to sort original lists.",
+        "description_pt": "Índices globais dos pontos, ordenados por contêiner. O ramo k corresponde a containers[k] (ramo vazio = nenhum ponto nesse contêiner). Use com o componente 'List Item' para ordenar as listas originais."
       },
       {
         "name": "report",
-        "description": "Status message."
+        "description": "Status message.",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

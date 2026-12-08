@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Generates SQL statements by replacing variable placeholders with corresponding values.",
+  "description_pt": "Gera instruções SQL substituindo marcadores de variáveis pelos valores correspondentes.",
   "exposure": 4,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -16,6 +17,7 @@
         "name": "sql",
         "nickname": "sql",
         "description": "SQL template with placeholders (e.g., 'SELECT * FROM #table# WHERE col = #value#').",
+        "description_pt": "Modelo SQL com marcadores (p. ex. 'SELECT * FROM #table# WHERE col = #value#').",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -23,6 +25,7 @@
         "name": "variables",
         "nickname": "var",
         "description": "List of placeholder strings to be replaced.",
+        "description_pt": "Lista de strings de marcadores a substituir.",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -30,6 +33,7 @@
         "name": "values",
         "nickname": "val",
         "description": "List of replacement values corresponding to the placeholders.",
+        "description_pt": "Lista de valores de substituição correspondentes aos marcadores.",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       }
@@ -37,15 +41,18 @@
     "outputParameters": [
       {
         "name": "out",
-        "description": "Processing log"
+        "description": "Processing log",
+        "description_pt": "Log de processamento."
       },
       {
         "name": "statement",
-        "description": "Final SQL statement after all replacements."
+        "description": "Final SQL statement after all replacements.",
+        "description_pt": "Instrução SQL final, após todas as substituições."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

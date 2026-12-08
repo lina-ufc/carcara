@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "CREATE TABLE in PostGIS and INSERT row data; always adds a primary key (from Id Values or auto-increment). Destructive when replace_table=True.",
+  "description_pt": "Executa CREATE TABLE no PostGIS e faz INSERT dos dados das linhas; sempre adiciona uma chave primária (de Id Values ou auto-incremental). Destrutivo quando replace_table=True.",
   "exposure": 8,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with encoded password",
+        "description_pt": "String de conexão com a senha codificada.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to CREATE the table and INSERT rows (destructive if replace_table=True)",
+        "description_pt": "Defina True para executar o CREATE da tabela e o INSERT das linhas (destrutivo se replace_table=True).",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Target schema",
+        "description_pt": "Schema de destino.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table name to create",
+        "description_pt": "Nome da tabela a criar.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -45,6 +50,7 @@
         "name": "columnNames",
         "nickname": "cols",
         "description": "Column names (parallel to column_types)",
+        "description_pt": "Nomes das colunas (paralelos a column_types).",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -52,6 +58,7 @@
         "name": "columnTypes",
         "nickname": "types",
         "description": "SQL types parallel to column_names (e.g. text, integer, double precision)",
+        "description_pt": "Tipos SQL paralelos a column_names (p. ex. text, integer, double precision).",
         "typeHintID": "str",
         "scriptParamAccess": "list"
       },
@@ -59,6 +66,7 @@
         "name": "values",
         "nickname": "vals",
         "description": "DataTree of row data — branch per row; each branch holds values for all columns",
+        "description_pt": "DataTree com os dados das linhas — um ramo por linha; cada ramo contém os valores de todas as colunas.",
         "typeHintID": "str",
         "scriptParamAccess": "tree"
       },
@@ -66,6 +74,7 @@
         "name": "idValues",
         "nickname": "ids",
         "description": "Optional DataTree of primary-key values — branch per row (one id per branch); omit for auto-increment id",
+        "description_pt": "DataTree opcional de valores de chave primária — um ramo por linha (um id por ramo); omita para id auto-incremental.",
         "typeHintID": "str",
         "scriptParamAccess": "tree"
       },
@@ -73,6 +82,7 @@
         "name": "replaceTable",
         "nickname": "rep",
         "description": "DROP TABLE IF EXISTS before CREATE (destructive)",
+        "description_pt": "Executa DROP TABLE IF EXISTS antes do CREATE (destrutivo).",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       }
@@ -80,11 +90,13 @@
     "outputParameters": [
       {
         "name": "affected",
-        "description": "Rows inserted"
+        "description": "Rows inserted",
+        "description_pt": "Linhas inseridas."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       }
     ]
   }

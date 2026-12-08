@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "02.Queries",
   "description": "Lists all columns and their types in a specified table.",
+  "description_pt": "Lista todas as colunas de uma tabela e os seus tipos.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "CString",
         "nickname": "cs",
         "description": "Connection string with plain-text password (libpq format)",
+        "description_pt": "String de conexão com a senha em texto simples (formato libpq).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -24,6 +26,7 @@
         "name": "CToggle",
         "nickname": "tog",
         "description": "Set True to execute",
+        "description_pt": "Defina True para executar.",
         "typeHintID": "bool",
         "scriptParamAccess": "item"
       },
@@ -31,6 +34,7 @@
         "name": "schema",
         "nickname": "sch",
         "description": "Schema name",
+        "description_pt": "Nome do schema.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
@@ -38,6 +42,7 @@
         "name": "table",
         "nickname": "tbl",
         "description": "Table name",
+        "description_pt": "Nome da tabela.",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       }
@@ -45,19 +50,23 @@
     "outputParameters": [
       {
         "name": "columns",
-        "description": "List of column names"
+        "description": "List of column names",
+        "description_pt": "Lista de nomes de colunas."
       },
       {
         "name": "types",
-        "description": "List of column data types"
+        "description": "List of column data types",
+        "description_pt": "Lista de tipos de dados das colunas."
       },
       {
         "name": "report",
-        "description": "Status message"
+        "description": "Status message",
+        "description_pt": "Mensagem de status."
       },
       {
         "name": "queries",
-        "description": "All SQL statements executed against the database (structured)"
+        "description": "All SQL statements executed against the database (structured)",
+        "description_pt": "Todas as instruções SQL executadas no banco de dados (estruturadas)."
       }
     ]
   }

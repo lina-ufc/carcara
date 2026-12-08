@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "03.Utilities",
   "description": "Builds a libpq connection string (CString) with plain-text password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
+  "description_pt": "Monta uma string de conexão libpq (CString) com a senha em texto simples. Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -13,14 +14,14 @@
     "marshalGuids": true,
     "iconDisplay": 0,
     "inputParameters": [
-      { "name": "database", "nickname": "db", "description": "Database name to connect to", "typeHintID": "str", "scriptParamAccess": "item" },
-      { "name": "port", "nickname": "port", "description": "Port (default 5432)", "typeHintID": "int", "scriptParamAccess": "item" },
-      { "name": "CToggle", "nickname": "tog", "description": "Set True to open the credentials dialog and test the connection", "typeHintID": "bool", "scriptParamAccess": "item" }
+      { "name": "database", "nickname": "db", "description": "Database name to connect to", "description_pt": "Nome do banco de dados ao qual conectar.", "typeHintID": "str", "scriptParamAccess": "item" },
+      { "name": "port", "nickname": "port", "description": "Port (default 5432)", "description_pt": "Porta (padrão 5432).", "typeHintID": "int", "scriptParamAccess": "item" },
+      { "name": "CToggle", "nickname": "tog", "description": "Set True to open the credentials dialog and test the connection", "description_pt": "Defina True para abrir o diálogo de credenciais e testar a conexão.", "typeHintID": "bool", "scriptParamAccess": "item" }
     ],
     "outputParameters": [
-      { "name": "CString", "description": "Connection string with plain-text password (libpq format). Feed into downstream DB components." },
-      { "name": "ok", "description": "True if the connection test succeeded" },
-      { "name": "report", "description": "Status message" }
+      { "name": "CString", "description": "Connection string with plain-text password (libpq format). Feed into downstream DB components.", "description_pt": "String de conexão com a senha em texto simples (formato libpq). Alimente com ela os demais componentes de banco de dados." },
+      { "name": "ok", "description": "True if the connection test succeeded", "description_pt": "True se o teste de conexão foi bem-sucedido." },
+      { "name": "report", "description": "Status message", "description_pt": "Mensagem de status." }
     ]
   }
 }

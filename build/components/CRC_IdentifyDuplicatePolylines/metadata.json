@@ -4,6 +4,7 @@
   "category": "Carcara",
   "subcategory": "01.Modeling",
   "description": "Computes a normalized signature for each polyline to handle differences in start point and direction. Groups those with identical signatures and outputs the duplicate indexes.",
+  "description_pt": "Calcula uma assinatura normalizada para cada polilinha, de modo a ignorar diferenças de ponto inicial e de sentido. Agrupa as polilinhas com assinaturas idênticas e retorna os índices dos duplicados.",
   "exposure": 2,
   "componentVersion": "0.5-01",
   "date": "2026-06-17",
@@ -17,6 +18,7 @@
         "name": "polylines",
         "nickname": "pl",
         "description": "List of polyline objects to check for duplicates.",
+        "description_pt": "Lista de polilinhas a verificar quanto a duplicatas.",
         "typeHintID": "ghdoc",
         "scriptParamAccess": "list"
       }
@@ -24,11 +26,13 @@
     "outputParameters": [
       {
         "name": "duplicateIndices",
-        "description": "DataTree of duplicate indexes. Each branch is one duplicate group. First occurrence is excluded from each group."
+        "description": "DataTree of duplicate indexes. Each branch is one duplicate group. First occurrence is excluded from each group.",
+        "description_pt": "DataTree com os índices dos duplicados. Cada ramo é um grupo de duplicatas. A primeira ocorrência é excluída de cada grupo."
       },
       {
         "name": "report",
-        "description": "Status message."
+        "description": "Status message.",
+        "description_pt": "Mensagem de status."
       }
     ]
   }
