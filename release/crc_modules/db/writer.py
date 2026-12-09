@@ -7,16 +7,8 @@ import psycopg2
 import psycopg2.sql
 from typing import Any, List, Optional, Tuple
 
-from .connection import parse_connection_string
-from ..utils.correction import validate_offset
-
-
-def _get_connection(cstring: str):
-    p = parse_connection_string(cstring)
-    return psycopg2.connect(
-        host=p["host"], port=p["port"], dbname=p["dbname"],
-        user=p["user"], password=p["password"], connect_timeout=5,
-    )
+from .connection import connect
+from ..utils.correction import validate_offset, translate_expr
 
 
 def create_table(cstring: str, schema: str, table: str,
@@ -38,7 +30,7 @@ def create_table(cstring: str, schema: str, table: str,
             sql.Identifier(geom_column), sql.SQL(geom_type), sql.Literal(int(srid))))
     create_stmt = sql.SQL("CREATE TABLE {}.{} ({})").format(
         sql.Identifier(schema), sql.Identifier(table), sql.SQL(", ").join(col_defs))
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if replace_table:
@@ -65,10 +57,7 @@ def insert_geometries(cstring: str, schema: str, table: str,
     wkt + srid are bound via %s. Attribute values (optional) bound via %s per column.
     Uses executemany. Returns rows inserted. Raises psycopg2.Error on failure."""
     sql = psycopg2.sql
-    cx = validate_offset(cx)
-    cy = validate_offset(cy)
-
-    geom_slot = sql.SQL("ST_Translate(ST_GeomFromText(%s, %s), " + cx + ", " + cy + ")")
+    geom_slot = sql.SQL(translate_expr("ST_GeomFromText(%s, %s)", cx, cy, "to_projected"))
 
     cols = [sql.Identifier(geom_column)]
     value_slots = [geom_slot]
@@ -87,7 +76,7 @@ def insert_geometries(cstring: str, schema: str, table: str,
             row += list(values[i])
         params.append(tuple(row))
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             cur.executemany(insert_stmt, params)
@@ -225,7 +214,7 @@ def insert_rows(cstring: str, schema: str, table: str,
         sql.SQL(", ").join(cols),
         sql.SQL(", ").join(placeholders),
     )
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             cur.executemany(insert_stmt, rows)
@@ -315,7 +304,7 @@ def create_table_with_data(
         else:
             coerced_rows.append(coerced)
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if replace_table:
@@ -410,9 +399,7 @@ def create_table_with_geometry(
         insert_cols = [sql.Identifier(n) for n, _ in columns]
 
     # geom slot — cx/cy embedded VERBATIM, wkt+srid bound via %s
-    geom_slot = sql.SQL(
-        "ST_Translate(ST_GeomFromText(%s, %s), " + cx + ", " + cy + ")"
-    )
+    geom_slot = sql.SQL(translate_expr("ST_GeomFromText(%s, %s)", cx, cy, "to_projected"))
     insert_cols_with_geom = insert_cols + [sql.Identifier("geom")]
     placeholders = [sql.SQL("%s")] * len(insert_cols) + [geom_slot]
 
@@ -437,7 +424,7 @@ def create_table_with_geometry(
         # geom params: wkt + srid (cx/cy are verbatim in SQL, not bound)
         coerced_rows.append(data_part + (wkt, int(srid)))
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if replace_table:

@@ -41,6 +41,15 @@ def parse_connection_string(cstring: str) -> dict:
     }
 
 
+def connect(cstring: str):
+    """Open a psycopg2 connection from a CString."""
+    p = parse_connection_string(cstring)
+    return psycopg2.connect(
+        host=p["host"], port=p["port"], dbname=p["dbname"],
+        user=p["user"], password=p["password"], connect_timeout=5,
+    )
+
+
 def test_connection(cstring: str) -> tuple[bool, str]:
     """Returns (True, 'Connection successful') or (False, error_message)."""
     try:

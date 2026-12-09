@@ -3,21 +3,9 @@ import psycopg2.extras
 import psycopg2.sql
 from typing import Optional, List, Tuple, Union
 
-from .connection import parse_connection_string
-from ..utils.correction import validate_offset, translate_expr
-
-
-def _get_connection(cstring: str):
-    """Create a psycopg2 connection from CString."""
-    conn_params = parse_connection_string(cstring)
-    return psycopg2.connect(
-        host=conn_params["host"],
-        port=conn_params["port"],
-        dbname=conn_params["dbname"],
-        user=conn_params["user"],
-        password=conn_params["password"],
-        connect_timeout=5,
-    )
+from .connection import connect
+from .query import _quote_literal
+from ..utils.correction import translate_expr
 
 
 def detect_geometry_columns(cstring: str, schema: str, table: str,
@@ -34,7 +22,7 @@ def detect_geometry_columns(cstring: str, schema: str, table: str,
         table=psycopg2.sql.Literal(table),
     )
     try:
-        conn = _get_connection(cstring)
+        conn = connect(cstring)
         try:
             with conn.cursor() as cur:
                 if sql_log is not None:
@@ -72,7 +60,7 @@ def detect_primary_key(cstring: str, schema: str, table: str,
         table=psycopg2.sql.Literal(table),
     )
     try:
-        conn = _get_connection(cstring)
+        conn = connect(cstring)
         try:
             with conn.cursor() as cur:
                 if sql_log is not None:
@@ -100,7 +88,7 @@ def detect_first_column(cstring: str, schema: str, table: str,
         table=psycopg2.sql.Literal(table),
     )
     try:
-        conn = _get_connection(cstring)
+        conn = connect(cstring)
         try:
             with conn.cursor() as cur:
                 if sql_log is not None:
@@ -116,9 +104,7 @@ def detect_first_column(cstring: str, schema: str, table: str,
 
 def _build_geometry_expr(geom_col: str, cx: str, cy: str, srid: int) -> str:
     """Build the geometry expression with coordinate correction for read path."""
-    cx = validate_offset(cx)
-    cy = validate_offset(cy)
-    return f"ST_AsText(ST_Translate({geom_col}, -{cx}, -{cy}))"
+    return f"ST_AsText({translate_expr(geom_col, cx, cy, 'to_local')})"
 
 
 def _build_spatial_filter_expr(geom_col: str, filter_wkts: List[str], cx: str, cy: str, srid: int, func: int) -> str:
@@ -126,20 +112,13 @@ def _build_spatial_filter_expr(geom_col: str, filter_wkts: List[str], cx: str, c
     All WKTs are unioned into a single mask via ST_Union(ARRAY[...]).
     func=0 -> ST_Intersects(geom_col, combined), else -> ST_Contains(combined, geom_col).
     The combined filter geometry (already local) is pushed to projected CRS with +cx, +cy."""
-    cx = validate_offset(cx)
-    cy = validate_offset(cy)
     geom_parts = ", ".join(
         f"ST_GeomFromText({_quote_literal(w)}, {srid})" for w in filter_wkts
     )
-    combined = f"ST_Translate(ST_Union(ARRAY[{geom_parts}]), {cx}, {cy})"
+    combined = translate_expr(f"ST_Union(ARRAY[{geom_parts}])", cx, cy, "to_projected")
     if func == 0:
         return f"ST_Intersects({geom_col}, {combined})"
     return f"ST_Contains({combined}, {geom_col})"
-
-
-def _quote_literal(value: str) -> str:
-    """Escape a value for safe embedding as a SQL string literal."""
-    return "'" + str(value).replace("'", "''") + "'"
 
 
 def get_geometries(
@@ -182,7 +161,7 @@ def get_geometries(
         {order_by}
     """.strip()
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if sql_log is not None:
@@ -240,7 +219,7 @@ def get_geometries_with_spatial_filter(
         {order_by}
     """.strip()
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if sql_log is not None:
@@ -297,7 +276,7 @@ def get_values_with_spatial_filter(
         {order_by}
     """.strip()
 
-    conn = _get_connection(cstring)
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if sql_log is not None:

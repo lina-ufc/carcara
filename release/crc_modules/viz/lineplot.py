@@ -30,6 +30,12 @@ x_series / y_series: each is either
 
 from __future__ import annotations
 
+from ._axes import (
+    label_positions as _label_positions,
+    range_with_margin as _range_with_margin,
+    format_number as _fmt,
+)
+
 
 # ---------------------------------------------------------------------------
 # Internal helpers
@@ -69,35 +75,6 @@ def _parse_series(data) -> list:
             return [cleaned] if cleaned else []
         except (TypeError, ValueError):
             return []
-
-
-def _label_positions(min_val: float, max_val: float, num_labels: int) -> list:
-    if num_labels <= 0:
-        return []
-    if num_labels == 1:
-        return [(min_val + max_val) / 2.0]
-    step = (max_val - min_val) / float(num_labels - 1)
-    return [min_val + i * step for i in range(num_labels)]
-
-
-def _range_with_margin(data: list, margin_percent: float = 0.0):
-    """Return (min_display, max_display, range_display) with optional margin."""
-    d_min = min(data)
-    d_max = max(data)
-    if d_min == d_max:
-        d_min -= 0.5
-        d_max += 0.5
-    d_range = d_max - d_min
-    margin_val = margin_percent * d_range / 100.0
-    min_disp = d_min - margin_val
-    max_disp = d_max
-    rng = max_disp - min_disp
-    return min_disp, max_disp, rng
-
-
-def _fmt(value: float, decimals: int) -> str:
-    fmt = "{{:.{}f}}".format(decimals)
-    return fmt.format(value)
 
 
 # ---------------------------------------------------------------------------

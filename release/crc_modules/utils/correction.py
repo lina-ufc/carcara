@@ -43,7 +43,7 @@ def find_correction_parameters(
     # Import here to avoid circular import at module level (spatial_query imports
     # validate_offset/translate_expr from this module at the top level).
     from ..db.spatial_query import detect_geometry_column
-    from ..db.connection import parse_connection_string
+    from ..db.connection import connect
 
     geom_col = detect_geometry_column(cstring, schema, table)
     if not geom_col:
@@ -83,15 +83,7 @@ def find_correction_parameters(
         )
         params = None
 
-    conn_params = parse_connection_string(cstring)
-    conn = psycopg2.connect(
-        host=conn_params["host"],
-        port=conn_params["port"],
-        dbname=conn_params["dbname"],
-        user=conn_params["user"],
-        password=conn_params["password"],
-        connect_timeout=5,
-    )
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             if params:

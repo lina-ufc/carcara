@@ -95,3 +95,13 @@ def test_parse_connection_string_defaults():
     assert params["dbname"] == "test"
     assert params["user"] == ""
     assert params["password"] == ""
+
+def test_connect_passes_parsed_kwargs():
+    from crc_modules.db.connection import connect
+    with patch("crc_modules.db.connection.psycopg2.connect") as mock_connect:
+        conn = connect("host=h port=5433 dbname=d user=u password=" + "cHc=")
+        assert conn is mock_connect.return_value
+        mock_connect.assert_called_once_with(
+            host="h", port=5433, dbname="d", user="u", password="pw",
+            connect_timeout=5,
+        )
