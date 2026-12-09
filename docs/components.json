@@ -2199,8 +2199,8 @@
       "nickname": "QC",
       "subcategory": "02.Queries",
       "exposure": 2,
-      "componentVersion": "0.5-01",
-      "date": "2026-06-17",
+      "componentVersion": "0.5-02",
+      "date": "2026-12-09",
       "sdk": false,
       "description": {
         "en": "Lists all columns and their types in a specified table.",
@@ -2219,8 +2219,8 @@
           "access": "item",
           "optional": true,
           "description": {
-            "en": "Connection string with plain-text password (libpq format)",
-            "pt": "String de conexão com a senha em texto simples (formato libpq)."
+            "en": "Connection string with encoded (not encrypted) password (libpq format)",
+            "pt": "String de conexão com a senha codificada (não criptografada) (formato libpq)."
           }
         },
         {
@@ -2294,8 +2294,8 @@
       "nickname": "QS",
       "subcategory": "02.Queries",
       "exposure": 2,
-      "componentVersion": "0.5-01",
-      "date": "2026-06-17",
+      "componentVersion": "0.5-02",
+      "date": "2026-12-09",
       "sdk": false,
       "description": {
         "en": "Lists all non-system schemas in a PostGIS database.",
@@ -2314,8 +2314,8 @@
           "access": "item",
           "optional": true,
           "description": {
-            "en": "Connection string with plain-text password (libpq format)",
-            "pt": "String de conexão com a senha em texto simples (formato libpq)."
+            "en": "Connection string with encoded (not encrypted) password (libpq format)",
+            "pt": "String de conexão com a senha codificada (não criptografada) (formato libpq)."
           }
         },
         {
@@ -2360,8 +2360,8 @@
       "nickname": "QT",
       "subcategory": "02.Queries",
       "exposure": 2,
-      "componentVersion": "0.5-01",
-      "date": "2026-06-17",
+      "componentVersion": "0.5-02",
+      "date": "2026-12-09",
       "sdk": false,
       "description": {
         "en": "Lists all tables in a specified schema.",
@@ -2380,8 +2380,8 @@
           "access": "item",
           "optional": true,
           "description": {
-            "en": "Connection string with plain-text password (libpq format)",
-            "pt": "String de conexão com a senha em texto simples (formato libpq)."
+            "en": "Connection string with encoded (not encrypted) password (libpq format)",
+            "pt": "String de conexão com a senha codificada (não criptografada) (formato libpq)."
           }
         },
         {

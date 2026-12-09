@@ -174,7 +174,7 @@ Database communication components for reading and writing geometry and attribute
 
 | Input | Nickname | Type | Access | Description |
 |---|---|---|---|---|
-| CString | cs | str | item | Connection string with plain-text password (libpq format) |
+| CString | cs | str | item | Connection string with encoded (not encrypted) password (libpq format) |
 | CToggle | tog | bool | item | Set True to execute |
 
 **Outputs**
@@ -195,7 +195,7 @@ Database communication components for reading and writing geometry and attribute
 
 | Input | Nickname | Type | Access | Description |
 |---|---|---|---|---|
-| CString | cs | str | item | Connection string with plain-text password (libpq format) |
+| CString | cs | str | item | Connection string with encoded (not encrypted) password (libpq format) |
 | CToggle | tog | bool | item | Set True to execute |
 | schema | sch | str | item | Schema name |
 
@@ -217,7 +217,7 @@ Database communication components for reading and writing geometry and attribute
 
 | Input | Nickname | Type | Access | Description |
 |---|---|---|---|---|
-| CString | cs | str | item | Connection string with plain-text password (libpq format) |
+| CString | cs | str | item | Connection string with encoded (not encrypted) password (libpq format) |
 | CToggle | tog | bool | item | Set True to execute |
 | schema | sch | str | item | Schema name |
 | table | tbl | str | item | Table name |

@@ -6,8 +6,8 @@
   "description": "Lists all non-system schemas in a PostGIS database.",
   "description_pt": "Lista todos os schemas que não são do sistema em um banco de dados PostGIS.",
   "exposure": 2,
-  "componentVersion": "0.5-01",
-  "date": "2026-06-17",
+  "componentVersion": "0.5-02",
+  "date": "2026-12-09",
   "instanceGuid": "d4e5f6a7-b8c9-0123-defa-456789012345",
   "ghpython": {
     "isAdvancedMode": false,
@@ -17,8 +17,8 @@
       {
         "name": "CString",
         "nickname": "cs",
-        "description": "Connection string with plain-text password (libpq format)",
-        "description_pt": "String de conexão com a senha em texto simples (formato libpq).",
+        "description": "Connection string with encoded (not encrypted) password (libpq format)",
+        "description_pt": "String de conexão com a senha codificada (não criptografada) (formato libpq).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
