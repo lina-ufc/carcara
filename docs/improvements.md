@@ -43,3 +43,30 @@ helper, shared dataviz axis helpers) shipped in `77c4eeb`.
   document. The contract between them (fragment shape, canvas size, ordering) is implicit.
 - **Fix:** document the fragment contract in `svg/export.py` and test one end-to-end assembly.
 - **When:** when a new exporter is added.
+
+## 5. Negative false origin breaks the read SQL (bug, untested)
+
+- **What:** `utils/correction.translate_expr` builds `ST_Translate(<geom>, -{cx}, -{cy})`. A negative
+  `Cx`/`Cy` (accepted by `validate_offset`, regex `^-?\d+(\.\d+)?$`) yields `--550000`, which
+  PostgreSQL reads as a comment start, so the rest of the line is dropped.
+- **When it matters:** data in a geographic CRS west of Greenwich or south of the Equator
+  (e.g. SRID 4326 in Brazil). UTM eastings/northings are positive, so the course data are not hit.
+- **Fix:** emit `-({cx})` / `-({cy})` (or `ST_Translate(g, -1 * cx, …)`), plus a test with a negative
+  offset in both directions.
+- **When:** next carcara change; one line + one test.
+
+## 6. Spec and code disagree (doc fixes)
+
+- `CLAUDE.md` says geometry columns are detected through the PostGIS `geometry_columns` view; the code
+  uses `information_schema.columns` with `udt_name IN ('geometry','geography')`
+  (`db/spatial_query.py` `detect_geometry_columns`).
+- `CLAUDE.md` documents `filter_wkt: str` and `sql_filter` for the spatial filters; the code takes
+  `filter_wkts: List[str]` and `func`, and has no `sql_filter`. `CRC_ValuesWithSpatialFilter/code.py`
+  still calls input 8 "sqlFilter" in a comment.
+- `CLAUDE.md` says `CRC_SRID.ghuser` ships in `release/userobjects/`; it is not there (32 files, all
+  from bundles).
+- `CRC_QueryValues` description says "a single column"; the code accepts a comma-separated list.
+- `db/query.py` `_query_values_sql` (with its `limit`) is dead code.
+- The detect helpers swallow every exception and return `[]`/`None`, against the "raise on failure"
+  contract: a dropped connection reads as "no geometry column".
+- **When:** next docs pass; the `QueryValues` description change needs a version bump and rebuild.
