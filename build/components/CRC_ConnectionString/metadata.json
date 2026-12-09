@@ -3,11 +3,11 @@
   "nickname": "ConnStr",
   "category": "Carcara",
   "subcategory": "03.Utilities",
-  "description": "Builds a libpq connection string (CString) with plain-text password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
-  "description_pt": "Monta uma string de conexão libpq (CString) com a senha em texto simples. Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas.",
+  "description": "Builds a libpq connection string (CString) with encoded (not encrypted) password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
+  "description_pt": "Monta uma string de conexão libpq (CString) com a senha codificada (não criptografada). Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas.",
   "exposure": 2,
-  "componentVersion": "0.5-01",
-  "date": "2026-06-17",
+  "componentVersion": "0.5-02",
+  "date": "2026-12-09",
   "instanceGuid": "b2c3d4e5-f6a7-8901-bcde-f23456789012",
   "ghpython": {
     "isAdvancedMode": false,
@@ -19,7 +19,7 @@
       { "name": "CToggle", "nickname": "tog", "description": "Set True to open the credentials dialog and test the connection", "description_pt": "Defina True para abrir o diálogo de credenciais e testar a conexão.", "typeHintID": "bool", "scriptParamAccess": "item" }
     ],
     "outputParameters": [
-      { "name": "CString", "description": "Connection string with plain-text password (libpq format). Feed into downstream DB components.", "description_pt": "String de conexão com a senha em texto simples (formato libpq). Alimente com ela os demais componentes de banco de dados." },
+      { "name": "CString", "description": "Connection string with encoded (not encrypted) password (libpq format). Feed into downstream DB components.", "description_pt": "String de conexão com a senha codificada (não criptografada) (formato libpq). Alimente com ela os demais componentes de banco de dados." },
       { "name": "ok", "description": "True if the connection test succeeded", "description_pt": "True se o teste de conexão foi bem-sucedido." },
       { "name": "report", "description": "Status message", "description_pt": "Mensagem de status." }
     ]
