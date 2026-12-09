@@ -464,8 +464,9 @@ and no Rhino-side credential store — the credential travels on the wire as the
 did.
 
 > Security tradeoff (accepted): the encoded password lives inside `CString`, so it can appear
-> on the canvas and would be serialized into a saved `.gh`. Encoding is obfuscation, **not**
-> encryption. Mitigation: `.gitignore` excludes `*.gh` and test scripts; never commit a `.gh`
+> on the canvas. A saved `.gh` does not store it (outputs are recomputed and the dialog asks
+> again), unless the user internalises it or copies it into a Panel. Encoding is obfuscation,
+> **not** encryption. Mitigation: `.gitignore` excludes `*.gh` and test scripts; never commit a `.gh`
 > that contains a live `CString`. If stronger isolation is needed later, reintroduce a
 > sticky-backed handle — but the default, per project decision, is the CString wire.
 
