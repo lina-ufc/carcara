@@ -6,8 +6,8 @@
   "description": "Lists all columns and their types in a specified table.",
   "description_pt": "Lista todas as colunas de uma tabela e os seus tipos.",
   "exposure": 2,
-  "componentVersion": "0.5-01",
-  "date": "2026-06-17",
+  "componentVersion": "0.5-02",
+  "date": "2026-12-09",
   "instanceGuid": "f6a7b8c9-d0e1-2345-fabc-678901234567",
   "ghpython": {
     "isAdvancedMode": false,
@@ -17,8 +17,8 @@
       {
         "name": "CString",
         "nickname": "cs",
-        "description": "Connection string with plain-text password (libpq format)",
-        "description_pt": "String de conexão com a senha em texto simples (formato libpq).",
+        "description": "Connection string with encoded (not encrypted) password (libpq format)",
+        "description_pt": "String de conexão com a senha codificada (não criptografada) (formato libpq).",
         "typeHintID": "str",
         "scriptParamAccess": "item"
       },
