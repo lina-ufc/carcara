@@ -285,3 +285,51 @@ def test_find_correction_raises_when_no_geometry_column(mock_connect):
 
     # Only one connect call — centroid query must NOT be issued
     assert mock_connect.call_count == 1
+
+
+# ---------------------------------------------------------------------------
+# Negative false origin (bug: "-{cx}" with cx="-38.5" gave "--38.5", a SQL comment)
+# ---------------------------------------------------------------------------
+
+def test_translate_expr_to_local_negative_offsets_flip_sign():
+    expr = translate_expr("g", "-38.5", "-3.7", "to_local")
+    assert expr == "ST_Translate(g, 38.5, 3.7)"
+    assert "--" not in expr
+
+
+def test_translate_expr_to_local_mixed_signs():
+    assert translate_expr("g", "-38.5", "9580000", "to_local") == "ST_Translate(g, 38.5, -9580000)"
+
+
+def test_translate_expr_to_local_negative_zero():
+    assert translate_expr("g", "-0", "0", "to_local") == "ST_Translate(g, 0, -0)"
+
+
+def test_translate_expr_to_projected_negative_offsets_verbatim():
+    assert translate_expr("g", "-38.5", "-3.7", "to_projected") == "ST_Translate(g, -38.5, -3.7)"
+
+
+# ---------------------------------------------------------------------------
+# Live PostGIS check (skipped unless CARCARA_TEST_PG holds a libpq DSN of a
+# database with PostGIS; read-only SELECTs, nothing is written)
+# ---------------------------------------------------------------------------
+
+_LIVE_DSN = __import__("os").environ.get("CARCARA_TEST_PG")
+
+
+@pytest.mark.skipif(not _LIVE_DSN, reason="set CARCARA_TEST_PG to a PostGIS DSN to run")
+@pytest.mark.parametrize("cx, cy, x, y", [
+    ("550000", "9580000", "550010", "9580020"),   # UTM, positive origin
+    ("-38.5", "-3.7", "-38.52", "-3.73"),         # lon/lat in Brazil, negative origin
+    ("-38.5", "9580000", "-38.52", "9580020"),    # mixed signs
+])
+def test_live_read_then_write_round_trip(cx, cy, x, y):
+    import psycopg2 as pg
+    src = f"ST_GeomFromText('POINT({x} {y})', 4326)"
+    local = translate_expr(src, cx, cy, "to_local")
+    back = translate_expr(local, cx, cy, "to_projected")
+    with pg.connect(_LIVE_DSN) as conn, conn.cursor() as cur:
+        cur.execute(f"SELECT ST_X({local}), ST_Y({local}), ST_X({back}), ST_Y({back}), ST_X({src}), ST_Y({src})")
+        lx, ly, bx, by, sx, sy = cur.fetchone()
+    assert abs(lx - (sx - float(cx))) < 1e-9 and abs(ly - (sy - float(cy))) < 1e-9  # test-side check only
+    assert abs(bx - sx) < 1e-9 and abs(by - sy) < 1e-9

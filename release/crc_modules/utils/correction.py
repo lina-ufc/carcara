@@ -10,6 +10,13 @@ def validate_offset(value: str) -> str:
     return value
 
 
+def _negate(value: str) -> str:
+    """Flip the sign of a validated numeric literal as text (never float()).
+    '-38.5' -> '38.5', '550000' -> '-550000'. Prefixing '-' to a negative value
+    would give '--38.5', which PostgreSQL parses as a line comment."""
+    return value[1:] if value.startswith("-") else "-" + value
+
+
 def translate_expr(geom_sql: str, cx: str, cy: str, direction: str) -> str:
     """Wrap SQL geometry expression in ST_Translate.
     direction='to_local'     -> ST_Translate(<geom_sql>, -cx, -cy)   (read)
@@ -18,7 +25,7 @@ def translate_expr(geom_sql: str, cx: str, cy: str, direction: str) -> str:
     cx = validate_offset(cx)
     cy = validate_offset(cy)
     if direction == "to_local":
-        return f"ST_Translate({geom_sql}, -{cx}, -{cy})"
+        return f"ST_Translate({geom_sql}, {_negate(cx)}, {_negate(cy)})"
     elif direction == "to_projected":
         return f"ST_Translate({geom_sql}, {cx}, {cy})"
     raise ValueError(f"Unknown direction: {direction}")

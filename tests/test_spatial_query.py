@@ -740,3 +740,17 @@ class TestOrderByFirstColumnFallback:
 
         assert any('ORDER BY "geomid"' in s for s in captured), \
             f'Expected ORDER BY "geomid" in SQL: {captured}'
+
+
+def test_read_path_negative_offsets_have_no_sql_comment():
+    """Regression: cx='-38.5' used to produce '--38.5', which PostgreSQL reads as a comment."""
+    cstring = "host=localhost port=5432 dbname=db user=u password=pw"
+    mock_gc, captured = make_spatial_query_mocks()
+    with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
+         patch("crc_modules.db.connection.parse_connection_string",
+               return_value={"host": "localhost", "port": 5432,
+                             "dbname": "db", "user": "u", "password": "pw"}):
+        get_geometries(cstring, "public", "t", cx="-38.5", cy="-3.7")
+    sql_str = " ".join(captured)
+    assert "--" not in sql_str, sql_str
+    assert "ST_Translate" in sql_str and "38.5, 3.7)" in sql_str, sql_str
