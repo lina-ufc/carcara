@@ -35,6 +35,9 @@ def _component(d):
     icon = d / "icon.png"
     if not icon.is_file():
         raise FileNotFoundError(f"{d.name}: missing icon.png")
+    svg = d / "icon.svg"
+    if not svg.is_file():
+        raise FileNotFoundError(f"{d.name}: missing icon.svg")
     gh = meta.get("ghpython", {})
     code = (d / "code.py").read_text(encoding="utf-8")
     return {
@@ -48,6 +51,7 @@ def _component(d):
         "sdk": bool(gh.get("isAdvancedMode", False)),
         "description": _desc(meta),
         "icon": "data:image/png;base64," + base64.b64encode(icon.read_bytes()).decode("ascii"),
+        "iconSvg": svg.read_text(encoding="utf-8").strip(),
         "modules": sorted(set(IMPORT_RE.findall(code))),
         "inputs": [_input(p) for p in gh.get("inputParameters", [])],
         "outputs": [{"name": p["name"], "description": _desc(p)}
