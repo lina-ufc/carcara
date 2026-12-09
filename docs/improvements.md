@@ -5,7 +5,7 @@ it waits, and when to pick it up. Remove an entry when it ships (cite the commit
 
 Source: pattern review of 2026-12-09 (Facade, Adapter, Decorator, Humble Object). Items 1–4 of
 that review (single `translate_expr` for the false-origin shift, single `connect`, single quoting
-helper, shared dataviz axis helpers) shipped in `77c4eeb`.
+helper, shared dataviz axis helpers) shipped in `77c4eeb`. The negative false-origin bug found while writing the site essay was fixed in `f765f2a`.
 
 ## 1. Shared Grasshopper input helpers
 
@@ -44,18 +44,7 @@ helper, shared dataviz axis helpers) shipped in `77c4eeb`.
 - **Fix:** document the fragment contract in `svg/export.py` and test one end-to-end assembly.
 - **When:** when a new exporter is added.
 
-## 5. Negative false origin breaks the read SQL (bug, untested)
-
-- **What:** `utils/correction.translate_expr` builds `ST_Translate(<geom>, -{cx}, -{cy})`. A negative
-  `Cx`/`Cy` (accepted by `validate_offset`, regex `^-?\d+(\.\d+)?$`) yields `--550000`, which
-  PostgreSQL reads as a comment start, so the rest of the line is dropped.
-- **When it matters:** data in a geographic CRS west of Greenwich or south of the Equator
-  (e.g. SRID 4326 in Brazil). UTM eastings/northings are positive, so the course data are not hit.
-- **Fix:** emit `-({cx})` / `-({cy})` (or `ST_Translate(g, -1 * cx, …)`), plus a test with a negative
-  offset in both directions.
-- **When:** next carcara change; one line + one test.
-
-## 6. Spec and code disagree (doc fixes)
+## 5. Spec and code disagree (doc fixes)
 
 - `CLAUDE.md` says geometry columns are detected through the PostGIS `geometry_columns` view; the code
   uses `information_schema.columns` with `udt_name IN ('geometry','geography')`
