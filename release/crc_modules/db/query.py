@@ -2,7 +2,7 @@ import psycopg2
 import psycopg2.extras
 from typing import Optional
 
-from .connection import parse_connection_string
+from .connection import connect
 
 
 def _quote_literal(value: str) -> str:
@@ -23,15 +23,7 @@ def run_query(cstring: str, sql: str) -> tuple[list, list]:
       columns : list of column name strings
     Raises psycopg2.Error on failure.
     """
-    conn_params = parse_connection_string(cstring)
-    conn = psycopg2.connect(
-        host=conn_params["host"],
-        port=conn_params["port"],
-        dbname=conn_params["dbname"],
-        user=conn_params["user"],
-        password=conn_params["password"],
-        connect_timeout=5,
-    )
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             cur.execute(sql)
@@ -48,15 +40,7 @@ def run_command(cstring: str, sql: str) -> int:
     Returns number of affected rows.
     Raises psycopg2.Error on failure.
     """
-    conn_params = parse_connection_string(cstring)
-    conn = psycopg2.connect(
-        host=conn_params["host"],
-        port=conn_params["port"],
-        dbname=conn_params["dbname"],
-        user=conn_params["user"],
-        password=conn_params["password"],
-        connect_timeout=5,
-    )
+    conn = connect(cstring)
     try:
         with conn.cursor() as cur:
             cur.execute(sql)

@@ -254,7 +254,7 @@ class TestGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, _ = make_spatial_query_mocks(geo_col="geom", pk_col="gid")
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "buildings")
@@ -268,7 +268,7 @@ class TestGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries(cstring, "public", "t")
@@ -282,7 +282,7 @@ class TestGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries(cstring, "public", "t", cx="500000", cy="9500000")
@@ -300,7 +300,7 @@ class TestGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries(cstring, "s", "t", cx="500000", cy="9500000")
@@ -317,7 +317,7 @@ class TestGetGeometries:
                                                      first_col=None,
                                                      query_rows=[("POINT (0 0)", None)])
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "no_pk_table")
@@ -330,7 +330,7 @@ class TestGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks(geo_col="geom", pk_col="gid")
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "with_pk_table")
@@ -347,7 +347,7 @@ class TestGetGeometriesWithSpatialFilter:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries_with_spatial_filter(
@@ -361,7 +361,7 @@ class TestGetGeometriesWithSpatialFilter:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries_with_spatial_filter(
@@ -379,7 +379,7 @@ class TestGetGeometriesWithSpatialFilter:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries_with_spatial_filter(
@@ -402,7 +402,7 @@ class TestGetGeometriesWithSpatialFilter:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         mock_gc, captured = make_spatial_query_mocks()
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries_with_spatial_filter(
@@ -427,7 +427,7 @@ class TestGetGeometriesWithSpatialFilter:
         wkt1 = "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"
         wkt2 = "POLYGON ((10 10, 11 10, 11 11, 10 11, 10 10))"
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_geometries_with_spatial_filter(
@@ -459,7 +459,7 @@ class TestGetValuesWithSpatialFilter:
             query_cols=["name", "pk"]
         )
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             values, pks = get_values_with_spatial_filter(
@@ -478,7 +478,7 @@ class TestGetValuesWithSpatialFilter:
             query_cols=["name", "gid"]
         )
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_values_with_spatial_filter(
@@ -499,7 +499,7 @@ class TestGetValuesWithSpatialFilter:
             query_cols=["name", "gid"]
         )
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             values, pks = get_values_with_spatial_filter(
@@ -521,7 +521,7 @@ class TestGetValuesWithSpatialFilter:
             query_cols=["name", "gid"]
         )
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string"
+             patch("crc_modules.db.connection.parse_connection_string"
                    , return_value={"host": "localhost", "port": 5432,
                                   "dbname": "db", "user": "u", "password": "pw"}):
             get_values_with_spatial_filter(
@@ -640,7 +640,7 @@ class TestSqlLogGetGeometries:
         log = []
         with patch("crc_modules.db.spatial_query.psycopg2.connect",
                    side_effect=self._make_3call_side_effect()), \
-             patch("crc_modules.db.spatial_query.parse_connection_string",
+             patch("crc_modules.db.connection.parse_connection_string",
                    return_value={"host": "localhost", "port": 5432,
                                  "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "buildings", sql_log=log)
@@ -657,7 +657,7 @@ class TestSqlLogGetGeometries:
         cstring = "host=localhost port=5432 dbname=db user=u password=pw"
         with patch("crc_modules.db.spatial_query.psycopg2.connect",
                    side_effect=self._make_3call_side_effect()), \
-             patch("crc_modules.db.spatial_query.parse_connection_string",
+             patch("crc_modules.db.connection.parse_connection_string",
                    return_value={"host": "localhost", "port": 5432,
                                  "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "buildings")
@@ -702,7 +702,7 @@ class TestOrderByFirstColumnFallback:
             geo_col="geom", pk_col=None, first_col="geomid",
             query_rows=[("POINT (0 0)", None)])
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string",
+             patch("crc_modules.db.connection.parse_connection_string",
                    return_value={"host": "localhost", "port": 5432,
                                  "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries(cstring, "public", "t")
@@ -716,7 +716,7 @@ class TestOrderByFirstColumnFallback:
             geo_col="geom", pk_col=None, first_col="geomid",
             query_rows=[("POINT (0 0)", None)])
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string",
+             patch("crc_modules.db.connection.parse_connection_string",
                    return_value={"host": "localhost", "port": 5432,
                                  "dbname": "db", "user": "u", "password": "pw"}):
             wkt, pk = get_geometries_with_spatial_filter(
@@ -731,7 +731,7 @@ class TestOrderByFirstColumnFallback:
             geo_col="geom", pk_col=None, first_col="geomid",
             query_rows=[("val", None)])
         with patch("crc_modules.db.spatial_query.psycopg2.connect", mock_gc), \
-             patch("crc_modules.db.spatial_query.parse_connection_string",
+             patch("crc_modules.db.connection.parse_connection_string",
                    return_value={"host": "localhost", "port": 5432,
                                  "dbname": "db", "user": "u", "password": "pw"}):
             values, pk = get_values_with_spatial_filter(

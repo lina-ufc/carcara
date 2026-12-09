@@ -24,6 +24,8 @@ Canvas is passed as a plain tuple (origin_x, origin_y, width, height).
 
 from __future__ import annotations
 
+from ._axes import label_positions as _label_positions, format_number as _fmt
+
 
 # ---------------------------------------------------------------------------
 # Internal helpers
@@ -51,21 +53,6 @@ def _histogram_bins(data: list, num_bins: int):
         counts[idx] += 1
 
     return bin_edges, counts
-
-
-def _label_positions(min_val: float, max_val: float, num_labels: int) -> list:
-    """Return num_labels evenly spaced values between min_val and max_val."""
-    if num_labels <= 0:
-        return []
-    if num_labels == 1:
-        return [(min_val + max_val) / 2.0]
-    step = (max_val - min_val) / float(num_labels - 1)
-    return [min_val + i * step for i in range(num_labels)]
-
-
-def _fmt(value: float, decimals: int) -> str:
-    fmt = "{{:.{}f}}".format(decimals)
-    return fmt.format(value)
 
 
 # ---------------------------------------------------------------------------

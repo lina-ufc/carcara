@@ -51,7 +51,7 @@ def test_create_table_basic():
     conn, cur = _make_mock_conn()
     cur.rowcount = -1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table
         result = create_table("fake_cs", "myschema", "mytable", [("name", "TEXT"), ("area", "double precision")])
@@ -71,7 +71,7 @@ def test_create_table_with_geometry():
     conn, cur = _make_mock_conn()
     cur.rowcount = -1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table
         create_table("fake_cs", "myschema", "mytable", [("name", "TEXT")],
@@ -88,7 +88,7 @@ def test_create_table_replace_drops_first():
     conn, cur = _make_mock_conn()
     cur.rowcount = -1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table
         create_table("fake_cs", "myschema", "mytable", [("name", "TEXT")], replace_table=True)
@@ -104,7 +104,7 @@ def test_insert_geometries_cx_cy_verbatim():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_geometries
         insert_geometries("fake_cs", "myschema", "mytable", "geom",
@@ -122,7 +122,7 @@ def test_insert_geometries_zero_offset():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_geometries
         insert_geometries("fake_cs", "myschema", "mytable", "geom",
@@ -137,7 +137,7 @@ def test_insert_with_attribute_columns():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_geometries
         insert_geometries("fake_cs", "myschema", "mytable", "geom",
@@ -156,7 +156,7 @@ def test_insert_propagates_db_error():
     import psycopg2 as pg2
     with patch("crc_modules.db.writer.psycopg2.connect",
                side_effect=pg2.OperationalError("fail")), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_geometries
         with pytest.raises(pg2.OperationalError, match="fail"):
@@ -240,7 +240,7 @@ def test_insert_rows_executemany_called():
     conn, cur = _make_mock_conn()
     cur.rowcount = 2
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_rows
         result = insert_rows("fake_cs", "myschema", "mytable",
@@ -260,7 +260,7 @@ def test_insert_rows_identifiers_quoted():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import insert_rows
         insert_rows("fake_cs", "s", "t", ["my col"], [("val",)])
@@ -286,7 +286,7 @@ def test_create_table_with_data_id_values_given():
     conn, cur = _make_mock_conn()
     cur.rowcount = 2
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_data
         create_table_with_data(
@@ -315,7 +315,7 @@ def test_create_table_with_data_no_id_values_identity():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_data
         create_table_with_data(
@@ -338,7 +338,7 @@ def test_create_table_with_data_replace_table_drops_first():
     conn, cur = _make_mock_conn()
     cur.rowcount = 0
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_data
         create_table_with_data(
@@ -360,7 +360,7 @@ def test_create_table_with_data_row_length_mismatch_raises():
     conn, cur = _make_mock_conn()
     cur.rowcount = 0
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_data
         with pytest.raises(ValueError):
@@ -380,7 +380,7 @@ def test_create_table_with_geometry_creates_geom_column():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_geometry
         create_table_with_geometry(
@@ -406,7 +406,7 @@ def test_create_table_with_geometry_insert_uses_st_translate():
     conn, cur = _make_mock_conn()
     cur.rowcount = 1
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_geometry
         create_table_with_geometry(
@@ -436,7 +436,7 @@ def test_create_table_with_geometry_values_coerced():
     conn, cur = _make_mock_conn()
     cur.rowcount = 2
     with patch("crc_modules.db.writer.psycopg2.connect", return_value=conn), \
-         patch("crc_modules.db.writer.parse_connection_string",
+         patch("crc_modules.db.connection.parse_connection_string",
                return_value={"host": "h", "port": 5432, "dbname": "db", "user": "u", "password": "pw"}):
         from crc_modules.db.writer import create_table_with_geometry
         create_table_with_geometry(
