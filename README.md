@@ -46,7 +46,7 @@ Three design decisions cut across all subcategories:
 > **Prerequisites:** Rhino 8 (Windows 10/11 or macOS) and an active internet connection during installation. No git, no pip, no manual file copying.
 
 **1. Download the installer**
-[**`carcara_setup_rev00.gh`**](https://github.com/eugeniomoreira-iaud/carcara/raw/master/build/installer/carcara_setup_rev00.gh) — a small Grasshopper definition that bootstraps the whole plugin.
+[**`carcara_setup_rev00.gh`**](https://github.com/lina-ufc/carcara/raw/master/build/installer/carcara_setup_rev00.gh) — a small Grasshopper definition that bootstraps the whole plugin.
 
 **2. Run it**
 Drag `carcara_setup_rev00.gh` onto the Grasshopper canvas. Set the `install` Boolean Toggle to **True**. The installer downloads the latest release, copies `release/` → `UserObjects/carcara/`, version-checks against the installed `version.txt`, keeps a timestamped backup, and rolls back automatically on failure. Third-party Python dependencies (`psycopg2`, `shapely`) install automatically on first use via Rhino 8's `# r:` package directive.

@@ -15,7 +15,7 @@ PNG = bytes.fromhex(
 )
 
 
-def make_bundle(root, name, meta=None, code="", icon=True, encoding="utf-8"):
+def make_bundle(root, name, meta=None, code="", icon=True, encoding="utf-8", svg=True):
     d = root / name
     d.mkdir(parents=True)
     base = {
@@ -33,6 +33,8 @@ def make_bundle(root, name, meta=None, code="", icon=True, encoding="utf-8"):
     (d / "code.py").write_text(code, encoding="utf-8")
     if icon:
         (d / "icon.png").write_bytes(PNG)
+    if svg:
+        (d / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>', encoding="utf-8")
     return d
 
 
@@ -147,3 +149,20 @@ def test_all_pt_present():
     for c in data["components"]:
         for d in [c["description"]] + [p["description"] for p in c["inputs"] + c["outputs"]]:
             assert isinstance(d["pt"], str) and d["pt"].strip(), c["id"]
+
+
+def test_icon_svg_exported(tmp_path, pyproject):
+    make_bundle(tmp_path / "components", "CRC_A")
+    c = build(tmp_path, pyproject)["components"][0]
+    assert c["iconSvg"].startswith("<svg")
+
+
+def test_missing_icon_svg_raises(tmp_path, pyproject):
+    make_bundle(tmp_path / "components", "CRC_A", svg=False)
+    with pytest.raises(FileNotFoundError, match="CRC_A: missing icon.svg"):
+        build(tmp_path, pyproject)
+
+
+def test_real_bundles_have_svg_icons():
+    data = ecd.build_docs(ROOT / "build" / "components", ROOT / "pyproject.toml")
+    assert all(c["iconSvg"].lstrip().startswith("<svg") for c in data["components"])
