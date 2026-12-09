@@ -330,12 +330,12 @@
       "nickname": "ConnStr",
       "subcategory": "03.Utilities",
       "exposure": 2,
-      "componentVersion": "0.5-01",
-      "date": "2026-06-17",
+      "componentVersion": "0.5-02",
+      "date": "2026-12-09",
       "sdk": false,
       "description": {
-        "en": "Builds a libpq connection string (CString) with plain-text password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
-        "pt": "Monta uma string de conexão libpq (CString) com a senha em texto simples. Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas."
+        "en": "Builds a libpq connection string (CString) with encoded (not encrypted) password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.",
+        "pt": "Monta uma string de conexão libpq (CString) com a senha codificada (não criptografada). Abre um diálogo Eto para coletar host/usuário/senha; o banco de dados e a porta vêm das entradas do canvas."
       },
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABzElEQVR4nO2UP0hcQRDGf/fuTIhBMUZOiBJ70d4iNmkMCIJgk8omKRJBsNBC0EKwspI0trY2KVJpExFShIB/UBOwEAwYEaOekkMvnncy8j0YXzzuHUgqPxhmd/58uzu7s3CPMkjE8AfSBUloTwJF2UxXjORdxJY6QaCd1QEvgDQwD+zKb/Nu4Aj4Avx2OWVhgYZ+4KeOb/IVSMm/4Ox7wEAkt+xRXzuCC8kvF/dDtr8u7l2E48aOvdSoFJb0EXiv8QbQAXwCMrKNALMaZ1S6QIuEfP+gUwlnuoOXrkSTGl9K20mr3II9UTKr6XM3zgPtCt5X4hP5TU/rXsaAJqBWpdpRXiuw6riucS7JuXFRRAmgV/NtJRqWZXujmE3Nc1EuS3hIPBRjNOaD20rUFinRK2DK1TmQ3974Y6ALaJAtUExeegKY073kQ1I7nsdT7TQtwlPZj4EhYNw1VFaxzdIrwHdP5p9nUrIOHADVwIwu0/AIWFTnGrGhHvggbbZv4kqVeqZhk7x1DZTVSwm/Cd9of1zccISjJMJVB4FDR7Cm2loplpz9BBiN5Mb+7J6p0RrVwVvytwB92sBn9UHsz+6/fNchgsgzLZSx34OKcQWlQYiriKbEeQAAAABJRU5ErkJggg==",
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"86.25pt\" height=\"86.5615pt\" viewBox=\"0 0 86.25 86.5615\">\n<defs>\n<clipPath id=\"clip-0\">\n<path clip-rule=\"nonzero\" d=\"M 64 38 L 85.507812 38 L 85.507812 47 L 64 47 Z M 64 38 \"/>\n</clipPath>\n</defs>\n<path fill=\"none\" stroke-width=\"8\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke=\"rgb(0%, 0%, 0%)\" stroke-opacity=\"1\" stroke-miterlimit=\"10\" d=\"M 0.00000000000000168 -0.0011837 L 16.749864 -0.0011837 \" transform=\"matrix(0.991379, 0, 0, -0.991379, -0.000000000000001665, 42.908983)\"/>\n<path fill=\"none\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"miter\" stroke=\"rgb(0%, 0%, 0%)\" stroke-opacity=\"1\" stroke-miterlimit=\"10\" d=\"M -0.00163043 -0.000232609 L 5.625 -0.000232609 \" transform=\"matrix(0.991379, 0, 0, -0.991379, 44.735991, 33.366957)\"/>\n<path fill=\"none\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"miter\" stroke=\"rgb(0%, 0%, 0%)\" stroke-opacity=\"1\" stroke-miterlimit=\"10\" d=\"M -0.00163043 0.00180543 L 5.625 0.00180543 \" transform=\"matrix(0.991379, 0, 0, -0.991379, 44.735991, 52.451009)\"/>\n<g clip-path=\"url(#clip-0)\">\n<path fill=\"none\" stroke-width=\"8\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke=\"rgb(0%, 0%, 0%)\" stroke-opacity=\"1\" stroke-miterlimit=\"10\" d=\"M 0.00149457 -0.0011837 L 16.751359 -0.0011837 \" transform=\"matrix(0.991379, 0, 0, -0.991379, 68.900862, 42.908983)\"/>\n</g>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 0%, 0%)\" fill-opacity=\"1\" d=\"M 33.953125 20.105469 L 33.644531 20.105469 C 24.234375 20.105469 16.605469 27.734375 16.605469 37.144531 L 16.605469 48.671875 C 16.605469 58.082031 24.234375 65.710938 33.644531 65.710938 L 33.953125 65.710938 C 36.625 65.710938 38.789062 63.546875 38.789062 60.878906 L 38.789062 24.941406 C 38.789062 22.269531 36.625 20.105469 33.953125 20.105469 M 30.855469 28.472656 L 30.855469 57.34375 C 27.195312 56.164062 24.535156 52.722656 24.535156 48.671875 L 24.535156 37.144531 C 24.535156 33.097656 27.195312 29.65625 30.855469 28.472656 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 0%, 0%)\" fill-opacity=\"1\" d=\"M 51.863281 20.105469 L 51.550781 20.105469 C 48.882812 20.105469 46.71875 22.269531 46.71875 24.941406 L 46.71875 60.878906 C 46.71875 63.546875 48.882812 65.710938 51.550781 65.710938 L 51.863281 65.710938 C 61.273438 65.710938 68.898438 58.082031 68.898438 48.671875 L 68.898438 37.144531 C 68.898438 27.734375 61.273438 20.105469 51.863281 20.105469 M 54.648438 28.472656 C 58.3125 29.65625 60.96875 33.097656 60.96875 37.144531 L 60.96875 48.671875 C 60.96875 52.722656 58.3125 56.164062 54.648438 57.34375 Z M 54.648438 28.472656 \"/>\n</svg>",
@@ -381,8 +381,8 @@
         {
           "name": "CString",
           "description": {
-            "en": "Connection string with plain-text password (libpq format). Feed into downstream DB components.",
-            "pt": "String de conexão com a senha em texto simples (formato libpq). Alimente com ela os demais componentes de banco de dados."
+            "en": "Connection string with encoded (not encrypted) password (libpq format). Feed into downstream DB components.",
+            "pt": "String de conexão com a senha codificada (não criptografada) (formato libpq). Alimente com ela os demais componentes de banco de dados."
           }
         },
         {

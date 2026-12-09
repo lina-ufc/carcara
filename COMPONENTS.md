@@ -411,7 +411,7 @@ Helper components: connection string builder, generic SQL runners, geometry/WKT 
 
 ### <img src="build/icons/connection-string.png" width="32" align="absmiddle"> CRC_ConnectionString · `ConnStr`
 
-> Builds a libpq connection string (CString) with plain-text password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.
+> Builds a libpq connection string (CString) with encoded (not encrypted) password. Opens an Eto dialog to collect host/user/password; database and port come from canvas inputs.
 
 **Inputs**
 
@@ -425,7 +425,7 @@ Helper components: connection string builder, generic SQL runners, geometry/WKT 
 
 | Output | Description |
 |---|---|
-| CString | Connection string with plain-text password (libpq format). Feed into downstream DB components. |
+| CString | Connection string with encoded (not encrypted) password (libpq format). Feed into downstream DB components. |
 | ok | True if the connection test succeeded |
 | report | Status message |
 
