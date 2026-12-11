@@ -20,6 +20,7 @@ folder (Drive: `LInA_PESQUISA/CARCARA/CARCARA_/EXAMPLES/arquivos_base/`).
 | `fortaleza.bairros` | MultiPolygon, 31984 | 118 | `bairro` (lowercase, no accents, e.g. `jacarecanga`), `regional` |
 | `fortaleza.edificacoes` | MultiPolygon, 31984 | 1 000 000 (~390 MB loaded) | `altura`, `area`, `pav_arredo`, `pav_trunca`, `galpao` |
 | `fortaleza.pontos_onibus` | Point, 31984 | 4 783 | ETUFOR 2015 stops (source `.cpg` says UTF-8, text is Latin-1). Attractor layer for ex04 |
+| `fortaleza.pracas` | MultiPolygon, 31984 | 3 362 | `nome`, `classe`. Public squares, SEFIN aerial survey 2023 (WFS `AEROLEVANTAMENTO:PRACAS_2023`) |
 | `fortaleza.covid_julho` | (no geometry) | 118 | monthly cases/deaths/recoveries; `bairro` joins `bairros.bairro` except 4 spelling mismatches (`edson queiroz`/`edson queiros`, `boa vista / castelao`/`boa Vista / castelao`, `quintino cunha`/`quitino cunha`, `parque sao jose`/`parque sao joao`). Left as-is: a data-cleaning teaching point |
 | `sandbox` | — | — | empty, writable: exercises that create tables (ex05, ex06) write here |
 
