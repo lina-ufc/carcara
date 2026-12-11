@@ -43,7 +43,7 @@ LAYERS = [
     ("bairros/bairros.shp", "bairros", []),
     ("edificacoes/edificacoes.shp", "edificacoes", ["-W", "LATIN1"]),
     ("onibus/pontos_onibus_etufor_2015.shp", "pontos_onibus", ["-S", "-W", "LATIN1"]),  # .cpg lies: text is Latin-1
-    ("pracas/pracas_2023.shp", "pracas", ["-W", "UTF-8"]),  # SEFIN WFS AEROLEVANTAMENTO:PRACAS_2023
+    ("pracas/pracas_2019.shp", "pracas", ["-W", "UTF-8"]),  # URBIFOR 2019, Praças e Áreas Verdes (Fortaleza em Mapas)
 ]
 COVID_CSV = "covid_julho/covid_julho.csv"
 
